@@ -1,0 +1,2171 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Comissões por dentro</title>
+<meta name="description" content="Um ano da Comissão de Agricultura da Câmara: quem está na sala, quem relata, um projeto do começo ao fim e a rede de ligações.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: coluna narrativa de ~1120px, cinco seções na ordem do perfil (a ordem é a pedida),
+   navegação fixa no topo; os dados vêm de perfil_<SIGLA>.json, um arquivo por comissão. */
+/* Paleta "Quente e Intensa" sobre pergaminho é o padrão; o seletor do topo troca fundo, tinta e destaques
+   (ver PALETAS no script). As cores dos partidos são fixas em todas as paletas. Página só em tema claro. */
+:root {
+  color-scheme: light;
+  --bg: #F2E7D3;        /* fundo: pergaminho */
+  --surface: #FAF4E8;
+  --raise: #FFFBF3;
+  --ink: #33161B;       /* tinta: vinho escuro */
+  --ink-2: #5E4A47;
+  --muted: #73605B;
+  --line: #E6D9C6;
+  --line-2: #CDBBA6;
+  --chip: #EEE2CF;
+  --accent: #33161B;    /* controles na cor da tinta */
+  --on-accent: #ffffff;
+  --focus: #33161B;
+  --halo: rgba(250, 244, 232, .92);
+  --s0: #8E7C77;        /* Outros */
+  --sx: #CDBFB5;        /* Sem partido / instituição */
+  /* partidos: conjunto fixo tirado das quatro paletas, validado para daltonismo na ordem PL -> PT */
+  --s1: #0052B4; --s2: #F04E00; --s3: #B6B35F; --s4: #4B6E29;
+  --s5: #F89032; --s6: #883C48; --s7: #00A6E0; --s8: #C8433B;
+  --on-escuro: #1a1a18; /* rótulo sobre as cores claras */
+  --conflito: #6A3DB8;  /* violeta: só nas ligações de conflito */
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button, select, input { font: inherit; color: inherit; }
+
+/* ---------- navegação ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-in {
+  max-width: 1160px; margin: 0 auto;
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.marca { font-family: var(--f-display); font-weight: 700; font-stretch: 85%; letter-spacing: .01em; font-size: 15px; white-space: nowrap; }
+.marca span { color: var(--muted); font-weight: 500; }
+.nav select {
+  background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 14px;
+}
+.nav ol { list-style: none; display: flex; gap: 4px; margin: 0 0 0 auto; padding: 0; flex-wrap: wrap; }
+.nav ol button {
+  background: none; border: 0; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+  font-size: 13.5px; color: var(--ink-2);
+}
+.nav ol button:hover { background: var(--chip); color: var(--ink); }
+.nav ol button b { font-family: var(--f-mono); font-weight: 500; color: var(--muted); margin-right: 4px; font-size: 12px; }
+
+/* ---------- página ---------- */
+main {
+  max-width: 1160px; margin: 0 auto;
+  padding-block: 8px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.hero { padding-block: 40px 28px; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hero h1 {
+  font-family: var(--f-display); font-stretch: 78%; font-weight: 780; letter-spacing: -.01em;
+  font-size: clamp(34px, 6.4vw, 68px); line-height: .98; margin: 0; text-wrap: balance; max-width: 22ch;
+}
+.sigla {
+  display: inline-block; font-family: var(--f-mono); font-weight: 500; font-size: 14px; letter-spacing: .04em;
+  border: 1.5px solid var(--ink); border-radius: 6px; padding: 2px 8px; vertical-align: middle;
+}
+.lede { font-size: 18px; color: var(--ink-2); max-width: 64ch; margin: 0; text-wrap: pretty; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.tile { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+.tile .k { font-size: 13px; color: var(--muted); }
+.tile .v { font-family: var(--f-display); font-stretch: 90%; font-weight: 650; font-size: 32px; line-height: 1.1; }
+.tile .d { font-size: 13.5px; color: var(--ink-2); }
+
+section.bloco { padding-block: 44px 8px; border-top: 1px solid var(--line); margin-top: 28px; scroll-margin-top: 64px; }
+.cab { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: baseline; margin-bottom: 20px; }
+.num { font-family: var(--f-mono); font-size: 13px; color: var(--muted); grid-row: span 2; padding-top: 6px; }
+.cab h2 { font-family: var(--f-display); font-stretch: 82%; font-weight: 720; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.cab p { margin: 4px 0 0; color: var(--ink-2); max-width: 68ch; text-wrap: pretty; }
+.painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.nota { font-size: 13px; color: var(--muted); max-width: 80ch; margin: 10px 0 0; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.ctrl .rot { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; border-radius: 999px; padding: 4px 12px; font-size: 13.5px; cursor: pointer; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--on-accent);
+  padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+}
+.btn.sec { background: transparent; color: var(--ink); }
+.btn svg { width: 14px; height: 14px; }
+
+/* tooltip */
+#tip {
+  position: fixed; z-index: 20; pointer-events: none; max-width: 300px;
+  background: var(--raise); color: var(--ink); border: 1px solid var(--line-2); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.14); padding: 9px 11px; font-size: 13px; line-height: 1.35;
+}
+#tip .v { font-weight: 700; font-size: 14.5px; }
+#tip .l { color: var(--ink-2); }
+#tip .m { color: var(--muted); font-size: 12.5px; }
+#tip .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* ---------- 01 composição ---------- */
+.comp { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; }
+#hemi { width: 100%; height: auto; display: block; }
+.seat { cursor: pointer; }
+.seat .s { transition: opacity .2s; }
+.hemi-wrap.foco .seat:not(.on) .s, .hemi-wrap.foco .seat:not(.on) .mesa { opacity: .14; }
+.grp-rot { font-size: 12px; fill: var(--ink-2); font-family: var(--f-body); }
+.grp-rot tspan.n { fill: var(--muted); }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: 3px 10px 3px 7px; font-size: 13px; cursor: pointer;
+}
+.chip .sw { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.chip b { font-weight: 600; }
+.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.marcas-leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.marcas-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.aside { display: grid; gap: 14px; align-content: start; }
+.aside h3 { font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.mesa-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mesa-l li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: baseline; font-size: 14.5px; }
+.mesa-l .sw { width: 10px; height: 10px; border-radius: 50%; align-self: center; }
+.mesa-l .c { color: var(--muted); font-size: 12.5px; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nums div { display: grid; }
+.nums b { font-family: var(--f-display); font-stretch: 90%; font-size: 26px; font-weight: 650; line-height: 1.1; }
+.nums span { font-size: 12.5px; color: var(--muted); }
+.ufbars { display: grid; gap: 5px; }
+.ufbar { display: grid; grid-template-columns: 28px 1fr 22px; gap: 8px; align-items: center; font-size: 13px; }
+.ufbar .t { height: 10px; background: var(--chip); border-radius: 0 4px 4px 0; overflow: hidden; }
+.ufbar .f { height: 100%; background: var(--ink-2); border-radius: 0 4px 4px 0; width: var(--w); transition: width .8s cubic-bezier(.2,.7,.2,1); }
+.ufbar .u { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
+.ufbar .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* ---------- 02 conversão ---------- */
+#conv { width: 100%; height: auto; display: block; }
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scroll-x > svg { min-width: 720px; }
+.rib { transition: opacity .2s; }
+.conv-wrap.foco .rib { opacity: .05 !important; }
+.conv-wrap.foco .seg-r { opacity: .25; }
+.conv-wrap.foco .on { opacity: 1 !important; }
+.conv-wrap.foco .rib.on { opacity: .55 !important; }
+.col-h { font-family: var(--f-display); font-stretch: 88%; font-weight: 650; font-size: 15px; fill: var(--ink); }
+.col-d { font-size: 12px; fill: var(--muted); }
+.col-n { font-family: var(--f-mono); font-size: 11.5px; fill: var(--ink-2); }
+.p-rot { font-size: 12.5px; fill: var(--ink-2); }
+.achados { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 14px; }
+.achado { border-left: 3px solid var(--c); padding: 4px 0 4px 12px; font-size: 14.5px; }
+.achado b { font-weight: 700; }
+.achado .m { display: block; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+details.tab { margin-top: 12px; font-size: 14px; }
+details.tab summary { cursor: pointer; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; color: var(--ink-2); }
+
+/* ---------- 03 linha do tempo ---------- */
+.contadores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+.contadores div { display: grid; }
+.contadores b { font-family: var(--f-display); font-stretch: 90%; font-weight: 650; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.contadores span { font-size: 12.5px; color: var(--muted); }
+#tl { display: block; }
+.lane-rot { font-size: 13px; fill: var(--ink-2); }
+.lane-sub { font-size: 11.5px; fill: var(--muted); }
+.ax text { font-size: 11.5px; fill: var(--muted); font-family: var(--f-body); }
+.ax line, .ax path { stroke: var(--line-2); }
+.ev { cursor: pointer; }
+.marco-rot { font-size: 11.5px; fill: var(--ink-2); }
+
+/* ---------- 04 caso ---------- */
+.caso-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; }
+.codigo { font-family: var(--f-mono); font-weight: 500; font-size: 15px; letter-spacing: .02em; }
+.ementa { font-family: var(--f-display); font-stretch: 92%; font-weight: 520; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.25; margin: 8px 0 12px; text-wrap: pretty; }
+.meta-l { display: grid; gap: 4px; font-size: 14.5px; color: var(--ink-2); }
+.links { display: grid; gap: 6px; margin-top: 12px; font-size: 14px; }
+.links a { color: var(--ink); text-underline-offset: 3px; }
+.rota { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 14px; }
+.rota .p { border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px; font-size: 13px; display: grid; min-width: 0; }
+.rota .p b { font-family: var(--f-mono); font-weight: 500; font-size: 12.5px; }
+.rota .p span { color: var(--muted); font-size: 12px; }
+.rota .p.feito { border-color: var(--ink); }
+.rota .p.atual { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.rota .p.atual span { color: var(--surface); opacity: .75; }
+.rota .seta { color: var(--muted); }
+.pulso { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--surface); margin-right: 5px; animation: pulso 1.6s infinite; }
+@keyframes pulso { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
+.pautas4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.pauta { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; background: var(--surface); }
+.pauta b { font-family: var(--f-mono); font-weight: 500; font-size: 12.5px; display: block; }
+.pauta.fim { border-color: var(--ink); }
+.caso-corpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
+.passos { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
+.passos::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.passos .prog { position: absolute; left: 6px; top: 8px; width: 2px; background: var(--ink); height: var(--h, 100%); transition: height .45s ease; }
+.passo { position: relative; padding: 0 0 18px 14px; transition: opacity .35s, transform .35s; }
+.passo::before {
+  content: ""; position: absolute; left: -21px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--ink-2);
+}
+.passo[data-tipo="relatoria"]::before { border-radius: 3px; transform: rotate(45deg); }
+.passo[data-tipo="vista"]::before, .passo[data-tipo="ruptura"]::before { border-style: dashed; }
+.passo[data-tipo="aprovacao"]::before, .passo[data-tipo="inicio"]::before { background: var(--ink); border-color: var(--ink); }
+.passo .q { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.passo time { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.passo .f { font-weight: 700; }
+.passo .o { font-family: var(--f-mono); font-size: 11.5px; border: 1px solid var(--line-2); border-radius: 4px; padding: 0 5px; color: var(--ink-2); }
+.passo p { margin: 3px 0 0; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
+.passo .av { margin-top: 6px; }
+.passo.apagado { opacity: .12; transform: translateY(4px); }
+.passo.real { background: color-mix(in srgb, var(--chip) 70%, transparent); border-radius: 8px; }
+.av { display: flex; gap: 4px; }
+.avatar {
+  width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
+  font-size: 10.5px; font-weight: 700; color: #fff; background: var(--c);
+}
+.avatar.escuro { color: var(--on-escuro); }
+.paleta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.paleta .amostra { display: inline-flex; gap: 2px; }
+.paleta .amostra i { width: 9px; height: 14px; border-radius: 2px; display: block; }
+.pers { display: grid; gap: 8px; position: sticky; top: 76px; }
+.per { display: grid; grid-template-columns: 38px 1fr; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: default; transition: border-color .2s, opacity .2s; }
+.per .avatar { width: 38px; height: 38px; font-size: 13px; }
+.per .n { font-weight: 700; }
+.per .p { font-size: 13px; color: var(--muted); }
+.per .papel { font-size: 13px; font-weight: 600; }
+.per .nt { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.pers.foco .per:not(.on) { opacity: .35; }
+.per.on { border-color: var(--ink); }
+
+/* ---------- 05 rede ---------- */
+.rede-ctrl { display: grid; gap: 8px; margin-bottom: 10px; }
+.tg { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 11px 3px 6px; cursor: pointer; font-size: 13.5px; }
+.tg svg { width: 30px; height: 12px; flex: none; }
+.tg[aria-pressed="false"] { opacity: .45; }
+.tg[aria-pressed="false"] svg { filter: grayscale(1); }
+.rede-ctrl input[type="search"], .rede-ctrl select { background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 5px 10px; font-size: 14px; min-width: 0; }
+.rede-ctrl label.ck { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+.rede { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+.rede-svg-w { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+#rede { display: block; width: 100%; height: min(72vh, 700px); min-height: 460px; touch-action: none; cursor: grab; }
+#rede:active { cursor: grabbing; }
+.rede-dica { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); pointer-events: none; background: var(--halo); padding: 2px 6px; border-radius: 4px; }
+.zoom-b { position: absolute; right: 10px; top: 10px; display: grid; gap: 4px; }
+.zoom-b button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; font-size: 16px; line-height: 1; }
+.no { cursor: pointer; }
+.no-l { font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--halo); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.g-rot { font-family: var(--f-display); font-stretch: 85%; font-weight: 700; font-size: 15px; fill: var(--muted); opacity: .8; pointer-events: none; }
+.det { font-size: 14px; }
+.det h4 { font-family: var(--f-display); font-stretch: 88%; font-size: 21px; line-height: 1.15; margin: 4px 0 2px; }
+.det .sub { color: var(--muted); font-size: 13.5px; }
+.det .linha { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.det .linha span:first-child { color: var(--ink-2); }
+.det ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow: auto; }
+.det li button { background: none; border: 0; padding: 2px 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; font-size: 13.5px; }
+.det .vazio { color: var(--muted); }
+.det h5 { font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 14px 0 2px; font-weight: 600; }
+.legenda-rede { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin-top: 10px; align-items: center; }
+.legenda-rede span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* rede: controles novos */
+.tl-rede input[type="range"] { flex: 1 1 220px; min-width: 0; accent-color: var(--accent); }
+.mes-l { font-family: var(--f-mono); font-size: 13px; color: var(--ink-2); min-width: 9ch; }
+details.fis { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 6px 12px; }
+details.fis summary { cursor: pointer; font-size: 13.5px; color: var(--ink-2); }
+.fis-c { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 8px 0 2px; }
+.aj { display: inline-grid; grid-template-columns: auto 140px 6ch; gap: 8px; align-items: center; font-size: 13.5px; color: var(--ink-2); }
+.aj input { accent-color: var(--accent); width: 100%; }
+.aj output { font-family: var(--f-mono); font-size: 12.5px; color: var(--ink); }
+.det .m { color: var(--muted); font-size: 12.5px; }
+.det .pt, .blocos .pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.blocos { display: grid; gap: 6px; }
+.blocos button.grp { display: grid; gap: 3px; text-decoration: none; width: 100%; text-align: left; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.blocos button.grp:hover { border-color: var(--line-2); }
+.blocos .comp { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12.5px; color: var(--ink-2); }
+.blocos .cp { white-space: nowrap; }
+
+/* ---------- 01–02 · a sala ---------- */
+.cena .cab { margin-bottom: 6px; }
+.scrolly { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.palco { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--nav-h, 64px) + 10px); height: calc(100vh - var(--nav-h, 64px) - 22px);
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+.palco > #sala { width: 100%; height: 100%; min-height: 0; display: block; }
+.passos-sala { grid-column: 1; grid-row: 1; display: grid; gap: 60vh; padding-block: 24vh 46vh; }
+.passo-s { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; opacity: .5; transition: opacity .3s, border-color .3s; scroll-margin-top: 30vh; }
+.passo-s.ativo { opacity: 1; border-color: var(--ink-2); }
+.passo-s h3 { font-family: var(--f-display); font-stretch: 85%; font-weight: 720; font-size: 22px; line-height: 1.15; margin: 4px 0 6px; text-wrap: balance; }
+.passo-s p { margin: 0; color: var(--ink-2); font-size: 15.5px; text-wrap: pretty; }
+.leg-sala { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 12.5px; color: var(--ink-2); align-items: center; }
+.leg-sala > span { display: inline-flex; align-items: center; gap: 3px; }
+.leg-sala .campos { gap: 10px; }
+.leg-sala .campos > span { display: inline-flex; align-items: center; gap: 2px; }
+.leg-sala .campos i { width: 7px; height: 12px; border-radius: 2px; display: inline-block; }
+.sala-t { font-family: var(--f-body); font-size: 13.5px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 3.2px; stroke-linejoin: round; }
+.sala-t.rot .sg { font-weight: 700; fill: var(--ink); }
+.sala-t.anot { font-size: 14.5px; fill: var(--ink); }
+.sala-t.forte { font-weight: 700; font-size: 15.5px; }
+.sala-t.peq { fill: var(--muted); }
+.sala-t.cab { font-weight: 700; fill: var(--ink); }
+.sala-t.uf { font-family: var(--f-mono); font-weight: 600; fill: var(--ink); }
+.sala-t.num { fill: var(--ink); font-variant-numeric: tabular-nums; }
+.bc { cursor: pointer; }
+.bc:focus { outline: none; }
+.bc:focus-visible .corpo { filter: drop-shadow(0 0 1.5px var(--ink)); }
+@media (max-width: 899px) {
+  .nav { position: static; }
+  .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .palco { grid-column: 1; grid-row: 1; top: var(--nav-h, 64px); height: auto; z-index: 3; background: var(--bg); padding-block: 4px 6px; }
+  .palco > #sala { height: min(54vh, calc((100vw - 32px) * 1.075)); }
+  .leg-sala { font-size: 12px; gap: 2px 9px; }
+  .passos-sala { grid-column: 1; grid-row: 2; gap: 48vh; padding-block: 2vh 36vh; position: relative; z-index: 1; }
+  .passo-s h3 { font-size: 19px; }
+  .passo-s p { font-size: 15px; }
+}
+
+/* ---------- 03 · linha do tempo vertical ---------- */
+.tl-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin: -6px 0 10px; }
+.tl-leg > span { display: inline-flex; align-items: center; gap: 5px; }
+.tl-mini { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-2); }
+.tl-mini.canc { background: var(--bg); border: 1.5px solid var(--muted); width: 8px; height: 8px; }
+.tl { position: relative; }
+.tl-topo { position: sticky; top: var(--nav-h, 64px); z-index: 4; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  padding-block: 8px; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.tl-topo .lado { font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.tl-topo .lado.e { text-align: right; }
+.tl-topo .mes { font-family: var(--f-display); font-stretch: 85%; font-weight: 720; font-size: 20px; padding: 2px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--surface); text-align: center; min-width: 11ch; }
+.tl-lista { position: relative; display: grid; gap: 7px; padding-block: 14px 28px; }
+.tl-lista::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--line-2); }
+.tl-fio { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.tl-ev { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); align-items: start; }
+.tl-esq { grid-column: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; padding-top: 3px; }
+.tl-centro { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 1px; position: relative; z-index: 1; cursor: default; }
+.tl-dir { grid-column: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding-top: 3px; }
+.tl-centro time { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); background: var(--bg); padding: 0 4px; line-height: 1.3; }
+.tl-ponto { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: content-box; }
+.tl-ev.outro .tl-ponto { width: 7px; height: 7px; background: var(--ink-2); }
+.tl-ev.outro time { font-size: 11px; }
+.tl-ev.cancelado .tl-ponto { background: var(--bg); border: 1.5px solid var(--muted); }
+.tl-ev.caso .tl-ponto { background: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.tl-ev:focus { outline: none; }
+.tl-ev:focus-visible .tl-centro time { outline: 2px solid var(--focus); border-radius: 3px; }
+.fls { display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: 2px 2px; max-width: 100%; }
+.bns { display: flex; flex-wrap: wrap; gap: 1px 1px; max-width: 100%; }
+.fl, .bn { display: block; flex: none; cursor: pointer; }
+.tl-ev.visto .fl, .tl-ev.visto .bn { animation: tl-entra .45s ease-out both; animation-delay: calc(min(var(--i), 40) * 14ms); }
+@keyframes tl-entra { from { opacity: .15; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.tl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; max-width: 430px; display: grid; gap: 4px; text-align: left; }
+.tl-card b { font-family: var(--f-display); font-stretch: 88%; font-size: 16.5px; line-height: 1.2; }
+.tl-card .sub { color: var(--muted); font-size: 13px; }
+.tl-card p { margin: 0; color: var(--ink-2); font-size: 13.5px; text-wrap: pretty; }
+.tl-card p strong { color: var(--ink); font-weight: 600; }
+.tl-card p.caso { border-left: 2px solid var(--ink); padding-left: 8px; }
+.tl-ev.visto .tl-card { animation: tl-card .5s ease-out both; }
+.tl-esq .tl-card { transform-origin: right center; }
+@keyframes tl-card { from { opacity: .3; transform: translateX(var(--dx, 10px)); } to { opacity: 1; transform: none; } }
+.tl-esq .tl-card { --dx: -10px; }
+.tl-mes, .tl-corte, .tl-marco { display: flex; justify-content: center; position: relative; z-index: 1; }
+.tl-mes span { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); background: var(--bg); padding: 6px 10px 2px; }
+.tl-corte { padding-block: 8px; }
+.tl-corte span { font-size: 13px; color: var(--ink-2); background: var(--bg); border: 1px dashed var(--line-2); border-radius: 999px; padding: 4px 12px; text-align: center; }
+.tl-corte::before, .tl-corte::after { content: ""; position: absolute; left: 50%; width: 14px; height: 2px; margin-left: -7px; background: var(--ink-2); transform: rotate(-20deg); }
+.tl-corte::before { top: 4px; } .tl-corte::after { bottom: 4px; }
+.tl-marco span { font-size: 13px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 6px; padding: 4px 12px; text-align: center; }
+.tl-marco b { font-weight: 700; }
+.tl-fio-fim { justify-self: center; position: relative; z-index: 1; margin-top: 8px; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.tl-sintese { font-family: var(--f-display); font-stretch: 90%; font-weight: 560; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.3; max-width: 46ch; margin: 18px auto 0; text-align: center; text-wrap: balance; }
+@media (max-width: 899px) {
+  .tl-topo { top: 0; grid-template-columns: auto; justify-content: start; padding-left: 4px; }
+  .tl-topo .lado { display: none; }
+  .tl-lista::before { left: 34px; }
+  .tl-ev { grid-template-columns: 68px minmax(0, 1fr); }
+  .tl-centro { grid-column: 1; grid-row: 1 / span 2; }
+  .tl-esq, .tl-dir { grid-column: 2; align-items: flex-start; }
+  .tl-esq { grid-row: 1; } .tl-dir { grid-row: 2; }
+  .tl-esq:empty, .tl-dir:empty { display: none; }
+  .fls { flex-direction: row; }
+  .tl-esq .tl-card { --dx: 10px; }
+  .tl-mes, .tl-corte, .tl-marco { justify-content: flex-start; padding-left: 14px; }
+  .tl-corte::before, .tl-corte::after { left: 34px; }
+  .tl-fio-fim { justify-self: start; margin-left: 14px; }
+}
+
+/* ---------- 04 · a viagem da pasta ---------- */
+.cs-barra { position: sticky; top: var(--nav-h, 64px); z-index: 4; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line); padding-block: 4px 2px; margin-top: 4px; }
+.cs-barra svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.cs-barra .sala-t { stroke: var(--bg); }
+.cs-barra .rot-b { font-family: var(--f-mono); fill: var(--ink-2); }
+.cs-scrolly .palco { top: calc(var(--nav-h, 64px) + var(--barra-h, 64px) + 8px); height: calc(100vh - var(--nav-h, 64px) - var(--barra-h, 64px) - 18px); grid-template-rows: minmax(0, 1fr); }
+.palco > #caso-sala { width: 100%; height: 100%; min-height: 0; display: block; }
+#caso-sala .sala-t { font-size: 14.5px; }
+#caso-sala .sala-t.anot { font-size: 15px; }
+#caso-sala .sala-t.forte { font-size: 16px; }
+#caso-sala .sala-t.xis { font-size: 16px; font-weight: 700; fill: var(--ink); }
+.cs-pasta { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .25)); }
+.cs-nota a { color: var(--ink-2); text-underline-offset: 3px; }
+@media (max-width: 899px) {
+  .cs-barra { top: 0; }
+  .cs-scrolly .palco { top: var(--barra-h, 56px); height: auto; }
+  .cs-palco > #caso-sala { height: min(49.5vh, calc((100vw - 32px) * 1.075)); }
+}
+
+.passo-s .seguir { margin-top: 10px; }
+.cs-barra-leg { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+#caso-sala .sala-t.data { font-family: var(--f-mono); font-weight: 600; }
+/* ---------- 05 · rede na sala ---------- */
+.palco > #rede-sala { width: 100%; height: 100%; min-height: 0; display: block; }
+.rd-scrolly .palco { grid-template-rows: minmax(0, 1fr); }
+#rede-sala .sala-t { font-size: 15.5px; }
+#rede-sala .rd-campo { font-weight: 700; fill: var(--muted); letter-spacing: .02em; }
+#rede-sala .rd-nome { font-weight: 700; fill: var(--ink); }
+#rede-sala .rd-fim { font: 700 15.5px var(--f-body); fill: var(--conflito); paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+.rd-resumo { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 4px; }
+.rd-resumo h4 { margin: 0; font-family: var(--f-display); font-stretch: 88%; font-size: 19px; display: flex; align-items: center; gap: 6px; }
+.rd-resumo .pt { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.rd-resumo .sub { color: var(--muted); font-size: 13.5px; }
+.rd-resumo p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.rd-resumo .vazio { color: var(--muted); }
+details.rd-completa { margin-top: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 10px 14px; }
+details.rd-completa > summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+details.rd-completa[open] > summary { margin-bottom: 12px; }
+@media (max-width: 899px) {
+  .rd-scrolly .palco { top: 0; height: auto; }
+  .rd-palco > #rede-sala { height: min(49.5vh, calc((100vw - 32px) * 430 / 470)); }
+}
+
+.notas { font-size: 14px; color: var(--ink-2); }
+.notas li { margin-bottom: 6px; max-width: 90ch; }
+.erro { padding: 40px 0; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .comp, .caso-top, .caso-corpo, .rede { grid-template-columns: 1fr; }
+  .pers { position: static; }
+  .nav ol { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .contadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile .v { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.nav select{max-width:100%;text-overflow:ellipsis}.nav-in>*{min-width:0}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-pessoa" viewBox="0 0 20 20"><circle cx="10" cy="6.6" r="3.6"></circle><path d="M3.2 17.4c0-3.9 3-6.4 6.8-6.4s6.8 2.5 6.8 6.4z"></path></symbol>
+    <symbol id="g-doc" viewBox="0 0 16 20"><path d="M1 1h9.5L15 5.5V19H1z" stroke-linejoin="round"></path><path d="M10.5 1v4.5H15" fill="none" stroke-linejoin="round"></path><path d="M4 10h8M4 13h8M4 16h5" fill="none" stroke-linecap="round"></path></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="marca"><a href="../" style="color:inherit">Voltar à banca</a> · Comissões por dentro <span>· Câmara 2026</span></div>
+    <label class="sr" for="sel-com" style="position:absolute;left:-9999px">Comissão</label>
+    <select id="sel-com" aria-label="Comissão"></select>
+    <label class="paleta" for="sel-paleta"><span class="amostra" id="amostra" aria-hidden="true"></span>
+      <select id="sel-paleta" aria-label="Paleta de cores">
+        <option value="quente">Quente e intensa · pergaminho</option>
+        <option value="luminosa">Luminosa e energética · areia</option>
+        <option value="fria">Fria e monocromática · bege</option>
+        <option value="terrosa">Orgânica e terrosa · areia</option>
+      </select></label>
+    <ol id="nav-l">
+      <li><button data-alvo="s1"><b>01</b>A sala</button></li>
+      <li><button data-alvo="s2"><b>02</b>O papel</button></li>
+      <li><button data-alvo="s3"><b>03</b>O caso</button></li>
+      <li><button data-alvo="s4"><b>04</b>O ano</button></li>
+      <li><button data-alvo="s5"><b>05</b>Rede</button></li>
+    </ol>
+  </div>
+</header>
+
+<main id="app">
+  <p class="erro" id="carregando">Carregando o perfil da comissão…</p>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const NF = new Intl.NumberFormat('pt-BR');
+const pct = (v, d = 0) => (v * 100).toLocaleString('pt-BR', { maximumFractionDigits: d, minimumFractionDigits: d }) + '%';
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const dataBR = s => { const d = new Date(s.length <= 10 ? s + 'T12:00:00' : s); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' }).replace('.', ''); };
+const horaBR = s => new Date(s).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.setAttribute('style', v); else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c)));
+  return e;
+};
+
+let D = null, SLOT = {}, ORDEM = new Map();
+const animadores = {};
+const limpezas = [];
+
+/* ---------- cores ---------- */
+/* ---------- cores: uma família por campo, cada partido um tom dentro dela ----------
+   Separação entre campos validada para protanopia, deuteranopia e tritanopia (ΔE ≥ 14,9; visão normal ≥ 20,8).
+   Dentro do campo os tons ficam próximos de propósito: a sigla identifica o partido. */
+const FAMILIA = {
+  'Esquerda e governo': ['#A13029', '#8A0509', '#650103'],
+  'Centro': ['#E1A01D', '#BB8307', '#E4AF6C', '#C79350'],
+  'Oposição': ['#034E8E', '#5999CB', '#2A73B0', '#022C5E'],
+  'Sem partido': ['#9A968C'],
+};
+const ESPECTRO = ['PSOL', 'PCDOB', 'PT', 'PV', 'REDE', 'PSB', 'PDT', 'SD', 'SOLIDARIEDADE', 'AVANTE', 'MDB', 'PSD', 'PSDB',
+  'CIDADANIA', 'PODE', 'PRD', 'AGIR', 'MOBILIZA', 'DC', 'UNIÃO', 'PP', 'REPUBLICANOS', 'NOVO', 'MISSÃO', 'PL'];
+const ESQ = new Set(['PT', 'PCDOB', 'PV', 'PSOL', 'PSB', 'PDT', 'REDE']), OPO = new Set(['PL', 'NOVO', 'MISSÃO']);
+const campoDe = p => { const P = (p || '').toUpperCase(); return !P ? 'Sem partido' : ESQ.has(P) ? 'Esquerda e governo' : OPO.has(P) ? 'Oposição' : 'Centro'; };
+let TOM = new Map();
+function montaTons() {
+  // tons por tamanho na comissão: o maior partido do campo fica com o tom principal; vizinhos de assento não repetem tom
+  const tam = new Map(D.partidos.map(p => [p.sigla, p.membros]));
+  D.rede.nos.forEach(n => { if (n.tipo === 'pessoa' && n.partido && !tam.has(n.partido)) tam.set(n.partido, 0); });
+  (D.caso?.personagens || []).forEach(x => { if (x.partido && !tam.has(x.partido)) tam.set(x.partido, 0); });
+  TOM = new Map();
+  for (const campo of Object.keys(FAMILIA)) {
+    const fam = FAMILIA[campo];
+    const ps = [...tam.keys()].filter(p => campoDe(p) === campo);
+    const seq = [...ps].sort((a, b) => (ORDEM.get(a) ?? 98) - (ORDEM.get(b) ?? 98));
+    [...ps].sort((a, b) => tam.get(b) - tam.get(a) || a.localeCompare(b)).forEach(p => {
+      const i = seq.indexOf(p), viz = [seq[i - 1], seq[i + 1]].map(q => TOM.get(q));
+      TOM.set(p, fam.find(c => !viz.includes(c) && ![...TOM.values()].filter(v => fam.includes(v)).includes(c)) || fam.find(c => !viz.includes(c)) || fam[0]);
+    });
+  }
+}
+const grupoDe = p => p || 'Sem partido';
+const cor = g => TOM.get(g) || FAMILIA['Sem partido'][0];
+const corP = p => cor(grupoDe(p));
+const lumi = hex => { const c = (hex || '#999999').replace('#', ''); const v = [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const escuro = g => lumi(cor(g)) > 0.3;
+const tintaSobre = g => (escuro(g) ? 'var(--on-escuro)' : '#ffffff');
+
+/* ---------- paletas (fundo, tinta e destaques; os partidos não mudam) ---------- */
+const PALETAS = {
+  quente: { bg: '#F2E7D3', surface: '#FAF4E8', raise: '#FFFBF3', ink: '#33161B', 'ink-2': '#5E4A47', muted: '#73605B', line: '#E6D9C6', 'line-2': '#CDBBA6', chip: '#EEE2CF',
+    accent: '#33161B', focus: '#33161B', halo: 'rgba(250,244,232,.92)', s0: '#8E7C77', sx: '#CDBFB5', amostra: ['#A10000', '#F04E00', '#ECB100', '#8B3A1E', '#4C1F26'] },
+  luminosa: { bg: '#EFE3C6', surface: '#F8F1E1', raise: '#FFFAF0', ink: '#2E2119', 'ink-2': '#5C4434', muted: '#76614F', line: '#E3D5B8', 'line-2': '#CDBB98', chip: '#EADDBF',
+    accent: '#2E2119', focus: '#2E2119', halo: 'rgba(248,241,225,.92)', s0: '#9A8573', sx: '#D4C6B0', amostra: ['#F5EC00', '#F99133', '#C8433B', '#7C5843', '#84B4D8'] },
+  fria: { bg: '#EDE7DB', surface: '#F8F5EE', raise: '#FFFDF8', ink: '#0A2963', 'ink-2': '#3A4C6B', muted: '#5A6673', line: '#DFD9CD', 'line-2': '#C3C2BC', chip: '#E6E1D5',
+    accent: '#0A2963', focus: '#0A2963', halo: 'rgba(248,245,238,.92)', s0: '#8D99A3', sx: '#C9D0D5', amostra: ['#0A2963', '#0052B4', '#00A6E0', '#88C9E8', '#B5BFC6'] },
+  terrosa: { bg: '#E9E1CB', surface: '#F6F1E3', raise: '#FBF8EE', ink: '#263218', 'ink-2': '#4A5638', muted: '#646246', line: '#DCD4BC', 'line-2': '#C2B99A', chip: '#E2DAC1',
+    accent: '#263218', focus: '#263218', halo: 'rgba(246,241,227,.92)', s0: '#8F8A68', sx: '#CFC8AE', amostra: ['#263218', '#0F5E14', '#4D6D2E', '#7C601A', '#B4A76C', '#C5C26E'] },
+};
+function aplicaPaleta(k) {
+  const p = PALETAS[k] || PALETAS.quente, st = document.documentElement.style;
+  for (const [t, v] of Object.entries(p)) if (t !== 'amostra') st.setProperty('--' + t, v);
+  const a = document.getElementById('amostra');
+  if (a) a.replaceChildren(...p.amostra.map(c => { const i = document.createElement('i'); i.style.background = c; return i; }));
+  try { localStorage.setItem('paleta', k); } catch (e) { /* armazenamento indisponível: segue sem lembrar */ }
+}
+(() => {
+  let k = 'quente';
+  try { k = localStorage.getItem('paleta') || k; } catch (e) { /* idem */ }
+  if (!PALETAS[k]) k = 'quente';
+  const sel = document.getElementById('sel-paleta');
+  sel.value = k; aplicaPaleta(k);
+  sel.addEventListener('change', () => aplicaPaleta(sel.value));
+})();
+const iniciais = n => n.replace(/\b(Dr|Dra|Pr|Padre|Coronel|Delegado|Capitão)\.?\s/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+function mostra(ev, linhas) {
+  tip.replaceChildren();
+  linhas.forEach(([cls, txt, c]) => {
+    const d = el('div', { class: cls });
+    if (c) d.append(el('span', { class: 'sw', style: `background:${c}` }));
+    d.append(txt);
+    tip.append(d);
+  });
+  tip.hidden = false;
+  move(ev);
+}
+function move(ev) {
+  const r = tip.getBoundingClientRect(), p = 14;
+  let x = ev.clientX + p, y = ev.clientY + p;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - p;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - p;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+const esconde = () => { tip.hidden = true; };
+
+/* ---------- carga ---------- */
+async function json(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+
+async function boot() {
+  let idx = [];
+  try { idx = await json('perfis.json'); } catch (e) { idx = [{ sigla: 'CAPADR', nome: 'Agricultura, Pecuária, Abastecimento e Desenvolvimento Rural', arquivo: 'perfil_CAPADR.json' }]; }
+  const sel = $('#sel-com');
+  idx.forEach(c => sel.append(el('option', { value: c.sigla, text: `${c.sigla} · ${c.nome}` })));
+  const escolhe = () => {
+    const h = location.hash.slice(1).toUpperCase();
+    const c = idx.find(x => x.sigla === h) || idx[0];
+    sel.value = c.sigla;
+    carrega(c);
+  };
+  sel.addEventListener('change', () => { location.hash = sel.value; });
+  addEventListener('hashchange', escolhe);
+  $('#nav-l').addEventListener('click', e => {
+    const b = e.target.closest('button[data-alvo]'); if (!b) return;
+    document.getElementById(b.dataset.alvo)?.scrollIntoView({ behavior: REDUZ ? 'auto' : 'smooth', block: 'start' });
+  });
+  escolhe();
+}
+
+async function carrega(c) {
+  const app = $('#app');
+  try { D = await json(c.arquivo); }
+  catch (e) { app.replaceChildren(el('p', { class: 'erro', text: `Não consegui abrir os dados de ${c.sigla} (${c.arquivo}). Publique o arquivo junto com a página.` })); return; }
+  limpezas.splice(0).forEach(f => f());
+  SLOT = {}; ORDEM = new Map();
+  ESPECTRO.forEach((p, i) => ORDEM.set(p, i));
+  D.partidos.forEach(p => { if (!ORDEM.has(p.sigla)) ORDEM.set(p.sigla, 50); });
+  D.rede.nos.forEach(n => { if (n.tipo === 'pessoa') n.grupo = n.partido || 'Sem partido'; });
+  montaTons();
+  app.replaceChildren();
+  render(app);
+}
+
+/* ---------- estrutura ---------- */
+function secao(id, n, titulo, lede) {
+  const s = el('section', { class: 'bloco', id, 'aria-labelledby': id + '-t' },
+    el('div', { class: 'cab' }, el('span', { class: 'num', text: n }), el('h2', { id: id + '-t', text: titulo }), el('p', { text: lede })));
+  return s;
+}
+
+function render(app) {
+  const m = D.meta, t = m.totais;
+  const hero = el('section', { class: 'hero' },
+    el('div', { class: 'eyebrow', text: `${m.casa} · comissão permanente · ${m.ano}` }),
+    el('h1', {}, m.nome + ' ', el('span', { class: 'sigla', text: m.sigla })),
+    el('p', { class: 'lede', text: `Quem está na comissão, quem relata e quem propõe, um projeto acompanhado do começo ao fim, como foi o ano e a rede de ligações entre deputados e proposições. Presidente: ${m.presidente}.` }),
+    el('div', { class: 'tiles' },
+      tile('Membros em 2026', NF.format(t.membros), `${t.titulares} titulares · ${t.suplentes} suplentes`),
+      tile('Reuniões deliberativas', NF.format(t.deliberativas), `de ${t.eventos} eventos · ${t.cancelados} cancelados`),
+      tile('Itens de pauta', NF.format(t.itens_pauta), `${NF.format(t.proposicoes)} proposições distintas`),
+      tile('Convidados em audiências', NF.format(t.convidados), 'nomes listados nas pautas')
+    ));
+  app.append(hero);
+  app.append(secSala(), secCaso(), secTempo(), secRede(), secNotas());
+  // animações de entrada: a página já está completa; ao entrar na tela, cada seção reencena a sua chegada
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.visto) { e.target.dataset.visto = '1'; animadores[e.target.id]?.(); }
+  }), { threshold: 0.2 });
+  app.querySelectorAll('section.bloco').forEach(s => io.observe(s));
+  limpezas.push(() => io.disconnect());
+}
+function svgMini(inner, w = 14, h = 14) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('width', w); s.setAttribute('height', h); s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = inner; return s;
+}
+function tile(k, v, d) { return el('div', { class: 'tile' }, el('span', { class: 'k', text: k }), el('span', { class: 'v', text: v }), el('span', { class: 'd', text: d })); }
+
+/* =================================================================
+   01–02 · A SALA E O PAPEL
+   Uma cena só, contada ao rolar: primeiro quem está na sala, depois o que cada um faz.
+   Coordenadas no viewBox 400 × 430. Texto do palco com no mínimo 13 unidades (≥ 11 px num celular de 375 px).
+   ================================================================= */
+const SALA = { W: 400, H: 430 };
+
+function secSala() {
+  const C = D.composicao, mem = C.membros;
+  const memById = new Map(mem.map(m => [m.id, m]));
+  const pesRede = new Map(D.rede.nos.filter(n => n.tipo === 'pessoa').map(n => [n.id, n]));
+  const projs = new Map(D.rede.nos.filter(n => n.tipo === 'projeto').map(n => [n.id, n]));
+  const ar = D.rede.arestas;
+  const rel = ar.filter(a => a.tipo === 'relator' && memById.has(a.a));
+  const autPL = ar.filter(a => a.tipo === 'autor' && projs.get(a.b) && projs.get(a.b).subtipo !== 'REQ');
+  const autREQ = ar.filter(a => a.tipo === 'autor' && projs.get(a.b) && projs.get(a.b).subtipo === 'REQ' && memById.has(a.a));
+  const foraIds = [...new Set(autPL.filter(a => !memById.has(a.a)).map(a => a.a))];
+  const fora = foraIds.map(id => { const p = pesRede.get(id) || {}; return { id, nome: p.nome || id, partido: p.partido || '', uf: p.uf || '', genero: p.genero || '', fora: true }; });
+  const N = mem.length, tit = mem.filter(m => m.status === 'Titular'), sup = mem.filter(m => m.status === 'Suplente');
+  const mesa = C.mesa.map(x => memById.get(x.id)).filter(Boolean);
+  const mesaIds = new Set(mesa.map(m => m.id));
+  const bancada = tit.filter(m => !mesaIds.has(m.id));
+  const campoN = (lista, c) => lista.filter(m => m.bloco === c).length;
+  const mulheres = mem.filter(m => m.genero === 'F');
+  const ufTop = d3.rollups(mem, v => v.length, m => m.uf).sort((a, b) => b[1] - a[1]);
+  const conta = (arr, k) => d3.rollup(arr, v => v.length, k);
+  const relPor = conta(rel, a => a.a), plPor = conta(autPL.filter(a => memById.has(a.a)), a => a.a), reqPor = conta(autREQ, a => a.a);
+  const pres = mesa[0];
+  const caso = D.caso && rel.find(a => a.b === D.caso.bill_id) ? rel.find(a => a.b === D.caso.bill_id) : rel[0];
+  const relCaso = caso ? memById.get(caso.a) : null;
+  const nomeCaso = D.caso && caso && caso.b === D.caso.bill_id ? D.caso.nome : (caso ? projs.get(caso.b).nome : '');
+  // achados para os títulos
+  const relOrd = [...relPor].sort((a, b) => b[1] - a[1]);
+  let acum = 0, kMet = 0; for (const [, n] of relOrd) { acum += n; kMet++; if (acum >= rel.length / 2) break; }
+  const topReq = [...reqPor].sort((a, b) => b[1] - a[1])[0];
+  const relSup = rel.filter(a => memById.get(a.a).status === 'Suplente').length, reqSup = autREQ.filter(a => memById.get(a.a).status === 'Suplente').length;
+  const partidosSala = d3.rollups(mem, v => v.length, m => m.partido).map(([p, n]) => ({ p, n, rel: d3.sum(mem.filter(m => m.partido === p), m => relPor.get(m.id) || 0) }));
+  const razao = partidosSala.filter(x => x.n >= 3).map(x => ({ ...x, r: (x.rel / rel.length) / (x.n / N) })).sort((a, b) => b.r - a.r);
+  const fmtR = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const nome = m => m.nome, pu = m => `${m.partido}/${m.uf}`;
+  const lista = arr => arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1];
+
+  const PASSOS = [
+    { id: 'sala-1', grupo: 'sala', titulo: `${nome(pres)} (${pu(pres)}) preside`,
+      texto: `A mesa fica na cabeceira: o presidente e ${mesa.length - 1} vice-presidentes${mesa.length > 1 ? ` (${lista(mesa.slice(1).map(m => `${m.nome}, ${m.partido}`))})` : ''}. É a presidência que monta a pauta e escolhe quem relata cada projeto.` },
+    { id: 'sala-2', grupo: 'sala', titulo: `O centro ocupa ${campoN(tit, 'Centro')} dos ${tit.length} lugares de titular`,
+      texto: `As bancadas em U ficam de frente para a mesa, com os titulares. Cada família de cor é um campo: vermelhos para esquerda e governo, ouros para o centro, azuis para a oposição. O tom e a sigla dizem o partido; o número ao lado da sigla conta titulares e suplentes. A maior parte das cadeiras vem de ${lista(ufTop.slice(0, 3).map(([u, n]) => `${u} (${n})`))}: ${d3.sum(ufTop.slice(0, 3), x => x[1])} das ${N}. Passe o mouse ou toque num bonequinho para ver o estado.` },
+    { id: 'sala-3', grupo: 'sala', titulo: `Atrás, junto à parede, ${sup.length} suplentes`,
+      texto: `Suplentes substituem titulares nas votações e também podem relatar e apresentar requerimentos. Cada um senta do mesmo lado da sala que a bancada do seu partido. Titular aparece preenchido; suplente, só no contorno.` },
+    { id: 'sala-4', grupo: 'sala', titulo: `${mulheres.length} mulheres em ${N} cadeiras`,
+      texto: `${mulheres.filter(m => m.status === 'Titular').length} são titulares e ${mulheres.filter(m => m.status === 'Suplente').length}, suplentes. ${mulheres.some(m => mesaIds.has(m.id)) ? `Na mesa: ${lista(mulheres.filter(m => mesaIds.has(m.id)).map(nome))}.` : 'Nenhuma está na mesa.'} A silhueta mais larga embaixo marca as mulheres.` },
+    { id: 's2', grupo: 'papel', titulo: 'A presidência escolhe quem relata',
+      texto: `Cada pasta é um projeto relatado com parecer aprovado na comissão em 2026. Quem designa o relator é a presidência: a pasta sai da mesa e pousa na bancada de quem vai relatar. ${relCaso ? `Aqui, o ${nomeCaso} vai para ${relCaso.nome} (${pu(relCaso)}). Vamos seguir esta pasta.` : ''}`, acao: D.caso && relCaso ? { rot: 'Seguir esta pasta agora ↓', alvo: 's3' } : null },
+    { id: 'papel-2', grupo: 'papel', titulo: `${kMet} deputados ficaram com metade das ${rel.length} pastas`,
+      texto: `${relPor.size} deputados relataram ao menos um projeto. ${relOrd.slice(0, 3).map(([id, n]) => `${memById.get(id).nome} (${memById.get(id).partido}) tem ${n}`).join('; ')}. As pilhas mostram se o volume é do partido ou de uma pessoa: ${relSup} das ${rel.length} pastas foram para suplentes.` },
+    { id: 'papel-3', grupo: 'papel', titulo: `${pct(fora.length ? autPL.filter(a => !memById.has(a.a)).length / autPL.length : 0)} dos projetos vêm de fora; ${pct(topReq ? topReq[1] / autREQ.length : 0)} dos requerimentos, de ${topReq ? memById.get(topReq[0]).nome : '–'}`,
+      texto: `A autoria corre no sentido contrário: folhas (projetos de lei pautados) e bilhetes (requerimentos) saem das bancadas para a mesa. ${fora.length} autores que não são da comissão entram pela porta com ${autPL.filter(a => !memById.has(a.a)).length} dos ${autPL.length} projetos. Os ${autREQ.length} requerimentos são todos de membros.` },
+    { id: 'papel-4', grupo: 'papel', titulo: razao.length ? (() => { const g = razao.filter(x => x.n >= 8), lo = g[g.length - 1]; return `${razao[0].p} relata ${fmtR(razao[0].r)}× o que a bancada faria esperar${lo && lo.p !== razao[0].p ? `; ${lo.p}, ${fmtR(lo.r)}×` : ''}`; })() : 'Pilhas por partido',
+      texto: `A sala se arruma em fileiras por partido, com as pilhas ao lado. A linha tracejada marca a pilha que o tamanho da bancada faria esperar: quem passa dela faz mais do que o tamanho, quem fica aquém faz menos. A base são titulares e suplentes (${N} cadeiras), porque suplentes também relatam e requerem: ${relSup} das ${rel.length} pastas e ${reqSup} dos ${autREQ.length} bilhetes ficaram com suplentes. Projetos de quem é de fora não entram na conta.` },
+  ];
+
+  const s = el('section', { class: 'bloco cena', id: 's1', 'aria-labelledby': 's1-t' },
+    el('div', { class: 'cab' }, el('span', { class: 'num', text: '01–02' }), el('h2', { id: 's1-t', text: 'A sala da comissão' }),
+      el('p', { text: 'Primeiro quem está na sala, depois o que cada um faz. Role a página: a sala ganha papel a cada passo.' })));
+  const palco = el('div', { class: 'palco', 'aria-hidden': 'false' });
+  const svgE = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svgE.id = 'sala'; svgE.setAttribute('viewBox', `0 0 ${SALA.W} ${SALA.H}`); svgE.setAttribute('role', 'img');
+  svgE.setAttribute('aria-label', `Planta da sala da comissão com ${N} cadeiras`);
+  palco.append(svgE, legendaSala());
+  const passos = el('div', { class: 'passos-sala' });
+  PASSOS.forEach((p, i) => passos.append(el('article', { class: 'passo-s', id: p.id, 'data-i': i },
+    el('span', { class: 'eyebrow', text: p.grupo === 'sala' ? `A sala · ${i + 1} de 4` : `O papel · ${i - 3} de 4` }),
+    el('h3', { text: p.titulo }), el('p', { text: p.texto }),
+    p.acao ? el('button', { class: 'btn sec seguir', type: 'button', onclick: () => document.getElementById(p.acao.alvo)?.scrollIntoView({ behavior: REDUZ ? 'auto' : 'smooth' }) }, p.acao.rot) : null)));
+  s.append(el('div', { class: 'scrolly' }, palco, passos));
+  s.append(el('p', { class: 'nota', text: 'Cadeiras: quem entrou na comissão em 2026 e segue marcado como ativo. Gênero como declarado à Justiça Eleitoral. Pastas: projetos com parecer aprovado na comissão em 2026, pelo relator do documento de parecer. Folhas: projetos de lei pautados em 2026, pelo autor principal. Bilhetes: requerimentos pautados em 2026.' }));
+  requestAnimationFrame(() => montaSala(svgE, passos, PASSOS, { mem, memById, mesa, mesaIds, bancada, sup, fora, rel, autPL, autREQ, relPor, plPor, reqPor, caso, relCaso, mulheres, partidosSala, N }));
+  return s;
+}
+
+function legendaSala() {
+  const L = el('div', { class: 'leg-sala' });
+  const it = (svg, t) => el('span', {}, svgMini(svg, 18, 18), t);
+  L.append(
+    it(`<g transform="translate(9,10)">${bonecoSVG('M', 'fill:var(--ink-2)')}</g>`, 'titular'),
+    it(`<g transform="translate(9,10)">${bonecoSVG('M', 'fill:var(--surface);stroke:var(--ink-2);stroke-width:1.3')}</g>`, 'suplente'),
+    it(`<g transform="translate(9,10)">${bonecoSVG('F', 'fill:var(--ink-2)')}</g>`, 'mulher'),
+    it(`<g transform="translate(5,5)">${PAPEL.pasta}</g>`, 'pasta: relatoria'),
+    it(`<g transform="translate(6,4)">${PAPEL.folha}</g>`, 'folha: projeto'),
+    it(`<g transform="translate(5,5)">${PAPEL.bilhete}</g>`, 'bilhete: requerimento'),
+    el('span', { class: 'campos' }, ...CAMPOS_ORD.map(c => el('span', {}, el('i', { style: `background:${FAMILIA[c][0]}` }), el('i', { style: `background:${FAMILIA[c][1]}` }), c))));
+  return L;
+}
+const CAMPOS_ORD = ['Esquerda e governo', 'Centro', 'Oposição'];
+// silhuetas: homem com tronco reto, mulher com silhueta mais larga embaixo; cabeça igual
+function bonecoSVG(g, estilo) {
+  const corpo = g === 'F' ? 'M-1.9,-1.6 L1.9,-1.6 Q3.1,-1.6 3.4,-0.2 L5,6 L-5,6 L-3.4,-0.2 Q-3.1,-1.6 -1.9,-1.6 Z'
+    : 'M-3.9,6 L-3.9,0.4 Q-3.9,-1.6 -1.8,-1.6 L1.8,-1.6 Q3.9,-1.6 3.9,0.4 L3.9,6 Z';
+  return `<circle cx="0" cy="-4.6" r="2.7" style="${estilo}"/><path d="${corpo}" style="${estilo}"/>`;
+}
+const PAPEL = {
+  pasta: '<path d="M0,1.3 L3,1.3 L4,0 L8,0 L8,6 L0,6 Z" style="fill:var(--ink-2);stroke:var(--surface);stroke-width:.6"/>',
+  folha: '<path d="M0,0 L4.3,0 L6,1.7 L6,8 L0,8 Z" style="fill:var(--raise);stroke:var(--ink);stroke-width:.7"/><path d="M1.2,3.4h3.6M1.2,5h3.6M1.2,6.6h2.4" style="stroke:var(--ink-2);stroke-width:.5"/>',
+  bilhete: '<rect x="0" y="0" width="6" height="6" transform="rotate(-10 3 3)" style="fill:var(--raise);stroke:var(--ink-2);stroke-width:.7;stroke-dasharray:1.3 .8"/>',
+};
+
+/* ---------- a sala, compartilhada pelas seções 01–02 e 04 ---------- */
+function salaLugares(bancada, sup, mesa) {
+  const ordSp = (a, b) => (ORDEM.get(a.partido) ?? 98) - (ORDEM.get(b.partido) ?? 98) || a.nome.localeCompare(b.nome);
+  const lugares = new Map(); // id -> {x,y,lado}
+  const espalha = (pessoas, slots) => { pessoas.forEach((p, i) => { const k = pessoas.length === 1 ? Math.floor(slots.length / 2) : Math.round(i * (slots.length - 1) / (pessoas.length - 1)); lugares.set(p.id, slots[k]); }); };
+  const bancoSlots = [];
+  for (let i = 0; i < 17; i++) bancoSlots.push({ x: 74, y: 112 + i * (318 - 112) / 16, lado: 'e' });
+  for (let i = 0; i < 16; i++) bancoSlots.push({ x: 106 + i * (294 - 106) / 15, y: 354, lado: 'b' });
+  for (let i = 0; i < 17; i++) bancoSlots.push({ x: 326, y: 318 - i * (318 - 112) / 16, lado: 'd' });
+  const paredeSlots = [];
+  for (let i = 0; i < 23; i++) paredeSlots.push({ x: 22, y: 100 + i * (392 - 100) / 22, lado: 'pe' });
+  for (let i = 0; i < 27; i++) paredeSlots.push({ x: 36 + i * (364 - 36) / 26, y: 408, lado: 'pb' });
+  for (let i = 0; i < 21; i++) paredeSlots.push({ x: 378, y: 392 - i * (392 - 122) / 20, lado: 'pd' });
+  espalha([...bancada].sort(ordSp), bancoSlots);
+  espalha([...sup].sort(ordSp), paredeSlots);
+  const mesaX = [200, 228, 172, 256, 144, 284, 116];
+  mesa.forEach((m, i) => lugares.set(m.id, { x: mesaX[i] ?? 200, y: 36, lado: 'm' }));
+  return lugares;
+}
+function salaPlanta(svg) {
+  const gSala = svg.append('g').attr('class', 'sala-planta');
+  gSala.append('path').attr('d', `M394,66 V8 H6 V420 H394 V106`).style('fill', 'none').style('stroke', 'var(--line-2)').style('stroke-width', 2.5).style('stroke-linejoin', 'round');
+  gSala.append('rect').attr('x', 6).attr('y', 8).attr('width', 388).attr('height', 412).style('fill', 'var(--surface)').lower();
+  gSala.append('line').attr('x1', 394).attr('y1', 106).attr('x2', 360).attr('y2', 106).style('stroke', 'var(--ink-2)').style('stroke-width', 1.6);
+  gSala.append('path').attr('d', 'M360,106 A34,34 0 0 1 394,72').style('fill', 'none').style('stroke', 'var(--line-2)').style('stroke-dasharray', '2 2');
+  gSala.append('text').attr('class', 'sala-t peq').attr('x', 386).attr('y', 58).attr('text-anchor', 'end').text('porta');
+  gSala.append('rect').attr('x', 132).attr('y', 48).attr('width', 136).attr('height', 12).attr('rx', 2).style('fill', 'var(--chip)').style('stroke', 'var(--line-2)');
+  [[86, 104, 10, 230], [304, 104, 10, 230], [86, 334, 228, 10]].forEach(([x, y2, w, h]) => gSala.append('rect').attr('x', x).attr('y', y2).attr('width', w).attr('height', h).attr('rx', 2).style('fill', 'var(--chip)').style('stroke', 'var(--line-2)'));
+  return gSala;
+}
+function salaRotulos(gRot, mem, mesaIds, lugares, partidos, esc = 1) {
+  function rotulosSala() {
+    const itens = partidos.map(p => {
+      const ms = mem.filter(m => m.partido === p && !mesaIds.has(m.id));
+      const base = ms.filter(m => m.status === 'Titular').length ? ms.filter(m => m.status === 'Titular') : ms;
+      const lados = d3.rollups(base, v => v.length, m => ({ e: 'e', pe: 'e', b: 'b', pb: 'b', d: 'd', pd: 'd' })[lugares.get(m.id).lado] || 'b').sort((a, b) => b[1] - a[1]);
+      const lado = lados.length ? lados[0][0] : 'b';
+      const pts = base.map(m => lugares.get(m.id));
+      return { p, n: mem.filter(m => m.partido === p).length, lado, pos: lado === 'b' ? d3.mean(pts, q => q.x) : d3.mean(pts, q => q.y) };
+    }).filter(x => x.pos != null);
+    const out = [], larg = i => ((i.p.length + String(i.n).length + 1) * 7.6 + 8) * esc;
+    ['e', 'd'].forEach(l => { const xs = itens.filter(i => i.lado === l).sort((a, b) => a.pos - b.pos); let fim = 96;
+      xs.forEach(i => { const w = larg(i); i.y = Math.max(i.pos, fim + w / 2); fim = i.y + w / 2; i.x = l === 'e' ? 50 : 352; i.rot = true; out.push(i); });
+      const exc = fim - 398; if (exc > 0) xs.forEach(i => { i.y -= exc; }); });
+    const bs = itens.filter(i => i.lado === 'b').sort((a, b) => a.pos - b.pos);
+    const ultimo = [-1e9, -1e9];
+    bs.forEach((i, k) => { const ln = k % 2, w = larg(i); i.x = Math.max(i.pos, ultimo[ln] + w); ultimo[ln] = i.x; i.y = 374 + ln * 16; out.push(i); });
+    return out;
+  }
+  const rotS = rotulosSala();
+  const rotSel = gRot.selectAll('text').data(rotS, d => d.p).join('text').attr('class', 'sala-t rot').attr('text-anchor', 'middle')
+    .attr('x', d => d.x).attr('y', d => d.y + 4).attr('transform', d => d.rot ? `rotate(-90 ${d.x} ${d.y})` : null)
+    .call(t => { t.append('tspan').attr('class', 'sg').text(d => d.p + ' '); t.append('tspan').attr('class', 'nn').text(d => d.n); });
+  return rotSel;
+}
+function montaSala(svgE, passosEl, PASSOS, Z) {
+  const { mem, memById, mesa, mesaIds, bancada, sup, fora, rel, autPL, autREQ, relPor, plPor, reqPor, caso, relCaso, mulheres, partidosSala, N } = Z;
+  const svg = d3.select(svgE);
+  const ordSp = (a, b) => (ORDEM.get(a.partido) ?? 98) - (ORDEM.get(b.partido) ?? 98) || a.nome.localeCompare(b.nome);
+  const lugares = salaLugares(bancada, sup, mesa);
+  // anel de visitantes (autores de fora) no piso do meio
+  const cols = 10;
+  fora.forEach((p, i) => lugares.set(p.id, { x: 200 + ((i % cols) - (cols - 1) / 2) * 17, y: 178 + Math.floor(i / cols) * 19, lado: 'v' }));
+  const PORTA = { x: 394, y: 86 };
+  /* ---------- fileiras do fim ---------- */
+  const partidos = [...new Set(mem.map(m => m.partido))].sort((a, b) => (ORDEM.get(a) ?? 98) - (ORDEM.get(b) ?? 98));
+  const fileiras = new Map(); let y = 62;
+  partidos.forEach(p => { const ms = mem.filter(m => m.partido === p).sort((a, b) => (a.status === 'Titular' ? 0 : 1) - (b.status === 'Titular' ? 0 : 1) || a.nome.localeCompare(b.nome));
+    const linhas = Math.ceil(ms.length / 10), h = linhas > 1 ? 27 : 18; fileiras.set(p, { y, h, ms }); y += h; });
+  const yFora = y; const fimFileiras = y + 18;
+  const COLX = [204, 270, 336], AREA = 38;
+  const totRel = rel.length, totPL = autPL.filter(a => memById.has(a.a)).length, totREQ = autREQ.length;
+  const porPartido = (mapa) => new Map(partidos.map(p => [p, d3.sum(mem.filter(m => m.partido === p), m => mapa.get(m.id) || 0)]));
+  const relP = porPartido(relPor), plP = porPartido(plPor), reqP = porPartido(reqPor);
+  const esper = (p, tot) => tot * fileiras.get(p).ms.length / N;
+  const uCol = [relP, plP, reqP].map((mp, k) => { const tot = [totRel, totPL, totREQ][k]; const mx = d3.max(partidos, p => Math.max(mp.get(p), esper(p, tot))); return Math.min(5, AREA / Math.max(1, mx)); });
+  const posFileira = m => { const f = fileiras.get(m.partido), i = f.ms.indexOf(m); return { x: 124 + (i % 10) * 7.4, y: f.y + 6 + Math.floor(i / 10) * 11 }; };
+
+  /* ---------- desenho fixo ---------- */
+  const gSala = salaPlanta(svg);
+  const gRot = svg.append('g'), gAnot = svg.append('g'), gPapel = svg.append('g'), gGente = svg.append('g'), gFil = svg.append('g').style('opacity', 0), gUF = svg.append('g');
+
+  /* ---------- gente ---------- */
+  const gente = [...mem, ...fora];
+  const tomDe = p => corP(p.partido);
+  const pessoaSel = gGente.selectAll('g.bc').data(gente, d => d.id).join('g').attr('class', 'bc').attr('tabindex', 0).attr('role', 'img')
+    .attr('aria-label', d => `${d.nome}, ${d.partido}/${d.uf}${d.fora ? ', de fora da comissão' : `, ${d.status}${d.cargo ? ', ' + d.cargo : ''}`}`);
+  pessoaSel.append('circle').attr('class', 'hit').attr('r', 8).attr('cy', 0).style('fill', 'transparent');
+  pessoaSel.append('g').attr('class', 'corpo').html(d => bonecoSVG(d.genero === 'F' ? 'F' : 'M',
+    (d.fora || d.status === 'Titular') ? `fill:${tomDe(d)};stroke:var(--surface);stroke-width:.6` : `fill:var(--surface);stroke:${tomDe(d)};stroke-width:1.4`));
+  const ufLabel = d => { gUF.selectAll('text').data(d ? [d] : []).join('text').attr('class', 'sala-t uf').attr('text-anchor', 'middle')
+    .attr('x', d => d._x).attr('y', d => d._y - 10).text(d => d.uf || '—'); };
+  const dica = (ev, d) => { ufLabel(d); mostra(ev, [['v', d.nome], ['l', `${d.partido} · ${d.uf}`, tomDe(d)],
+    ['m', d.fora ? 'de fora da comissão · autor de projeto pautado' : `${d.status}${d.cargo ? ' · ' + d.cargo : ''} · ${d.bloco}`],
+    ...(!d.fora && (relPor.get(d.id) || plPor.get(d.id) || reqPor.get(d.id)) ? [['l', `${relPor.get(d.id) || 0} pastas · ${plPor.get(d.id) || 0} folhas · ${reqPor.get(d.id) || 0} bilhetes`]] : [])]); };
+  let fixado = null;
+  svg.on('click', () => { fixado = null; ufLabel(null); esconde(); });
+  pessoaSel.on('click', (ev, d) => { ev.stopPropagation(); fixado = d; dica(ev, d); })
+    .on('pointerenter', dica).on('pointermove', move).on('pointerleave', () => { esconde(); ufLabel(fixado); })
+    .on('focus', function (ev, d) { const b = this.getBoundingClientRect(); dica({ clientX: b.right, clientY: b.top }, d); }).on('blur', () => { esconde(); ufLabel(null); });
+
+  const rotSel = salaRotulos(gRot, mem, mesaIds, lugares, partidos);
+
+  /* ---------- papéis ---------- */
+  const pilhaCont = new Map();
+  const posPasta = (id) => { const l = lugares.get(id), k = pilhaCont.get(id) || 0; pilhaCont.set(id, k + 1);
+    const base = { e: [88, l.y + 2], d: [306, l.y + 2], b: [l.x - 4, 335], m: [l.x - 4, 51], pe: [32, l.y + 1], pd: [360, l.y + 1], pb: [l.x - 4, 392] }[l.lado] || [l.x, l.y];
+    return { x: base[0] + k * .5, y: base[1] - k * 2.2 }; };
+  const pastas = rel.map((a, i) => ({ id: 'p' + i, tipo: 'pasta', de: a.a, b: a.b, caso: caso && a.b === caso.b }));
+  pastas.sort((a, b) => (b.caso - a.caso));
+  pastas.forEach(p => { p.sala = posPasta(p.de); });
+  let kF = 0, kB = 0;
+  const folhas = autPL.map((a, i) => ({ id: 'f' + i, tipo: 'folha', de: a.a, b: a.b, sala: { x: 160 - (kF % 3) * 1.2, y: 90 - (kF++) * .32 } }));
+  const bilhetes = autREQ.map((a, i) => ({ id: 'b' + i, tipo: 'bilhete', de: a.a, b: a.b, sala: { x: 236 + (kB % 3) * 1.2, y: 92 - (kB++) * .24 } }));
+  // posições nas fileiras
+  const posPilha = (col, partido, k, fora) => ({ x: COLX[col] + k * uCol[col], y: (fora ? yFora : fileiras.get(partido).y) + (fora ? 4 : (fileiras.get(partido).h - 9) / 2) });
+  const cntP = new Map();
+  const nk = (col, p) => { const key = col + p; const k = cntP.get(key) || 0; cntP.set(key, k + 1); return k; };
+  pastas.forEach(p => { const m = memById.get(p.de); p.fila = posPilha(0, m.partido, nk(0, m.partido)); });
+  folhas.forEach(p => { const m = memById.get(p.de); p.fila = m ? posPilha(1, m.partido, nk(1, m.partido)) : { x: COLX[1] + nk(1, '_fora') * Math.min(1.1, AREA / 60), y: yFora + 4 }; });
+  bilhetes.forEach(p => { const m = memById.get(p.de); p.fila = posPilha(2, m.partido, nk(2, m.partido)); });
+  const papeis = [...pastas, ...folhas, ...bilhetes];
+  const papelSel = gPapel.selectAll('g.pp').data(papeis, d => d.id).join('g').attr('class', d => 'pp ' + d.tipo).html(d => PAPEL[d.tipo]).style('opacity', 0);
+  const origem = d => { if (d.tipo === 'pasta') return { x: 196, y: 50 }; const l = lugares.get(d.de); return { x: l.x - 3, y: l.y - 4 }; };
+  papelSel.attr('transform', d => { const o = origem(d); return `translate(${o.x},${o.y})`; });
+
+  /* ---------- fileiras: rótulos, colunas e linhas do esperado ---------- */
+  gFil.append('text').attr('class', 'sala-t cab').attr('x', 8).attr('y', 30).text('Partido');
+  gFil.append('text').attr('class', 'sala-t cab').attr('x', 120).attr('y', 30).text('Cadeiras');
+  ['Pastas', 'Folhas', 'Bilhetes'].forEach((t, k) => gFil.append('text').attr('class', 'sala-t cab').attr('x', COLX[k]).attr('y', 30).text(t));
+  ['relatorias', 'projetos', 'requerim.'].forEach((t, k) => gFil.append('text').attr('class', 'sala-t peq').attr('x', COLX[k]).attr('y', 45).text(t));
+  partidos.forEach(p => { const f = fileiras.get(p);
+    gFil.append('line').attr('x1', 6).attr('x2', 394).attr('y1', f.y + f.h - 1).attr('y2', f.y + f.h - 1).style('stroke', 'var(--line)');
+    gFil.append('text').attr('class', 'sala-t rot').attr('x', 8).attr('y', f.y + Math.min(f.h, 18) / 2 + 5).call(t => { t.append('tspan').attr('class', 'sg').text(p + ' '); t.append('tspan').attr('class', 'nn').text(f.ms.length); });
+    [[relP, totRel], [plP, totPL], [reqP, totREQ]].forEach(([mp, tot], k) => {
+      const e = esper(p, tot), xe = COLX[k] + e * uCol[k] + 2;
+      gFil.append('line').attr('x1', xe).attr('x2', xe).attr('y1', f.y + 1).attr('y2', f.y + f.h - 3).style('stroke', 'var(--ink)').style('stroke-width', 1.2).style('stroke-dasharray', '2.5 2');
+      gFil.append('text').attr('class', 'sala-t num').attr('x', COLX[k] + AREA + 4).attr('y', f.y + Math.min(f.h, 18) / 2 + 5).text(mp.get(p) || 0)
+        .style('font-weight', (mp.get(p) || 0) > e * 1.25 ? 700 : 400);
+    }); });
+  gFil.append('text').attr('class', 'sala-t rot').attr('x', 8).attr('y', yFora + 12).text(`De fora · ${fora.length}`);
+  gFil.append('text').attr('class', 'sala-t num').attr('x', COLX[1] + AREA + 4).attr('y', yFora + 12).text(autPL.length - totPL);
+  gFil.append('line').attr('x1', 20).attr('x2', 34).attr('y1', fimFileiras + 18).attr('y2', fimFileiras + 18).style('stroke', 'var(--ink)').style('stroke-width', 1.2).style('stroke-dasharray', '2.5 2');
+  gFil.append('text').attr('class', 'sala-t peq').attr('x', 40).attr('y', fimFileiras + 22).text('o que o tamanho da bancada faria esperar');
+
+  /* ---------- estados ---------- */
+  const anota = (linhas) => { gAnot.selectAll('text').data(linhas, d => d.t).join(
+    e => e.append('text').attr('class', d => 'sala-t anot ' + (d.c || '')).style('opacity', 0).call(t => t.transition().duration(REDUZ ? 0 : 500).style('opacity', 1)),
+    u => u, x => x.transition().duration(REDUZ ? 0 : 250).style('opacity', 0).remove())
+    .attr('x', d => d.x).attr('y', d => d.y).attr('text-anchor', d => d.a || 'middle').text(d => d.t); };
+  const camp = c => [...bancada, ...mesa].filter(m => m.bloco === c).length;
+  const relMax = [...relPor].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const topReq = [...reqPor].sort((a, b) => b[1] - a[1])[0];
+  const ESTADOS = [
+    { pes: d => mesaIds.has(d.id) ? 1 : .18, rot: .25, anot: [{ x: 200, y: 84, t: 'Mesa: presidente e vices' }, { x: 200, y: 22, t: `Presidente · ${mesa[0].nome}`, c: 'forte' }] },
+    { pes: d => d.status === 'Titular' ? 1 : .18, rot: 1, anot: CAMPOS_ORD.map((c, i) => ({ x: 200, y: 170 + i * 24, t: `${c} · ${camp(c)}`, c: i === CAMPOS_ORD.map(camp).indexOf(Math.max(...CAMPOS_ORD.map(camp))) ? 'forte' : '' })) },
+    { pes: d => d.status === 'Suplente' ? 1 : .3, rot: 1, anot: [{ x: 200, y: 190, t: `${sup.length} suplentes`, c: 'forte' }, { x: 200, y: 210, t: 'junto à parede' }, { x: 200, y: 234, t: `${N - sup.length} titulares à frente` }] },
+    { pes: d => d.genero === 'F' ? 1 : .14, rot: .5, anot: [{ x: 200, y: 190, t: `${mulheres.length} mulheres`, c: 'forte' }, { x: 200, y: 212, t: `${mulheres.filter(m => m.status === 'Titular').length} titulares · ${mulheres.filter(m => m.status === 'Suplente').length} suplentes` }] },
+    { pes: d => (relCaso && d.id === relCaso.id) || mesaIds.has(d.id) ? 1 : .3, rot: .5, pastas: 'caso',
+      anot: relCaso ? [{ x: 200, y: 186, t: (D.caso && caso.b === D.caso.bill_id ? D.caso.nome : 'Projeto') + ' vai para', c: 'forte' }, { x: 200, y: 208, t: relCaso.nome }, { x: 200, y: 228, t: `${relCaso.partido}/${relCaso.uf}` }] : [] },
+    { pes: d => relPor.get(d.id) ? 1 : .25, rot: .6, pastas: 'todas',
+      anot: [{ x: 200, y: 168, t: `${rel.length} pastas · ${relPor.size} relatores`, c: 'forte' }, ...relMax.map(([id, n], i) => ({ x: 200, y: 194 + i * 21, t: `${memById.get(id).nome} · ${n}` }))] },
+    { pes: d => d.fora || plPor.get(d.id) || reqPor.get(d.id) ? 1 : .22, rot: .35, pastas: 'todas', fracas: true, autoria: true,
+      anot: [{ x: 200, y: 146, t: `${fora.length} autores de fora`, c: 'forte' }, { x: 200, y: 164, t: 'entram pela porta' }, { x: 200, y: 282, t: topReq ? memById.get(topReq[0]).nome : '', c: 'forte' }, { x: 200, y: 300, t: topReq ? `${topReq[1]} dos ${autREQ.length} bilhetes` : '' },
+        { x: 152, y: 98, t: `${autPL.length} folhas`, a: 'end' }, { x: 246, y: 98, t: `${autREQ.length} bilhetes`, a: 'start' }] },
+    { fileiras: true },
+  ];
+  let atual = -1;
+  function aplica(k, anima) {
+    if (k === atual) return; const ant = atual; atual = k;
+    const E = ESTADOS[k], dur = anima && !REDUZ ? 900 : 0;
+    passosEl.querySelectorAll('.passo-s').forEach(a => a.classList.toggle('ativo', +a.dataset.i === k));
+    const emFila = !!E.fileiras;
+    gSala.transition().duration(dur).style('opacity', emFila ? 0 : 1);
+    gRot.transition().duration(dur).style('opacity', emFila ? 0 : E.rot);
+    gFil.transition().duration(dur).delay(emFila ? dur * .6 : 0).style('opacity', emFila ? 1 : 0);
+    anota(emFila ? [] : E.anot);
+    // gente
+    pessoaSel.each(d => { let p;
+      if (d.fora) p = emFila || !(E.autoria) ? PORTA : lugares.get(d.id);
+      else p = emFila ? posFileira(d) : lugares.get(d.id);
+      d._x = p.x; d._y = p.y; });
+    const tp = pessoaSel.transition().duration(dur).delay((d, i) => anima && !REDUZ ? (d.fora ? i % 50 * 18 : (emFila ? (ORDEM.get(d.partido) ?? 0) * 40 : 0)) : 0);
+    tp.attr('transform', d => `translate(${d._x},${d._y}) scale(${emFila ? .62 : d.fora ? .82 : 1})`)
+      .style('opacity', d => d.fora ? (!emFila && E.autoria ? .95 : 0) : (emFila ? 1 : E.pes(d)));
+    // papéis
+    const vis = d => { if (emFila) return 1; if (d.tipo === 'pasta') return E.pastas === 'todas' ? (E.fracas ? .35 : 1) : E.pastas === 'caso' && d.caso ? 1 : 0; return E.autoria ? 1 : 0; };
+    const alvo = d => { if (emFila) return d.fila; if (d.tipo === 'pasta') return vis(d) ? d.sala : origem(d); return E.autoria ? d.sala : origem(d); };
+    papelSel.interrupt().transition().duration(anima && !REDUZ ? 1100 : 0)
+      .delay((d, i) => { if (!anima || REDUZ) return 0; if (d.tipo === 'pasta') return E.pastas === 'caso' ? 200 : (k === 5 && ant < 5 ? 150 + i * 28 : 0); return k === 6 && ant < 6 ? 200 + (i % 140) * 12 : 0; })
+      .ease(d3.easeCubicInOut)
+      .attrTween('transform', function (d) { const m = /translate\(([-\d.]+),([-\d.]+)\)/.exec(this.getAttribute('transform') || '') || [0, 0, 0];
+        const x0 = +m[1], y0 = +m[2], b = alvo(d), x1 = b.x, y1 = b.y, arco = emFila ? 0 : Math.min(60, Math.hypot(x1 - x0, y1 - y0) * .3);
+        return t => { const xx = x0 + (x1 - x0) * t, yy = y0 + (y1 - y0) * t - Math.sin(Math.PI * t) * arco; return `translate(${xx},${yy})`; }; })
+      .style('opacity', vis);
+  }
+  /* ---------- rolagem: um passo por vez ---------- */
+  const artigos = [...passosEl.querySelectorAll('.passo-s')];
+  let pend = false;
+  const confere = () => { pend = false; const lim = innerHeight * (matchMedia('(max-width: 899px)').matches ? .86 : .58); let k = 0;
+    artigos.forEach((a, i) => { if (a.getBoundingClientRect().top < lim) k = i; }); aplica(k, true); };
+  const onScroll = () => { if (!pend) { pend = true; requestAnimationFrame(confere); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  limpezas.push(() => removeEventListener('scroll', onScroll));
+  aplica(0, false);
+  confere();
+}
+
+/* =================================================================
+   03 · LINHA DO TEMPO (vertical, contada ao rolar)
+   Esquerda: o que se decide (uma folha por item de pauta). Direita: quem se ouve (um bonequinho por convidado).
+   Seminários e outros eventos são marcas pequenas na linha. Períodos sem reunião viram cortes com a contagem.
+   ================================================================= */
+const RECESSOS = [
+  { de: '2026-07-18', ate: '2026-07-31', rot: 'recesso parlamentar de julho' },
+  { de: '2026-08-16', ate: '2026-10-25', rot: 'campanha eleitoral' },
+  { de: '2026-12-23', ate: '2027-02-01', rot: 'recesso de fim de ano' },
+];
+const MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const diaBR = iso => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }); // AAAA-MM-DD no horário de Brasília
+const FOLHA_D = 'M0.6,0.6 H6 L8.4,3 V11.4 H0.6 Z';
+function folhaSVG(desf, caso) {
+  const tr = caso ? 'stroke:var(--ink);stroke-width:1.5' : 'stroke:var(--ink-2);stroke-width:.9';
+  if (desf === 'aprovado') return `<path d="${FOLHA_D}" style="fill:var(--ink-2);${tr}"/>`;
+  if (desf === 'vista') return `<path d="${FOLHA_D}" style="fill:var(--raise);${tr}"/><path d="M0.6,6.6 H8.4 V11.4 H0.6 Z" style="fill:var(--ink-2)"/><path d="${FOLHA_D}" style="fill:none;${tr}"/>`;
+  return `<path d="${FOLHA_D}" style="fill:var(--raise);${tr}"/><path d="M6,0.6 V3 H8.4" style="fill:none;stroke:var(--ink-2);stroke-width:.7"/>`;
+}
+const DESF_ROT = { 'aprovado': 'aprovado', 'vista': 'pedido de vista', 'retirado': 'retirado de pauta', 'não deliberado': 'não deliberado', 'sem resultado': 'sem resultado registrado', 'rejeitado': 'rejeitado', 'adiado': 'adiado', 'outro': 'outro' };
+
+function secTempo() {
+  const casoNome = D.caso ? D.caso.nome : '';
+  const evs = D.linha_do_tempo.eventos.map(e => ({ ...e, dia: diaBR(e.inicio), lado: e.faixa === 'Deliberativa' ? 'decide' : (e.faixa === 'Audiência pública' || (e.visitantes || []).length) ? 'ouve' : 'outro' }))
+    .sort((a, b) => a.inicio.localeCompare(b.inicio));
+  const real = evs.filter(e => !e.cancelado);
+  const delib = real.filter(e => e.lado === 'decide'), aud = real.filter(e => e.lado === 'ouve');
+  const tot = { reun: delib.length, itens: d3.sum(delib, e => e.pauta.length), aprov: d3.sum(delib, e => e.pauta.filter(i => i.desfecho === 'aprovado').length),
+    aud: aud.length, conv: d3.sum(aud, e => (e.visitantes || []).length) };
+  const maiorPauta = delib.reduce((a, b) => (b.pauta.length > (a?.pauta.length ?? -1) ? b : a), null);
+  const maisConv = aud.reduce((a, b) => ((b.visitantes || []).length > ((a?.visitantes || []).length ?? -1) ? b : a), null);
+  const s = secao('s4', '04', 'O ano da comissão', `Role para descer pelo ano. À esquerda, o que a comissão decide: cada reunião deliberativa estende uma folha por item da pauta. À direita, quem ela ouve: cada audiência estende um bonequinho por convidado.`);
+  s.append(el('div', { class: 'tl-leg' },
+    el('span', {}, svgMini(folhaSVG('aprovado'), 10, 12), 'aprovado'),
+    el('span', {}, svgMini(folhaSVG('retirado'), 10, 12), 'retirado ou não deliberado'),
+    el('span', {}, svgMini(folhaSVG('vista'), 10, 12), 'pedido de vista'),
+    el('span', {}, svgMini(`<g transform="translate(6,8)">${bonecoSVG('M', `fill:${FAMILIA['Sem partido'][0]}`)}</g>`, 12, 16), 'convidado, de fora'),
+    el('span', {}, el('i', { class: 'tl-mini' }), 'seminário, visita ou outro evento'),
+    el('span', {}, el('i', { class: 'tl-mini canc' }), 'cancelado'),
+    casoNome ? el('span', {}, svgMini('<path d="M3,0 V14" style="stroke:var(--ink);stroke-width:1.4"/><circle cx="3" cy="7" r="2.4" style="fill:var(--ink)"/>', 8, 14), `o ${casoNome}, que você acompanhou, foi à pauta nestas vezes`) : null));
+  const topo = el('div', { class: 'tl-topo' }, el('span', { class: 'lado e', text: 'O que se decide' }), el('span', { class: 'mes', id: 'tl-mes', text: MESES_LONGOS[+real[0].dia.slice(5, 7) - 1] }), el('span', { class: 'lado d', text: 'Quem se ouve' }));
+  const lista = el('div', { class: 'tl-lista' });
+  const wrap = el('div', { class: 'tl' }, topo, lista);
+  s.append(wrap);
+
+  // marcos, na data
+  const marcos = [...(D.linha_do_tempo.marcos || []).map(m => ({ data: m.data, fim: m.fim, rot: m.rotulo })),
+    ...RECESSOS.filter(r => r.de >= '2026-01-01' && r.de <= '2026-12-31' && !r.rot.startsWith('campanha')).map(r => ({ data: r.de, fim: r.ate, rot: r.rot[0].toUpperCase() + r.rot.slice(1) }))]
+    .sort((a, b) => a.data.localeCompare(b.data));
+  const fmtD = d => { const [y, m, dd] = d.split('-'); return `${+dd} ${MESES[+m - 1]}`; };
+  const motivo = (a, b) => { const r = RECESSOS.find(x => !(x.ate < a || x.de > b)); return r ? r.rot : ''; };
+  // sequência de linhas
+  const linhas = []; let mesAtual = null, mi = 0;
+  const pushMarcosAte = dia => { while (mi < marcos.length && marcos[mi].data <= dia) linhas.push({ k: 'marco', ...marcos[mi++] }); };
+  evs.forEach(e => {
+    pushMarcosAte(e.dia);
+    const mes = e.dia.slice(0, 7);
+    if (mes !== mesAtual) { linhas.push({ k: 'mes', mes }); mesAtual = mes; }
+    linhas.push({ k: 'ev', e });
+  });
+  while (mi < marcos.length) linhas.push({ k: 'marco', ...marcos[mi++] });
+  // cortes: entram logo depois da última reunião realizada antes da pausa (cancelamentos e marcos do período vêm depois)
+  const idxReal = linhas.map((L, i) => (L.k === 'ev' && !L.e.cancelado ? i : -1)).filter(i => i >= 0);
+  for (let j = idxReal.length - 1; j > 0; j--) {
+    const a = linhas[idxReal[j - 1]].e.dia, b = linhas[idxReal[j]].e.dia, g = Math.round((new Date(b) - new Date(a)) / 864e5);
+    if (g > 12) linhas.splice(idxReal[j - 1] + 1, 0, { k: 'corte', dias: g - 1, motivo: motivo(a, b), de: a, ate: b });
+  }
+
+  const resumo = e => {
+    const c = d3.rollup(e.pauta, v => v.length, i => (i.desfecho === 'aprovado' ? 'a' : i.desfecho === 'vista' ? 'v' : 'o'));
+    return e.lado === 'decide' ? `${e.pauta.length} itens: ${c.get('a') || 0} aprovados, ${c.get('o') || 0} retirados ou não deliberados${c.get('v') ? `, ${c.get('v')} com vista` : ''}`
+      : e.lado === 'ouve' ? `${(e.visitantes || []).length} convidados` : '';
+  };
+  const dicaEv = (ev, e) => mostra(ev, [['v', e.tema || e.categoria], ['l', `${e.categoria} · ${dataBR(e.inicio)}, ${horaBR(e.inicio)}`],
+    ...(resumo(e) ? [['l', resumo(e)]] : []), ...(e.pediram?.length ? [['m', 'Pediu: ' + e.pediram.map(p => `${p.nome} (${p.partido})`).join(', ')]] : []),
+    ['m', e.status + (e.caso ? ` · ${casoNome} na pauta` : '')]]);
+  const nomesItens = (arr, n = 3) => arr.slice(0, n).map(i => i.nome).join(', ') + (arr.length > n ? ` e mais ${arr.length - n}` : '');
+  function cartaoDecide(e, titulo) {
+    const ap = e.pauta.filter(i => i.desfecho === 'aprovado'), vi = e.pauta.filter(i => i.desfecho === 'vista'), fo = e.pauta.filter(i => !['aprovado', 'vista'].includes(i.desfecho));
+    const casoIt = e.pauta.find(i => i.caso);
+    return el('div', { class: 'tl-card' }, el('b', { text: titulo }), el('span', { class: 'sub', text: e.tema || e.categoria }),
+      casoIt ? el('p', { class: 'caso' }, el('strong', { text: `${casoNome}: ` }), casoIt.resultado || DESF_ROT[casoIt.desfecho]) : null,
+      ap.length ? el('p', {}, el('strong', { text: `Aprovados (${ap.length}): ` }), nomesItens(ap)) : null,
+      fo.length ? el('p', {}, el('strong', { text: `Retirados ou não deliberados (${fo.length}): ` }), nomesItens(fo)) : null,
+      vi.length ? el('p', {}, el('strong', { text: `Com vista (${vi.length}): ` }), nomesItens(vi)) : null);
+  }
+  function cartaoOuve(e, titulo) {
+    const v = e.visitantes || [];
+    return el('div', { class: 'tl-card' }, el('b', { text: titulo }), el('span', { class: 'sub', text: e.tema || e.categoria }),
+      e.pediram?.length ? el('p', {}, el('strong', { text: 'Pediu: ' }), e.pediram.map(p => `${p.nome} (${p.partido})`).join(', ')) : null,
+      v.length ? el('p', {}, el('strong', { text: `Vieram (${v.length}): ` }), v.slice(0, 4).map(x => x.desc ? `${x.nome}, ${x.desc.replace(/\s+/g, ' ').slice(0, 70)}` : x.nome).join('; ') + (v.length > 4 ? `; e mais ${v.length - 4}` : '')) : null);
+  }
+  const ordemDesf = { 'aprovado': 0, 'vista': 1 };
+  linhas.forEach(L => {
+    if (L.k === 'mes') { const [y, m] = L.mes.split('-'); lista.append(el('div', { class: 'tl-mes', 'data-mes': L.mes }, el('span', { text: `${MESES_LONGOS[+m - 1]} ${y}` }))); return; }
+    if (L.k === 'corte') { lista.append(el('div', { class: 'tl-corte' }, el('span', { text: `${L.dias} dias sem reunião${L.motivo ? `, ${L.motivo}` : ''}` }))); return; }
+    if (L.k === 'marco') { lista.append(el('div', { class: 'tl-marco' }, el('span', {}, el('b', { text: L.rot }), ` · ${fmtD(L.data)}${L.fim ? ` a ${fmtD(L.fim)}` : ''}`))); return; }
+    const e = L.e;
+    const cls = ['tl-ev', e.lado, e.cancelado ? 'cancelado' : '', e.caso ? 'caso' : ''].filter(Boolean).join(' ');
+    const row = el('div', { class: cls, 'data-id': e.id, 'data-mes': e.dia.slice(0, 7), tabindex: 0, 'aria-label': `${dataBR(e.inicio)}, ${e.categoria}${e.tema ? ': ' + e.tema : ''}${resumo(e) ? '. ' + resumo(e) : ''}${e.cancelado ? '. Cancelada' : ''}` });
+    const centro = el('div', { class: 'tl-centro' }, el('time', { datetime: e.dia, text: fmtD(e.dia) }), el('span', { class: 'tl-ponto' }));
+    const esq = el('div', { class: 'tl-esq' }), dir = el('div', { class: 'tl-dir' });
+    if (!e.cancelado && e.lado === 'decide' && e.pauta.length) {
+      const fls = el('div', { class: 'fls' });
+      fls.innerHTML = [...e.pauta].sort((a, b) => (ordemDesf[a.desfecho] ?? 2) - (ordemDesf[b.desfecho] ?? 2))
+        .map((i, k) => `<svg class="fl" style="--i:${k}" width="10" height="12" viewBox="0 0 9 12" data-k="${e.pauta.indexOf(i)}" aria-hidden="true">${folhaSVG(i.desfecho, i.caso)}</svg>`).join('');
+      fls.addEventListener('pointerover', ev => { const f = ev.target.closest('.fl'); if (!f) return; const i = e.pauta[+f.dataset.k];
+        mostra(ev, [['v', i.nome], ['l', DESF_ROT[i.desfecho] || i.desfecho], ['m', i.ementa], ...(i.caso ? [['m', 'o PL que você acompanhou']] : [])]); });
+      fls.addEventListener('pointermove', move); fls.addEventListener('pointerleave', esconde);
+      esq.append(fls);
+    }
+    if (!e.cancelado && e.lado === 'ouve' && (e.visitantes || []).length) {
+      const bns = el('div', { class: 'bns' });
+      bns.innerHTML = e.visitantes.map((v, k) => `<svg class="bn" style="--i:${k}" width="11" height="15" viewBox="-5.5 -8 11 15" data-k="${k}" aria-hidden="true">${bonecoSVG('M', `fill:${FAMILIA['Sem partido'][0]}`)}</svg>`).join('');
+      bns.addEventListener('pointerover', ev => { const f = ev.target.closest('.bn'); if (!f) return; const v = e.visitantes[+f.dataset.k];
+        mostra(ev, [['v', v.nome], ['l', v.desc || ''], ['m', e.tema || '']]); });
+      bns.addEventListener('pointermove', move); bns.addEventListener('pointerleave', esconde);
+      dir.append(bns);
+    }
+    // destaques
+    if (e === maiorPauta) esq.append(cartaoDecide(e, `Maior pauta do ano · ${e.pauta.length} itens`));
+    else if (e.caso && !e.cancelado && e.lado === 'decide') esq.append(cartaoDecide(e, `O ${casoNome}, que você acompanhou`));
+    if (e === maisConv) dir.append(cartaoOuve(e, `Audiência com mais convidados · ${(e.visitantes || []).length}`));
+    centro.addEventListener('pointerenter', ev => dicaEv(ev, e)); centro.addEventListener('pointermove', move); centro.addEventListener('pointerleave', esconde);
+    row.addEventListener('focus', () => { const b = row.getBoundingClientRect(); dicaEv({ clientX: b.left + b.width / 2, clientY: b.top }, e); });
+    row.addEventListener('blur', esconde);
+    row.addEventListener('click', ev => { if (!ev.target.closest('.fl,.bn,.tl-card')) dicaEv(ev, e); });
+    row.append(esq, centro, dir);
+    lista.append(row);
+  });
+  // fim: a síntese do ano (o fio termina na última reunião com o projeto)
+  const fimFio = null;
+  s.append(el('p', { class: 'tl-sintese', text: `Em ${D.meta.ano}, a ${D.meta.sigla} fez ${tot.reun} reuniões deliberativas, pautou ${NF.format(tot.itens)} itens e aprovou ${NF.format(tot.aprov)}; em ${tot.aud} audiências, ouviu ${NF.format(tot.conv)} convidados.` }));
+  s.append(el('p', { class: 'nota', text: 'Datas no horário de Brasília. Cortes marcam mais de 12 dias seguidos sem nenhuma reunião ou evento realizado. Convidados: nomes listados na pauta publicada da audiência; o gênero deles não é informado. Os itens aparecem do aprovado para o não decidido, a partir da linha.' }));
+
+  // fio do projeto do caso, desenhado depois que a página assenta
+  const fio = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); fio.setAttribute('class', 'tl-fio'); fio.setAttribute('aria-hidden', 'true');
+  lista.append(fio);
+  function desenhaFio() {
+    const pts = [...lista.querySelectorAll('.tl-ev.caso .tl-ponto')];
+    if (!pts.length) { fio.innerHTML = ''; return; }
+    const base = lista.getBoundingClientRect();
+    const c = pts.map(p => { const r = p.getBoundingClientRect(); return { x: r.left + r.width / 2 - base.left, y: r.top + r.height / 2 - base.top }; });
+    const fimEl = fimFio ? fimFio.getBoundingClientRect() : null;
+    const xf = c[0].x + 12, yFim = fimEl ? fimEl.top - base.top + fimEl.height / 2 : c[c.length - 1].y;
+    fio.setAttribute('width', base.width); fio.setAttribute('height', base.height); fio.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
+    fio.innerHTML = `<path d="M${xf},${c[0].y} V${yFim}" style="fill:none;stroke:var(--ink);stroke-width:1.3"/>` +
+      c.map(p => `<path d="M${p.x + 6},${p.y} H${xf}" style="stroke:var(--ink);stroke-width:1.3"/><circle cx="${xf}" cy="${p.y}" r="3" style="fill:var(--ink)"/>`).join('') +
+      (matchMedia('(max-width: 899px)').matches ? '' : `<text x="${xf + 9}" y="${c[0].y + 4}" style="font:13px var(--f-body);fill:var(--ink-2)">o PL que você acompanhou foi à pauta nestas vezes</text>`);
+  }
+  requestAnimationFrame(() => requestAnimationFrame(desenhaFio));
+  const ro = new ResizeObserver(() => desenhaFio()); ro.observe(lista);
+  // mês fixo no topo e entrada das fileiras
+  // o mês do topo é o da primeira reunião visível logo abaixo da barra
+  const linhasEv = [...lista.querySelectorAll('.tl-ev')];
+  const mesEl = topo.querySelector('#tl-mes');
+  let pend = false;
+  const atualizaMes = () => { pend = false; const lim = topo.getBoundingClientRect().bottom; let m = linhasEv[0];
+    for (const x of linhasEv) { if (x.getBoundingClientRect().bottom > lim) { m = x; break; } m = x; }
+    const [y, mm] = m.dataset.mes.split('-'); const t = `${MESES_LONGOS[+mm - 1]} ${y}`; if (mesEl.textContent !== t) mesEl.textContent = t; };
+  const onScroll = () => { if (!pend) { pend = true; requestAnimationFrame(atualizaMes); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  lista.querySelectorAll('.tl-ev, .tl-corte, .tl-marco').forEach(x => io.observe(x));
+  limpezas.push(() => { removeEventListener('scroll', onScroll); ro.disconnect(); io.disconnect(); });
+  requestAnimationFrame(atualizaMes);
+  return s;
+}
+
+/* =================================================================
+   03 · A VIAGEM DE UMA PASTA
+   A mesma sala das seções 01–02. Cada passo da tramitação é um movimento da pasta; quem age é o bonequinho.
+   As cenas vêm do arquivo do caso (D.caso.cenas). Texto do palco com 14,5 unidades: o palco ocupa no máximo
+   metade da altura do celular, e assim os rótulos ficam com 11 px ou mais.
+   ================================================================= */
+const dataLonga = iso => { const [y, m, d] = iso.split('-'); return `${+d} de ${MESES_LONGOS[+m - 1]} de ${y}`; };
+
+function secCaso() {
+  const C = D.caso;
+  if (!C || !C.cenas) return secao('s3', '03', 'Um projeto na comissão', 'O caso desta comissão ainda não foi preparado.');
+  const mem = D.composicao.membros, memById = new Map(mem.map(m => [m.id, m]));
+  const mesa = D.composicao.mesa.map(x => memById.get(x.id)).filter(Boolean), mesaIds = new Set(mesa.map(m => m.id));
+  const tit = mem.filter(m => m.status === 'Titular'), sup = mem.filter(m => m.status === 'Suplente');
+  const bancada = tit.filter(m => !mesaIds.has(m.id));
+  const s = secao('s3', '03', `A viagem de uma pasta: ${C.nome}`, 'A pasta que saiu da mesa na seção 02. Vamos segui-la de bancada em bancada, até sair pela porta da sala.');
+  const barra = el('div', { class: 'cs-barra' });
+  const bsvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  bsvg.setAttribute('viewBox', '0 0 400 60'); bsvg.setAttribute('role', 'img'); bsvg.setAttribute('aria-label', `Caminho do ${C.nome} no ano: as vezes em que foi à pauta`);
+  barra.append(bsvg, el('p', { class: 'cs-barra-leg', text: 'Prévia do caminho: as mesmas folhas voltam na linha do tempo da seção 04.' }));
+  const palco = el('div', { class: 'palco cs-palco' });
+  const svgE = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svgE.id = 'caso-sala'; svgE.setAttribute('viewBox', `0 0 ${SALA.W} ${SALA.H}`); svgE.setAttribute('role', 'img');
+  svgE.setAttribute('aria-label', `A sala da comissão e a pasta do ${C.nome}`);
+  palco.append(svgE);
+  const passos = el('div', { class: 'passos-sala cs-passos' });
+  C.cenas.forEach((c, i) => passos.append(el('article', { class: 'passo-s', 'data-i': i },
+    el('span', { class: 'eyebrow', text: `${dataLonga(c.data)} · ${i + 1} de ${C.cenas.length}` }), el('h3', { text: c.titulo }), el('p', { text: c.texto }))));
+  s.append(barra, el('div', { class: 'scrolly cs-scrolly' }, palco, passos));
+  const nota = el('p', { class: 'nota cs-nota' }, el('strong', { text: 'Ementa: ' }), C.ementa + ' ');
+  C.links.forEach((l, i) => { nota.append(i ? ' · ' : '', el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.rotulo })); });
+  nota.append(`. ${C.fonte}`);
+  s.append(nota);
+  requestAnimationFrame(() => montaCaso(svgE, bsvg, barra, passos, { mem, memById, mesa, mesaIds, bancada, sup }));
+  return s;
+}
+
+function montaCaso(svgE, bsvg, barraEl, passosEl, Z) {
+  const C = D.caso, cenas = C.cenas;
+  const { mem, memById, mesa, mesaIds, bancada, sup } = Z;
+  const svg = d3.select(svgE);
+  const lugares = salaLugares(bancada, sup, mesa);
+  const partidos = [...new Set(mem.map(m => m.partido))].sort((a, b) => (ORDEM.get(a) ?? 98) - (ORDEM.get(b) ?? 98));
+  const cam = svg.append('g'), raiz = cam.append('g'); // a câmera aproxima e abre; só a sala entra nela
+  salaPlanta(raiz);
+  const gRot = raiz.append('g').style('opacity', .45);
+  salaRotulos(gRot, mem, mesaIds, lugares, partidos, 14.5 / 13.5);
+  const gGente = raiz.append('g');
+  const gCorr = svg.append('g').style('opacity', 0), gNotas = svg.append('g'), gCentro = svg.append('g'), gPasta = svg.append('g');
+  const K = 0.55, T = { x: 4, y: 66 }; // sala encolhida no último passo
+  const iTroca = cenas.findIndex(c => c.trocaCor);
+  const relId = iTroca >= 0 ? cenas[iTroca].quem[0] : null;
+  const tomRel = i => (iTroca >= 0 && i < iTroca ? cor(cenas[iTroca].trocaCor[0]) : cor(cenas[iTroca]?.trocaCor?.[1] || memById.get(relId)?.partido));
+  /* ---------- gente ---------- */
+  const gente = mem.map(m => ({ ...m, l: lugares.get(m.id) }));
+  const pessoaSel = gGente.selectAll('g.bc').data(gente, d => d.id).join('g').attr('class', 'bc').attr('transform', d => `translate(${d.l.x},${d.l.y})`)
+    .attr('tabindex', 0).attr('role', 'img').attr('aria-label', d => `${d.nome}, ${d.partido}/${d.uf}, ${d.status}`);
+  pessoaSel.append('circle').attr('r', 8).style('fill', 'transparent');
+  pessoaSel.append('g').attr('class', 'corpo').html(d => bonecoSVG(d.genero === 'F' ? 'F' : 'M', d.status === 'Titular'
+    ? `fill:${d.id === relId ? tomRel(0) : corP(d.partido)};stroke:var(--surface);stroke-width:.6` : `fill:var(--surface);stroke:${corP(d.partido)};stroke-width:1.4`));
+  pessoaSel.on('pointerenter', (ev, d) => mostra(ev, [['v', d.nome], ['l', `${d.partido} · ${d.uf}`, corP(d.partido)], ['m', `${d.status}${d.cargo ? ' · ' + d.cargo : ''}`]]))
+    .on('pointermove', move).on('pointerleave', esconde);
+  /* ---------- corredor do despacho ---------- */
+  const desp = C.despacho.filter(c => c !== D.meta.sigla);
+  const atual = desp.indexOf(C.posicao_atual);
+  gCorr.append('rect').attr('x', 236).attr('y', 96).attr('width', 160).attr('height', 328).attr('rx', 4).style('fill', 'var(--chip)').style('stroke', 'var(--line-2)');
+  gCorr.append('text').attr('class', 'sala-t peq').attr('x', 316).attr('y', 116).attr('text-anchor', 'middle').text('corredor');
+  const quebra = (t, n = 17) => { const ps = t.split(' '), out = ['']; ps.forEach(w => { if ((out[out.length - 1] + ' ' + w).trim().length > n) out.push(w); else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim(); }); return out; };
+  const portaY = i => 150 + i * 72;
+  desp.forEach((c, i) => {
+    const y = portaY(i), ativa = i === atual, g = gCorr.append('g').style('opacity', ativa ? 1 : .55);
+    g.append('rect').attr('x', 372).attr('y', y - 20).attr('width', 20).attr('height', 40).attr('rx', 2)
+      .style('fill', ativa ? 'var(--surface)' : 'none').style('stroke', ativa ? 'var(--ink)' : 'var(--muted)').style('stroke-width', ativa ? 2 : 1.3).style('stroke-dasharray', ativa ? null : '3 2');
+    g.append('text').attr('class', 'sala-t ' + (ativa ? 'forte' : 'cab')).attr('x', 364).attr('y', y - 6).attr('text-anchor', 'end').text(c + (ativa ? ' · agora' : ''));
+    quebra((C.despacho_nomes || {})[c] || '').forEach((ln, k) => g.append('text').attr('class', 'sala-t peq').attr('x', 364).attr('y', y + 12 + k * 16).attr('text-anchor', 'end').text(ln));
+  });
+  /* ---------- pasta ---------- */
+  const pasta = gPasta.append('g').attr('class', 'cs-pasta');
+  pasta.append('g').attr('transform', 'translate(-10,-7) scale(2.5)').html(PAPEL.pasta);
+  const banca = id => { const l = lugares.get(id); const m = { e: [91, l.y], d: [309, l.y], b: [l.x, 337], m: [l.x, 54], pe: [38, l.y], pd: [362, l.y], pb: [l.x, 393] }[l.lado] || [l.x, l.y]; return { x: m[0], y: m[1] }; };
+  const naSala = (p, enc) => (enc ? { x: T.x + p.x * K, y: T.y + p.y * K } : p);
+  const ponto = (key, enc) => {
+    if (key === 'mesa') return naSala({ x: 200, y: 54 }, enc);
+    if (key === 'porta') return naSala({ x: 404, y: 86 }, true);
+    if (key === 'corredor') return { x: 382, y: portaY(Math.max(0, atual)) };
+    return naSala(banca(key), enc);
+  };
+  /* ---------- câmera ---------- */
+  const fig = id => { const l = lugares.get(id); return l ? [l, banca(id)] : []; };
+  const notaPt = id => { const l = lugares.get(id); if (!l) return []; const lado = { e: 'e', pe: 'e', d: 'd', pd: 'd' }[l.lado]; return lado ? [{ x: lado === 'e' ? 190 : 210, y: l.y }] : []; };
+  let acum = [];
+  const CAM = cenas.map(c => {
+    if (c.tipo === 'saida') return { k: 1, x: 200, y: 215 };
+    (c.pasta || []).forEach(k => { if (k === 'mesa') acum.push({ x: 200, y: 54 }, { x: 200, y: 100 }); else if (lugares.has(k)) acum.push(...fig(k)); });
+    (c.quem || []).forEach(id => acum.push(...fig(id), ...notaPt(id)));
+    if (c.tipo === 'aprovacao') acum.push({ x: 6, y: 8 }, { x: 394, y: 420 });
+    const pad = 40, xs = acum.map(q => q.x), ys = acum.map(q => q.y);
+    const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+    const k = Math.max(1, Math.min(2.4, SALA.W / (x1 - x0), SALA.H / (y1 - y0)));
+    const hw = SALA.W / 2 / k, hh = SALA.H / 2 / k;
+    return { k, x: Math.max(hw, Math.min(SALA.W - hw, (x0 + x1) / 2)), y: Math.max(hh, Math.min(SALA.H - hh, (y0 + y1) / 2)) };
+  });
+  const camT = c => `translate(${SALA.W / 2 - c.x * c.k},${SALA.H / 2 - c.y * c.k}) scale(${c.k})`;
+  const proj = (q, c) => ({ x: SALA.W / 2 + (q.x - c.x) * c.k, y: SALA.H / 2 + (q.y - c.y) * c.k });
+  /* ---------- barra do caminho ---------- */
+  const bar = d3.select(bsvg);
+  const nos = cenas.map((c, i) => ({ c, i })).filter(x => x.c.barra);
+  const dias = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+  let u = 0; const xs = [];
+  nos.forEach((n, k) => { if (k) { const g = dias(nos[k - 1].c.data, n.c.data); n.corte = g > 45 ? `${Math.round(g / 30)} meses` : null; u += n.corte ? 1.7 : 1; } xs.push(u); });
+  const X = v => 44 + v * (318 / Math.max(1, u));
+  bar.append('path').attr('d', `M10,0 V24 H${X(xs[xs.length - 1])}`).style('fill', 'none').style('stroke', 'var(--ink-2)').style('stroke-width', 1.3);
+  bar.append('circle').attr('cx', 10).attr('cy', 24).attr('r', 3).style('fill', 'var(--ink)');
+  const gSeg = bar.append('g'), gNo = bar.append('g');
+  nos.forEach((n, k) => {
+    n.x = X(xs[k]);
+    if (n.corte) { const xm = (X(xs[k - 1]) + n.x) / 2;
+      gNo.append('path').attr('d', `M${xm - 6},29 L${xm - 2},19 M${xm + 2},29 L${xm + 6},19`).style('stroke', 'var(--ink-2)').style('stroke-width', 1.3);
+      gNo.append('rect').attr('x', xm - 9).attr('y', 21).attr('width', 18).attr('height', 6).style('fill', 'var(--bg)').lower();
+      gNo.append('text').attr('class', 'sala-t peq corte-t').attr('x', xm).attr('y', 13).attr('text-anchor', 'middle').text(n.corte); }
+    const g = gNo.append('g').attr('class', 'cs-no').attr('transform', `translate(${n.x},24)`);
+    g.append('circle').attr('class', 'anel').attr('r', 12).style('fill', 'var(--bg)').style('stroke', 'var(--ink)').style('stroke-width', 2).style('opacity', 0);
+    if (n.c.desf) g.append('g').attr('transform', 'translate(-6.3,-8.5) scale(1.4)').html(folhaSVG(n.c.desf));
+    else if (n.c.tipo === 'saida') g.append('rect').attr('x', -5).attr('y', -9).attr('width', 10).attr('height', 18).attr('rx', 1.5).style('fill', 'var(--surface)').style('stroke', 'var(--ink)').style('stroke-width', 1.5);
+    else g.append('g').attr('transform', 'translate(-8,-6) scale(2)').html(PAPEL.pasta);
+    g.append('text').attr('class', 'sala-t rot-b').attr('y', 30).attr('text-anchor', 'middle').text(n.c.barra);
+  });
+  const segLabel = bar.append('text').attr('class', 'sala-t peq').attr('text-anchor', 'middle').attr('y', 13);
+  function acendeBarra(i) {
+    const atualNo = nos.filter(n => n.i <= i).pop();
+    gNo.selectAll('.cs-no').each(function (_, k) { const on = nos[k] === atualNo && nos[k].i === i;
+      d3.select(this).select('.anel').transition().duration(300).style('opacity', on ? 1 : 0);
+      d3.select(this).select('text').style('font-weight', on ? 700 : 400).style('fill', on ? 'var(--ink)' : 'var(--ink-2)'); });
+    gSeg.selectAll('*').remove(); segLabel.text('');
+    if (atualNo && atualNo.i !== i) { const prox = nos[nos.indexOf(atualNo) + 1];
+      if (prox) { gSeg.append('line').attr('x1', atualNo.x).attr('x2', prox.x).attr('y1', 24).attr('y2', 24).style('stroke', 'var(--ink)').style('stroke-width', 4).style('stroke-linecap', 'round');
+        const c = cenas[i]; segLabel.attr('x', (atualNo.x + prox.x) / 2).text(c.tipo === 'troca' ? 'troca de partido' : c.tipo === 'vista' ? `vista · ${c.dias} dias` : ''); } }
+    // o rótulo do trecho aceso tem prioridade sobre o rótulo de um corte que ele cruzaria
+    let sb = null; try { sb = segLabel.text() ? segLabel.node().getBBox() : null; } catch (e) { sb = null; }
+    gNo.selectAll('text.corte-t').style('opacity', function () { if (!sb) return 1; let b; try { b = this.getBBox(); } catch (e) { return 1; } return b.x < sb.x + sb.width + 4 && sb.x < b.x + b.width + 4 ? 0 : 1; });
+  }
+  /* ---------- estados ---------- */
+  const nomeNota = (id, txt) => {
+    const l = lugares.get(id), p = memById.get(id); if (!l || !p) return [];
+    const lado = { e: 'e', pe: 'e', d: 'd', pd: 'd', b: 'b', pb: 'b', m: 'm' }[l.lado];
+    const x = lado === 'e' ? 104 : lado === 'd' ? 296 : lado === 'm' ? l.x : Math.max(130, Math.min(270, l.x));
+    const y = lado === 'b' ? 300 : lado === 'm' ? 20 : Math.max(118, Math.min(312, l.y));
+    const a = lado === 'e' ? 'start' : lado === 'd' ? 'end' : 'middle';
+    const fio = lado === 'e' ? [l.x + 7, l.y - 2, x - 4, y - 5] : lado === 'd' ? [l.x - 7, l.y - 2, x + 4, y - 5] : lado === 'b' ? [l.x, l.y - 10, x, y + 22] : null;
+    return [{ k: id, x, y, a, nome: p.nome, txt, fio }];
+  };
+  let atualI = -1, contador = null;
+  function aplica(i, anima) {
+    if (i === atualI) return; const ant = atualI; atualI = i;
+    const c = cenas[i], dur = anima && !REDUZ ? 650 : 0, saida = c.tipo === 'saida';
+    passosEl.querySelectorAll('.passo-s').forEach(a => a.classList.toggle('ativo', +a.dataset.i === i));
+    acendeBarra(i);
+    raiz.transition().duration(dur * 1.4).attr('transform', saida ? `translate(${T.x},${T.y}) scale(${K})` : 'translate(0,0) scale(1)');
+    cam.transition().duration(dur * 1.5).ease(d3.easeCubicInOut).attr('transform', camT(CAM[i]));
+    const P = q => proj(q, CAM[i]);
+    gRot.transition().duration(dur).style('opacity', saida ? 0 : .45);
+    gCorr.transition().duration(dur).delay(saida ? dur : 0).style('opacity', saida ? 1 : 0);
+    const quem = new Set(c.quem || []);
+    pessoaSel.transition().duration(dur).style('opacity', d => c.tipo === 'aprovacao' ? (d.status === 'Titular' ? 1 : .22) : saida ? (quem.has(d.id) ? 1 : .4) : (quem.has(d.id) ? 1 : .3));
+    // a relatora muda de cor na troca de partido, na frente do leitor
+    if (relId) { const corpo = pessoaSel.filter(d => d.id === relId).select('.corpo').selectAll('circle,path');
+      const alvo = tomRel(i);
+      if (c.tipo === 'troca' && anima && ant < i && !REDUZ) corpo.style('fill', tomRel(i - 1)).transition().delay(dur * 1.6).duration(900).style('fill', alvo);
+      else corpo.interrupt().style('fill', alvo); }
+    // notas com os nomes
+    const notas = saida ? [] : Object.entries(c.nota || {}).flatMap(([id, t]) => nomeNota(id, t)).map(n => { const q = P(n), f = n.fio ? [P({ x: n.fio[0], y: n.fio[1] }), P({ x: n.fio[2], y: n.fio[3] })] : null;
+      return { ...n, x: Math.max(8, Math.min(392, q.x)), y: Math.max(30, Math.min(410, q.y)), fio: f ? [f[0].x, f[0].y, f[1].x, f[1].y] : null }; });
+    const gn = gNotas.selectAll('g.nt').data(notas, d => d.k + d.txt).join(e => { const g = e.append('g').attr('class', 'nt').style('opacity', 0);
+      g.append('line').style('stroke', 'var(--ink)').style('stroke-width', 1);
+      g.append('text').attr('class', 'sala-t anot forte n1'); g.append('text').attr('class', 'sala-t peq n2'); return g; }, u => u, x => x.transition().duration(200).style('opacity', 0).remove());
+    gn.select('line').attr('x1', d => d.fio ? d.fio[0] : 0).attr('y1', d => d.fio ? d.fio[1] : 0).attr('x2', d => d.fio ? d.fio[2] : 0).attr('y2', d => d.fio ? d.fio[3] : 0).style('display', d => d.fio ? null : 'none');
+    gn.select('.n1').attr('x', d => d.x).attr('y', d => d.y).attr('text-anchor', d => d.a).text(d => d.nome);
+    gn.select('.n2').attr('x', d => d.x).attr('y', d => d.y + 17).attr('text-anchor', d => d.a).text(d => d.txt);
+    gn.transition().delay(dur * .5).duration(dur).style('opacity', 1);
+    // Marcon: voto contrário marcado com um X ao lado do bonequinho
+    gNotas.selectAll('text.xis').data(c.tipo === 'aprovacao' ? (c.quem || []) : [], d => d).join(e => e.append('text').attr('class', 'sala-t xis').style('opacity', 0).call(t => t.transition().delay(dur).duration(dur).style('opacity', 1)), u => u, x => x.remove())
+      .attr('x', d => P(lugares.get(d)).x + (['d', 'pd'].includes(lugares.get(d).lado) ? -14 : 9)).attr('y', d => P(lugares.get(d)).y + 4).text('✕');
+    // data e resultado, no centro da sala (ou no topo do corredor no fim)
+    clearInterval(contador);
+    const relProx = saida && c.quem?.[0] ? memById.get(c.quem[0]) : null;
+    const linhasC = saida ? [{ t: '15 jun → 15 dez 2026', c: 'forte', x: 316, y: 80 }, { t: D.meta.sigla, c: 'forte', x: 114, y: 58 },
+      ...(relProx ? [{ t: `${relProx.nome} (${relProx.partido}/${relProx.uf})`, c: 'forte', x: 114, y: 326 }, { t: `${relProx.status.toLowerCase()} aqui, relata`, x: 114, y: 344 }, { t: `na ${C.posicao_atual}`, x: 114, y: 362 }] : [])]
+      : [{ t: dataLonga(c.data), c: 'forte data', x: 12, y: 26, a: 'start' }, ...(c.resultado ? [{ t: c.resultado.join(' · '), ...P({ x: 200, y: 84 }) }] : [])];
+    if (c.tipo === 'vista') linhasC.push({ t: '0 dias de vista', ...P({ x: 200, y: 84 }), id: 'cont' });
+    gCentro.selectAll('text').data(linhasC, d => d.t + (d.id || '')).join(e => e.append('text').style('opacity', 0).call(t => t.transition().duration(dur).style('opacity', 1)), u => u, x => x.remove())
+      .attr('class', d => 'sala-t anot ' + (d.c || '')).attr('x', d => d.x).attr('y', d => d.y).attr('text-anchor', d => d.a || 'middle').text(d => d.t);
+    if (c.tipo === 'vista') { const alvo = c.dias || 0, txt = gCentro.selectAll('text').filter(d => d.id === 'cont');
+      if (!anima || REDUZ) txt.text(`${alvo} dias de vista`);
+      else { let n = 0; contador = setInterval(() => { n++; txt.text(`${n} ${n === 1 ? 'dia' : 'dias'} de vista`); if (n >= alvo) clearInterval(contador); }, 260); } }
+    // a pasta percorre a rota do passo; voltando no texto, vai direto ao último ponto
+    const rota = (c.pasta || []).map(k => { const q = ponto(k, saida && k === 'mesa'); return saida ? q : P(q); });
+    pasta.interrupt();
+    const pontos = rota.length ? (anima && ant === i - 1 && !REDUZ ? rota : [rota[rota.length - 1]]) : [];
+    if (!pontos.length) return;
+    if (pontos.length === 1 || !anima) { pasta.transition().duration(anima && !REDUZ ? 600 : 0).attr('transform', `translate(${pontos[pontos.length - 1].x},${pontos[pontos.length - 1].y})`); return; }
+    let t = pasta.transition().duration(saida ? dur * 1.4 : 300).attr('transform', `translate(${pontos[0].x},${pontos[0].y})`);
+    pontos.slice(1).forEach(p => { t = t.transition().duration(700).ease(d3.easeCubicInOut).attr('transform', `translate(${p.x},${p.y})`); });
+  }
+  /* ---------- rolagem ---------- */
+  const artigos = [...passosEl.querySelectorAll('.passo-s')];
+  let pend = false;
+  const confere = () => { pend = false; const lim = innerHeight * (matchMedia('(max-width: 899px)').matches ? .88 : .58); let k = 0;
+    artigos.forEach((a, j) => { if (a.getBoundingClientRect().top < lim) k = j; }); aplica(k, true); };
+  const onScroll = () => { if (!pend) { pend = true; requestAnimationFrame(confere); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--barra-h', barraEl.offsetHeight + 'px')); ro.observe(barraEl);
+  limpezas.push(() => { removeEventListener('scroll', onScroll); ro.disconnect(); clearInterval(contador); });
+  cam.attr('transform', camT(CAM[0]));
+  aplica(0, false);
+  confere();
+}
+
+/* =================================================================
+   05 · REDE
+   Topologia vem do trabalho em conjunto (assinatura, relatoria, autoria).
+   Partido é só cor e contorno; conflito (vista, retirada, voto em separado, voto contrário) é ligação à parte, sem força.
+   ================================================================= */
+const COOP = { autor: 'autoria', coautor: 'autoria', subscreveu: 'autoria', relator: 'relatoria', leu_parecer: 'relatoria' };
+const CONF = { vista: 'pediu vista', pediu_retirada: 'pediu retirada de pauta', voto_separado: 'voto em separado', votou_contra: 'votou contra' };
+const PAPEL_ROT = { autor: 'autor', coautor: 'coautor', subscreveu: 'subscreveu', relator: 'relator', leu_parecer: 'leu o parecer', ...CONF };
+const DESF = { 'aprovado': 'aprovado', 'retirado': 'retirado de pauta', 'não deliberado': 'não deliberado', 'vista': 'com pedido de vista', 'sem resultado': 'sem resultado registrado', 'rejeitado': 'rejeitado', 'outro': 'outro' };
+// Valores padrão da física (explicados na nota da seção e ajustáveis no painel recolhido)
+const FIS_PADRAO = { repulsao: 6, gravidade: 0.04, corte: 0.25 };
+
+function redeCompleta() {
+  const R = D.rede, nP = R.nos.filter(n => n.tipo === 'pessoa').length, nJ = R.nos.filter(n => n.tipo === 'projeto' && n.subtipo !== 'REQ').length;
+  const s = el('div', { class: 'rede-completa-c' });
+  const seg = (id, rot, ops) => { const g = el('div', { class: 'seg', role: 'group', 'aria-label': rot, id });
+    ops.forEach(([k, r], i) => g.append(el('button', { type: 'button', 'data-v': k, 'aria-pressed': i === 0 ? 'true' : 'false', text: r }))); return g; };
+  const sLayout = seg('rd-layout', 'Disposição', [['livre', 'Livre'], ['partido', 'Agrupado por partido']]);
+  const sCont = seg('rd-cont', 'Contornos', [['partido', 'Contorno: partidos'], ['grupos', 'Contorno: grupos da rede']]);
+  const selTam = el('select', { id: 'rd-tam', 'aria-label': 'Tamanho do nó' },
+    el('option', { value: 'relatorias', text: 'Tamanho: relatorias' }), el('option', { value: 'assinadas', text: 'Tamanho: proposições assinadas' }), el('option', { value: 'parceiros', text: 'Tamanho: parceiros de trabalho' }));
+  const ckConf = el('input', { type: 'checkbox', id: 'rd-conf', checked: '' });
+  const ckReq = el('input', { type: 'checkbox', id: 'rd-req' });
+  const busca = el('input', { type: 'search', id: 'rd-busca', placeholder: 'Buscar deputado ou projeto', list: 'rd-lista', 'aria-label': 'Buscar deputado ou projeto' });
+  const lista = el('datalist', { id: 'rd-lista' });
+  const bCaso = D.caso ? el('button', { class: 'btn sec', type: 'button', text: `Destacar o ${D.caso.nome}` }) : null;
+  // linha do tempo
+  const play = el('button', { class: 'btn', type: 'button', id: 'rd-play' }, svgMini('<path d="M3 1.5v11l9-5.5z" fill="currentColor"/>'), 'Montar mês a mês');
+  const mesR = el('input', { type: 'range', id: 'rd-mes', min: '0', max: '11', step: '1', value: '11', 'aria-label': 'Mês' });
+  const mesL = el('output', { for: 'rd-mes', class: 'mes-l', text: 'até dez/2026' });
+  // ajustes
+  const sl = (id, rot, min, max, step, val, fmt) => { const inp = el('input', { type: 'range', id, min, max, step, value: val });
+    const out = el('output', { for: id, text: fmt(val) }); inp.addEventListener('input', () => { out.textContent = fmt(+inp.value); });
+    return [el('label', { for: id, class: 'aj' }, el('span', { text: rot }), inp, out), inp]; };
+  const [lRep, iRep] = sl('rd-rep', 'Repulsão (× raio)', 2, 14, 1, FIS_PADRAO.repulsao, v => `−${v}·r`);
+  const [lGrav, iGrav] = sl('rd-grav', 'Gravidade no centro', 0, 0.15, 0.01, FIS_PADRAO.gravidade, v => (+v).toFixed(2));
+  const [lCorte, iCorte] = sl('rd-corte', 'Corte de peso', 0, 0.8, 0.05, FIS_PADRAO.corte, v => (+v).toFixed(2));
+  const bPadrao = el('button', { class: 'btn sec', type: 'button', text: 'Restaurar padrão' });
+  const fis = el('details', { class: 'fis' }, el('summary', { text: 'Ajustes da física' }), el('div', { class: 'fis-c' }, lRep, lGrav, lCorte, bPadrao),
+    el('p', { class: 'nota', text: 'O corte esconde as assinaturas em conjunto com peso ajustado abaixo do valor e tira essas ligações da física. Repulsão e gravidade mudam o espaçamento sem mudar quem está ligado a quem.' }));
+  const ctrl = el('div', { class: 'rede-ctrl' },
+    el('div', { class: 'ctrl', style: 'margin:0' }, sLayout, sCont, selTam),
+    el('div', { class: 'ctrl', style: 'margin:0' }, el('label', { class: 'ck', for: 'rd-conf' }, ckConf, 'Mostrar conflitos'),
+      el('label', { class: 'ck', for: 'rd-req' }, ckReq, 'Mostrar requerimentos'), busca, lista, bCaso),
+    el('div', { class: 'ctrl tl-rede', style: 'margin:0' }, play, mesR, mesL), fis);
+  s.append(ctrl);
+  const grid = el('div', { class: 'rede' });
+  const w = el('div', { class: 'rede-svg-w' });
+  const svgE = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svgE.id = 'rede'; svgE.setAttribute('role', 'img'); svgE.setAttribute('aria-label', 'Rede de trabalho em conjunto entre deputados e projetos');
+  w.append(svgE, el('div', { class: 'rede-dica', text: 'Clique num nó para acender a vizinhança · arraste · role para aproximar' }),
+    el('div', { class: 'zoom-b' }, el('button', { type: 'button', 'data-z': 'in', 'aria-label': 'Aproximar', text: '+' }), el('button', { type: 'button', 'data-z': 'out', 'aria-label': 'Afastar', text: '−' }), el('button', { type: 'button', 'data-z': 'fit', 'aria-label': 'Enquadrar', text: '⤢' })));
+  const det = el('div', { class: 'painel det', 'aria-live': 'polite' });
+  grid.append(w, det);
+  s.append(grid);
+  const lin = (inner) => svgMini(inner, 34, 14);
+  s.append(el('div', { class: 'legenda-rede' },
+    el('span', {}, svgMini(`<circle cx="9" cy="9" r="8" style="fill:${FAMILIA['Oposição'][0]}"/><use href="#g-pessoa" x="3" y="3" width="12" height="12" style="fill:#fff"/>`, 18, 18), 'membro (família do campo, tom do partido; tamanho pela medida escolhida)'),
+    el('span', {}, svgMini(`<circle cx="9" cy="9" r="7" style="fill:var(--surface);stroke:${FAMILIA['Oposição'][0]};stroke-width:2"/><use href="#g-pessoa" x="4" y="4" width="10" height="10" style="fill:${FAMILIA['Oposição'][0]}"/>`, 18, 18), 'de fora da comissão (anel externo)'),
+    el('span', {}, svgMini('<use href="#g-doc" x="2" y="0" width="14" height="18" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:1.4"/>', 18, 18), 'projeto (preso ao relator)'),
+    el('span', {}, lin('<line x1="1" y1="7" x2="33" y2="7" style="stroke:var(--ink);stroke-width:3.2;stroke-linecap:round"/>'), 'assinatura em conjunto entre partidos (espessura = peso ajustado)'),
+    el('span', {}, lin('<line x1="1" y1="7" x2="33" y2="7" style="stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;opacity:.15"/>'), 'mesma coisa dentro do partido'),
+    el('span', {}, lin('<line x1="1" y1="7" x2="25" y2="7" style="stroke:var(--ink);stroke-width:1.6"/><path d="M25 7l4-4 4 4-4 4z" style="fill:var(--ink)"/>'), 'relatoria'),
+    el('span', {}, lin('<line x1="1" y1="7" x2="26" y2="7" style="stroke:var(--ink-2);stroke-width:1.2"/><path d="M25 3l7 4-7 4z" style="fill:var(--ink-2)"/>'), 'autoria'),
+    el('span', {}, lin('<line x1="1" y1="7" x2="27" y2="7" style="stroke:var(--conflito);stroke-width:1.8;stroke-dasharray:5 3"/><path d="M27 4l5 5M32 4l-5 5" style="stroke:var(--conflito);stroke-width:1.8"/>'), 'conflito: vista, retirada, voto contrário'),
+    el('span', {}, svgMini('<circle cx="9" cy="9" r="4.5" style="fill:var(--ink-2)"/><circle cx="9" cy="9" r="7.5" style="fill:none;stroke:var(--ink);stroke-width:2"/>', 18, 18), 'ponte entre partidos'),
+    el('span', {}, svgMini('<circle cx="9" cy="9" r="4.5" style="fill:var(--ink-2)"/><circle cx="9" cy="9" r="7.5" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:2.5 2"/>', 18, 18), 'no grupo da rede de outro partido')));
+  s.append(el('p', { class: 'nota', id: 'rd-metodo', text:
+    'Peso ajustado da assinatura em conjunto: c / √((sᵢ+1)(sⱼ+1)), em que c é o número de proposições assinadas juntas e s o total assinado por cada um; quem assina tudo com todo mundo não fica perto de todos, e uma única assinatura entre duas pessoas que quase não assinam também não vira laço forte. ' +
+    'Física: repulsão de −6 × raio (nós grandes abrem espaço sem expulsar os pequenos), colisão em raio + 2,5 px, gravidade 0,04 só para membros, que ficam contidos no miolo (34% da menor dimensão); quem é de fora vai para um anel a 44% com força 0,12. ' +
+    'Cada projeto se prende ao relator (força 0,9, distância raio + 14 px) ou, sem relator, ao autor. Grupos da rede: detecção de comunidades (Louvain) sobre assinaturas, relatorias e autorias. ' +
+    'Ponte: quem tem parceiros em vários partidos (coeficiente de participação ≥ 0,4) e está entre os mais centrais nos caminhos da rede (intermediação).' }));
+  s._iniciar = () => desenhaRede({ svgE, w, det, sLayout, sCont, selTam, ckConf, ckReq, busca, lista, bCaso, play, mesR, mesL, iRep, iGrav, iCorte, bPadrao });
+  return s;
+}
+
+/* ---------- comunidades (Louvain, uma implementação compacta e determinística) ---------- */
+function louvain(n, arestas) {
+  let adj = Array.from({ length: n }, () => new Map());
+  arestas.forEach(([i, j, w]) => { if (i === j || !(w > 0)) return; adj[i].set(j, (adj[i].get(j) || 0) + w); adj[j].set(i, (adj[j].get(i) || 0) + w); });
+  let memb = d3.range(n), N = n;
+  for (let nivel = 0; nivel < 10; nivel++) {
+    const k = adj.map(a => d3.sum(a.values())), m2 = d3.sum(k);
+    if (!m2) break;
+    let com = d3.range(N); const tot = k.slice();
+    let mudou = true, voltas = 0, algum = false;
+    while (mudou && voltas++ < 30) {
+      mudou = false;
+      for (let i = 0; i < N; i++) {
+        const ci = com[i], wTo = new Map();
+        for (const [j, w] of adj[i]) { if (j === i) continue; wTo.set(com[j], (wTo.get(com[j]) || 0) + w); }
+        tot[ci] -= k[i];
+        let melhor = ci, ganho = (wTo.get(ci) || 0) - tot[ci] * k[i] / m2;
+        for (const [c, w] of wTo) { const g = w - tot[c] * k[i] / m2; if (g > ganho + 1e-12) { melhor = c; ganho = g; } }
+        tot[melhor] += k[i];
+        if (melhor !== ci) { com[i] = melhor; mudou = true; algum = true; }
+      }
+    }
+    const ids = [...new Set(com)];
+    if (!algum || ids.length === N) break;
+    const mapa = new Map(ids.map((c, i) => [c, i]));
+    com = com.map(c => mapa.get(c));
+    memb = memb.map(c => com[c]);
+    const novo = Array.from({ length: ids.length }, () => new Map());
+    for (let i = 0; i < N; i++) for (const [j, w] of adj[i]) { const a = com[i], b = com[j]; novo[a].set(b, (novo[a].get(b) || 0) + w); }
+    adj = novo; N = ids.length;
+  }
+  return memb;
+}
+/* ---------- intermediação (Brandes, sem peso) ---------- */
+function intermediacao(n, viz) {
+  const cb = new Float64Array(n);
+  for (let s = 0; s < n; s++) {
+    const S = [], P = Array.from({ length: n }, () => []), sig = new Float64Array(n), dist = new Int32Array(n).fill(-1);
+    sig[s] = 1; dist[s] = 0; const Q = [s]; let h = 0;
+    while (h < Q.length) { const v = Q[h++]; S.push(v); for (const w of viz[v]) { if (dist[w] < 0) { dist[w] = dist[v] + 1; Q.push(w); } if (dist[w] === dist[v] + 1) { sig[w] += sig[v]; P[w].push(v); } } }
+    const del = new Float64Array(n);
+    while (S.length) { const w = S.pop(); for (const v of P[w]) del[v] += sig[v] / sig[w] * (1 + del[w]); if (w !== s) cb[w] += del[w]; }
+  }
+  return cb;
+}
+
+function desenhaRede(ui) {
+  const R = D.rede;
+  const pessoas = R.nos.filter(n => n.tipo === 'pessoa').map(n => ({ ...n }));
+  const projetos = R.nos.filter(n => n.tipo === 'projeto').map(n => ({ ...n, t0: new Date(n.data0 + 'T12:00:00Z') }));
+  const byId = new Map([...pessoas, ...projetos].map(n => [n.id, n]));
+  const ligPJ = R.arestas.filter(a => byId.has(a.a) && byId.has(a.b) && (COOP[a.tipo] || CONF[a.tipo]))
+    .map(a => ({ ...a, t: new Date(a.data + 'T12:00:00Z'), conf: !!CONF[a.tipo] }));
+  const fimMes = m => new Date(Date.UTC(2026, m + 1, 1));
+  const st = { mes: 11, layout: 'livre', cont: 'partido', tam: 'relatorias', conf: true, req: false, rep: FIS_PADRAO.repulsao, grav: FIS_PADRAO.gravidade, corte: FIS_PADRAO.corte, fixo: null, grupoFoco: null };
+  let J = null; // janela calculada
+  const P = id => byId.get(id);
+  const partidoDe = id => P(id)?.partido || '';
+
+  /* ---------- cálculo da janela (até o fim do mês escolhido) ---------- */
+  function calcula() {
+    const lim = fimMes(st.mes);
+    const projAt = projetos.filter(p => p.t0 < lim);
+    const pjAt = ligPJ.filter(a => a.t < lim && P(a.b).t0 < lim);
+    // assinatura em conjunto
+    const s = new Map(), c = new Map();
+    projAt.forEach(p => { const q = (p.assinantes || []).filter(x => byId.has(x)); q.forEach(x => s.set(x, (s.get(x) || 0) + 1));
+      for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const k = q[i] < q[j] ? q[i] + '|' + q[j] : q[j] + '|' + q[i]; c.set(k, (c.get(k) || 0) + 1); } });
+    const co = [...c].map(([k, n]) => { const [a, b] = k.split('|'); const w = n / Math.sqrt(((s.get(a) || 0) + 1) * ((s.get(b) || 0) + 1));
+      return { a, b, n, w, cruza: partidoDe(a) !== partidoDe(b), tipo: 'coassinatura' }; });
+    // medidas por pessoa
+    const med = new Map(pessoas.map(p => [p.id, { relatorias: 0, assinadas: s.get(p.id) || 0, parceiros: 0, conflitos: 0, ativo: false }]));
+    pjAt.forEach(a => { const m = med.get(a.a); if (!m) return; m.ativo = true; if (a.tipo === 'relator') m.relatorias++; if (a.conf) m.conflitos++; });
+    co.forEach(e => { med.get(e.a).ativo = med.get(e.b).ativo = true; });
+    // parceiros de trabalho: assinatura conjunta + cooperação no mesmo projeto (autor/coautor/relator/leitor)
+    const parc = new Map(pessoas.map(p => [p.id, new Map()]));
+    const soma = (x, y, v) => { if (x === y) return; parc.get(x).set(y, (parc.get(x).get(y) || 0) + v); parc.get(y).set(x, (parc.get(y).get(x) || 0) + v); };
+    co.forEach(e => soma(e.a, e.b, e.w));
+    d3.groups(pjAt.filter(a => !a.conf && a.tipo !== 'subscreveu'), a => a.b).forEach(([, as]) => { const q = [...new Set(as.map(a => a.a))]; for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) soma(q[i], q[j], .5); });
+    pessoas.forEach(p => { med.get(p.id).parceiros = parc.get(p.id).size; });
+    // quem aparece: membros sempre; de fora só quando entra em alguma ligação
+    const pesVis = pessoas.filter(p => p.membro || med.get(p.id).ativo);
+    const projVis = projAt.filter(p => p.subtipo !== 'REQ' || st.req);
+    const visIds = new Set([...pesVis, ...projVis].map(n => n.id));
+    // comunidades: pessoas + projetos visíveis; assinatura (peso ajustado), relatoria 1, autoria 0,6, coautoria/leitura 0,3
+    const nosC = [...pesVis, ...projAt], idx = new Map(nosC.map((n, i) => [n.id, i]));
+    const wTipo = { relator: 1, autor: .6, coautor: .3, leu_parecer: .3, subscreveu: .3 };
+    const arC = [...co.filter(e => idx.has(e.a) && idx.has(e.b)).map(e => [idx.get(e.a), idx.get(e.b), e.w]),
+      ...pjAt.filter(a => !a.conf && idx.has(a.a) && idx.has(a.b)).map(a => [idx.get(a.a), idx.get(a.b), wTipo[a.tipo] || .3])];
+    const memb = louvain(nosC.length, arC);
+    const comPes = new Map();
+    pesVis.forEach(p => { const k = memb[idx.get(p.id)]; if (!comPes.has(k)) comPes.set(k, []); comPes.get(k).push(p); });
+    const grupos = [...comPes.values()].filter(g => g.length >= 3).sort((a, b) => b.length - a.length).map((g, i) => {
+      const comp = d3.rollups(g, v => v.length, p => p.partido || '—').sort((a, b) => b[1] - a[1]);
+      return { id: 'G' + (i + 1), pessoas: g, comp, maior: comp[0][0], share: comp[0][1] / g.length };
+    });
+    const grupoDe = new Map(); grupos.forEach(g => g.pessoas.forEach(p => grupoDe.set(p.id, g)));
+    const fora = new Set(); grupos.filter(g => g.share >= .5).forEach(g => g.pessoas.forEach(p => { if (p.partido !== g.maior) fora.add(p.id); }));
+    // intermediação na rede de cooperação (pessoas + projetos ativos)
+    const viz = nosC.map(() => new Set());
+    arC.forEach(([i, j]) => { viz[i].add(j); viz[j].add(i); });
+    const cb = intermediacao(nosC.length, viz.map(v => [...v]));
+    // coeficiente de participação (partidos dos parceiros)
+    const part = new Map();
+    pessoas.forEach(p => { const m = parc.get(p.id); const tot = d3.sum(m.values()); if (!tot) { part.set(p.id, 0); return; }
+      const porP = d3.rollup([...m], v => d3.sum(v, x => x[1]), x => partidoDe(x[0]) || '—'); part.set(p.id, 1 - d3.sum([...porP.values()], v => (v / tot) ** 2)); });
+    const cands = pesVis.filter(p => part.get(p.id) >= .4 && parc.get(p.id).size >= 3).map(p => ({ p, cb: cb[idx.get(p.id)] }))
+      .sort((a, b) => b.cb - a.cb).slice(0, 8).filter(x => x.cb > 0);
+    const pontes = new Set(cands.map(x => x.p.id));
+    // blocos: grupos em que todos os pares têm o mesmo número de assinaturas juntas (cliques máximos por nível de empate)
+    const blocos = [];
+    d3.groups(co.filter(e => e.n >= 2), e => e.n).forEach(([n, es]) => {
+      const g = new Map(); es.forEach(e => { if (!g.has(e.a)) g.set(e.a, new Set()); if (!g.has(e.b)) g.set(e.b, new Set()); g.get(e.a).add(e.b); g.get(e.b).add(e.a); });
+      const bk = (R, Pset, X) => { if (!Pset.size && !X.size) { if (R.length >= 3) blocos.push({ n, ids: R }); return; }
+        for (const v of [...Pset]) { const Nv = g.get(v); bk([...R, v], new Set([...Pset].filter(x => Nv.has(x))), new Set([...X].filter(x => Nv.has(x)))); Pset.delete(v); X.add(v); } };
+      bk([], new Set(g.keys()), new Set());
+    });
+    blocos.sort((a, b) => b.ids.length * b.n - a.ids.length * a.n);
+    // pares improváveis: mais assinaturas juntas do que o volume de cada um faria esperar
+    const Np = projAt.filter(p => (p.assinantes || []).length).length || 1;
+    const improv = co.filter(e => e.n >= 2).map(e => ({ ...e, esperado: (s.get(e.a) * s.get(e.b)) / Np })).map(e => ({ ...e, lift: e.n / e.esperado }))
+      .sort((a, b) => (b.cruza - a.cruza) || (b.lift - a.lift) || (b.n - a.n)).slice(0, 7);
+    J = { lim, projAt, pjAt, co, med, parc, pesVis, projVis, visIds, grupos, grupoDe, fora, pontes, cands, part, blocos, improv, Np, s };
+  }
+
+  /* ---------- desenho ---------- */
+  const svg = d3.select(ui.svgE);
+  const defs = svg.append('defs');
+  const mk = (id, path, sty, w = 9, h = 9, rx = 8) => defs.append('marker').attr('id', id).attr('viewBox', `0 0 ${w} ${h}`).attr('refX', rx).attr('refY', h / 2)
+    .attr('markerWidth', w).attr('markerHeight', h).attr('markerUnits', 'userSpaceOnUse').attr('orient', 'auto').append('path').attr('d', path).attr('style', sty);
+  mk('m-seta', 'M0,0.5L8,4.5L0,8.5Z', 'fill:var(--ink-2)');
+  mk('m-losango', 'M0,4.5L4,0.5L8,4.5L4,8.5Z', 'fill:var(--ink)');
+  mk('m-x', 'M1,1L8,8M8,1L1,8', 'stroke:var(--conflito);stroke-width:1.8;fill:none');
+  const raiz = svg.append('g');
+  const gHull = raiz.append('g'), gHullL = raiz.append('g'), gCo = raiz.append('g'), gPJ = raiz.append('g'), gCf = raiz.append('g'), gN = raiz.append('g'), gL = raiz.append('g');
+  const zoom = d3.zoom().scaleExtent([0.25, 5]).on('zoom', ev => raiz.attr('transform', ev.transform));
+  svg.call(zoom).on('dblclick.zoom', null);
+  let W = ui.svgE.clientWidth || 800, H = ui.svgE.clientHeight || 600;
+  const sim = d3.forceSimulation().alphaDecay(0.025).velocityDecay(0.4);
+  let nodeSel, coSel, pjSel, cfSel, labSel, vis = [], coVis = [], pjVis = [], cfVis = [];
+  const raio = n => {
+    if (n.tipo === 'projeto') return n.subtipo === 'REQ' ? 6 : 7 + Math.min(3, (n.pautas - 1));
+    const m = J.med.get(n.id); const v = m ? m[st.tam] : 0;
+    const k = st.tam === 'assinadas' ? 1.5 : st.tam === 'parceiros' ? 1.6 : 2.8;
+    return Math.min(24, (n.membro ? 5 : 4) + k * Math.sqrt(v));
+  };
+  const centroPartido = () => {
+    const ks = [...new Set(J.pesVis.filter(p => p.membro).map(p => p.grupo))].sort((a, b) => (ORDEM.get(a) ?? 98) - (ORDEM.get(b) ?? 98));
+    const R0 = Math.min(W, H) * .2, m = new Map();
+    ks.forEach((k, i) => { const a = Math.PI * (1.08 - 1.16 * (i + .5) / ks.length); m.set(k, { x: W / 2 + R0 * 1.35 * Math.cos(a), y: H / 2 - R0 * Math.sin(a) + R0 * .25, a }); });
+    return m;
+  };
+
+  function atualiza(reaquece = .8) {
+    calcula();
+    vis = [...J.pesVis, ...J.projVis];
+    vis.forEach(n => { n.r = raio(n); });
+    const ids = J.visIds;
+    coVis = J.co.filter(e => e.w >= st.corte && ids.has(e.a) && ids.has(e.b));
+    pjVis = J.pjAt.filter(a => !a.conf && ids.has(a.a) && ids.has(a.b));
+    cfVis = st.conf ? J.pjAt.filter(a => a.conf && ids.has(a.a) && ids.has(a.b)) : [];
+    // projetos: o que cruza partidos
+    const coopProj = d3.group(pjVis.filter(a => a.tipo !== 'subscreveu'), a => a.b);
+    const cruzaPJ = a => { const os = coopProj.get(a.b) || []; return os.some(o => o.a !== a.a && partidoDe(o.a) && partidoDe(o.a) !== partidoDe(a.a)); };
+    pjVis.forEach(a => { a.cruza = cruzaPJ(a); });
+    // nós
+    nodeSel = gN.selectAll('g.no').data(vis, d => d.id).join(enter => {
+      const g = enter.append('g').attr('class', 'no').attr('tabindex', 0).attr('role', 'button');
+      g.each(function (d) {
+        const sel = d3.select(this);
+        if (d.x == null) { // nasce perto de um vizinho, ou no anel certo
+          const nb = [...pjVis, ...coVis].find(a => (a.a === d.id && P(a.b)?.x != null) || (a.b === d.id && P(a.a)?.x != null));
+          const o = nb ? P(nb.a === d.id ? nb.b : nb.a) : null;
+          const ang = Math.random() * Math.PI * 2, rr = d.tipo === 'pessoa' && !d.membro ? Math.min(W, H) * .44 : 40;
+          d.x = o ? o.x + (Math.random() - .5) * 30 : W / 2 + rr * Math.cos(ang); d.y = o ? o.y + (Math.random() - .5) * 30 : H / 2 + rr * Math.sin(ang);
+        }
+        sel.append('circle').attr('class', 'marca-ponte').style('fill', 'none').style('stroke', 'var(--ink)').style('stroke-width', 2.2);
+        sel.append('circle').attr('class', 'marca-fora').style('fill', 'none').style('stroke', 'var(--ink)').style('stroke-width', 1.6).style('stroke-dasharray', '2.5 2');
+        if (d.tipo === 'pessoa') {
+          sel.append('circle').attr('class', 'corpo');
+          sel.append('use').attr('href', '#g-pessoa').attr('class', 'ico').style('pointer-events', 'none');
+        } else {
+          sel.append('rect').attr('class', 'hit').style('fill', 'transparent');
+          sel.append('use').attr('href', '#g-doc').attr('class', 'ico')
+            .style('fill', 'var(--surface)').style('stroke', d.subtipo === 'REQ' ? 'var(--muted)' : 'var(--ink-2)').style('stroke-width', 1.5)
+            .style('stroke-dasharray', d.subtipo === 'REQ' ? '2 1.6' : null);
+        }
+        if (!REDUZ) sel.style('opacity', 0).transition().duration(450).style('opacity', 1);
+      });
+      g.on('pointerenter', (ev, d) => { if (!st.fixo) destaca(d); dica(ev, d); }).on('pointermove', move)
+        .on('pointerleave', () => { esconde(); if (!st.fixo) destaca(null); })
+        .on('click', (ev, d) => { ev.stopPropagation(); seleciona(st.fixo && st.fixo.id === d.id ? null : d); })
+        .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); seleciona(d); } })
+        .call(d3.drag().on('start', (ev, d) => { if (!ev.active) sim.alphaTarget(.2).restart(); d.fx = d.x; d.fy = d.y; })
+          .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; }).on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+      return g;
+    }, u => u, ex => ex.transition().duration(REDUZ ? 0 : 300).style('opacity', 0).remove());
+    nodeSel.attr('aria-label', d => d.tipo === 'pessoa' ? `${d.nome}, ${d.partido}/${d.uf}` : `${d.nome}: ${d.ementa}`);
+    nodeSel.filter(d => d.tipo === 'pessoa').select('circle.corpo').transition().duration(REDUZ ? 0 : 500).attr('r', d => d.r)
+      .style('fill', d => d.membro ? cor(d.grupo) : 'var(--surface)').style('stroke', d => d.membro ? 'var(--surface)' : cor(d.grupo)).style('stroke-width', d => d.membro ? 1.5 : 2);
+    nodeSel.filter(d => d.tipo === 'pessoa').select('use.ico').attr('x', d => -d.r * .62).attr('y', d => -d.r * .66).attr('width', d => d.r * 1.24).attr('height', d => d.r * 1.24)
+      .style('fill', d => d.membro ? tintaSobre(d.grupo) : cor(d.grupo)).style('display', d => d.r < 6 ? 'none' : null);
+    nodeSel.filter(d => d.tipo === 'projeto').each(function (d) { const h = 2 * d.r + 2, wd = h * .8; d3.select(this).select('use.ico').attr('x', -wd / 2).attr('y', -h / 2).attr('width', wd).attr('height', h);
+      d3.select(this).select('rect.hit').attr('x', -wd / 2 - 3).attr('y', -h / 2 - 3).attr('width', wd + 6).attr('height', h + 6); });
+    nodeSel.select('circle.marca-ponte').attr('r', d => d.r + 3.5).style('display', d => J.pontes.has(d.id) ? null : 'none');
+    nodeSel.select('circle.marca-fora').attr('r', d => d.r + (J.pontes.has(d.id) ? 7 : 3.5)).style('display', d => J.fora.has(d.id) ? null : 'none');
+    // ligações
+    coSel = gCo.selectAll('line').data(coVis, d => d.a + d.b).join(e => e.append('line').style('opacity', 0), u => u, ex => ex.remove())
+      .style('stroke', 'var(--ink)').style('stroke-linecap', 'round').style('stroke-width', d => .8 + 5 * d.w);
+    coSel.on('pointerenter', (ev, d) => mostra(ev, [['v', `${d.n} ${d.n === 1 ? 'proposição assinada' : 'proposições assinadas'} juntos`], ['l', `${P(d.a).nome} (${partidoDe(d.a)}) e ${P(d.b).nome} (${partidoDe(d.b)})`],
+      ['m', `peso ajustado ${d.w.toFixed(2)} · ${d.cruza ? 'entre partidos' : 'dentro do partido'}`]])).on('pointermove', move).on('pointerleave', esconde);
+    pjSel = gPJ.selectAll('line').data(pjVis, d => d.tipo + d.a + d.b).join(e => e.append('line').style('opacity', 0), u => u, ex => ex.remove())
+      .style('stroke', d => COOP[d.tipo] === 'relatoria' ? 'var(--ink)' : 'var(--ink-2)')
+      .style('stroke-width', d => d.tipo === 'relator' ? 1.6 : d.tipo === 'autor' ? 1.2 : .8)
+      .style('stroke-dasharray', d => d.tipo === 'leu_parecer' ? '3 2' : null)
+      .attr('marker-end', d => COOP[d.tipo] === 'relatoria' ? 'url(#m-losango)' : 'url(#m-seta)');
+    cfSel = gCf.selectAll('line').data(cfVis, d => d.tipo + d.a + d.b).join(e => e.append('line').style('opacity', 0), u => u, ex => ex.remove())
+      .style('stroke', 'var(--conflito)').style('stroke-width', 1.8).style('stroke-dasharray', '5 3').attr('marker-end', 'url(#m-x)');
+    cfSel.on('pointerenter', (ev, d) => mostra(ev, [['v', `${P(d.a).nome} ${CONF[d.tipo]}`], ['l', P(d.b).nome], ['m', `${dataBR(d.data)} · conflito`]])).on('pointermove', move).on('pointerleave', esconde);
+    // rótulos só dos principais (medida escolhida) e das pontes
+    const principais = new Set([...J.pesVis].sort((a, b) => (J.med.get(b.id)[st.tam]) - (J.med.get(a.id)[st.tam])).slice(0, 10).filter(p => J.med.get(p.id)[st.tam] > 0).map(p => p.id).concat([...J.pontes]));
+    labSel = gL.selectAll('text.fixo').data(vis.filter(n => principais.has(n.id)), d => d.id).join('text').attr('class', 'no-l fixo').attr('text-anchor', 'middle').text(d => d.nome);
+    // forças
+    const cp = centroPartido(), Rin = Math.min(W, H) * .34, Rout = Math.min(W, H) * .44, cx = W / 2, cy = H / 2;
+    const relDe = new Map(pjVis.filter(a => a.tipo === 'relator').map(a => [a.b, a.a]));
+    const links = [
+      ...coVis.map(e => ({ source: e.a, target: e.b, strength: .08 + .7 * e.w, distance: 26 + 60 * (1 - e.w) })),
+      ...pjVis.map(a => {
+        if (a.tipo === 'relator') return { source: a.a, target: a.b, strength: .9, distance: P(a.a).r + 14 };
+        if (a.tipo === 'autor') return relDe.has(a.b) ? { source: a.a, target: a.b, strength: .15, distance: 60 } : { source: a.a, target: a.b, strength: .6, distance: P(a.a).r + 20 };
+        if (a.tipo === 'leu_parecer') return { source: a.a, target: a.b, strength: .2, distance: 50 };
+        return { source: a.a, target: a.b, strength: .06, distance: 70 };
+      })];
+    const contem = alpha => { vis.forEach(d => { if (d.tipo !== 'pessoa' || !d.membro) return; const dx = d.x - cx, dy = d.y - cy, r = Math.hypot(dx, dy); if (r > Rin) { const k = (r - Rin) / r * .12 * alpha * 10; d.vx -= dx * k; d.vy -= dy * k; } }); };
+    const anelPartido = alpha => { if (st.layout !== 'partido') return; vis.forEach(d => { if (d.tipo !== 'pessoa' || d.membro) return; const c = cp.get(d.grupo); if (!c) return;
+      const tx = cx + Rout * Math.cos(c.a) * 1.15, ty = cy - Rout * Math.sin(c.a); d.vx += (tx - d.x) * .05 * alpha; d.vy += (ty - d.y) * .05 * alpha; }); };
+    sim.nodes(vis)
+      .force('lnk', d3.forceLink(links).id(d => d.id).strength(l => l.strength).distance(l => l.distance))
+      .force('carga', d3.forceManyBody().strength(d => -st.rep * d.r * (d.tipo === 'projeto' ? .5 : 1)).distanceMax(350))
+      .force('col', d3.forceCollide(d => (d.tipo === 'projeto' ? d.r * 1.15 : d.r) + 2.5).strength(1).iterations(2))
+      .force('gx', d3.forceX(d => (st.layout === 'partido' && d.tipo === 'pessoa' && d.membro && cp.get(d.grupo)) ? cp.get(d.grupo).x : cx)
+        .strength(d => d.tipo === 'pessoa' ? (d.membro ? (st.layout === 'partido' ? .14 : st.grav) : 0) : st.grav * .5))
+      .force('gy', d3.forceY(d => (st.layout === 'partido' && d.tipo === 'pessoa' && d.membro && cp.get(d.grupo)) ? cp.get(d.grupo).y : cy)
+        .strength(d => d.tipo === 'pessoa' ? (d.membro ? (st.layout === 'partido' ? .14 : st.grav) : 0) : st.grav * .5))
+      .force('anel', d3.forceRadial(Rout, cx, cy).strength(d => d.tipo === 'pessoa' && !d.membro ? .12 : 0))
+      .force('miolo', contem).force('anelPartido', anelPartido);
+    ui.lista.replaceChildren(...vis.map(n => el('option', { value: n.nome })));
+    if (REDUZ) { sim.stop(); for (let i = 0; i < 300; i++) sim.tick(); desenha(); }
+    else if (reaquece) sim.alpha(reaquece).restart();
+    aplicaEstilo(); painel(st.fixo);
+  }
+
+  /* ---------- contornos ---------- */
+  const linhaHull = d3.line().curve(d3.curveCatmullRomClosed.alpha(.5));
+  function hullDe(nos, folga) {
+    const pts = [];
+    nos.forEach(n => { const r = n.r + folga; for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; pts.push([n.x + r * Math.cos(a), n.y + r * Math.sin(a)]); } });
+    return d3.polygonHull(pts);
+  }
+  function desenhaHulls() {
+    let dados;
+    if (st.cont === 'partido') {
+      // contorno só em volta de membros do mesmo partido que estão de fato perto (ligação simples a até 70 px)
+      dados = [];
+      d3.groups(J.pesVis.filter(p => p.membro && vis.includes(p)), p => p.grupo).forEach(([g, ns]) => {
+        const pai = ns.map((_, i) => i), raizU = i => (pai[i] === i ? i : (pai[i] = raizU(pai[i])));
+        for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++)
+          if (Math.hypot(ns[i].x - ns[j].x, ns[i].y - ns[j].y) < 70) pai[raizU(i)] = raizU(j);
+        d3.groups(ns.map((n, i) => [raizU(i), n]), x => x[0]).forEach(([r, xs]) => { if (xs.length >= 2) dados.push({ k: `p-${g}-${xs[0][1].id}`, g, ns: xs.map(x => x[1]), rot: null }); });
+      });
+    }
+    else dados = J.grupos.map(gr => ({ k: 'c-' + gr.id, g: null, ns: gr.pessoas.filter(p => vis.includes(p)), rot: gr.id }));
+    const hs = gHull.selectAll('path').data(dados, d => d.k).join('path')
+      .attr('d', d => { const h = d.ns.length ? hullDe(d.ns, st.cont === 'partido' ? 9 : 12) : null; return h ? linhaHull(h) : null; })
+      .style('fill', d => d.g ? cor(d.g) : 'none').style('fill-opacity', d => d.g ? .05 : 0)
+      .style('stroke', d => d.g ? cor(d.g) : 'var(--ink)').style('stroke-opacity', d => d.g ? .38 : .55)
+      .style('stroke-width', d => d.g ? 1.2 : 1.4).style('stroke-dasharray', d => d.g ? null : '6 4');
+    hs.style('opacity', d => st.grupoFoco && d.rot !== st.grupoFoco ? .15 : 1);
+    gHullL.selectAll('text').data(dados.filter(d => d.rot && d.ns.length), d => d.k).join('text').attr('class', 'g-rot').attr('text-anchor', 'middle')
+      .attr('x', d => d3.mean(d.ns, n => n.x)).attr('y', d => d3.min(d.ns, n => n.y - n.r) - 16).text(d => d.rot);
+  }
+
+  /* ---------- posições ---------- */
+  function borda(a, b) { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, r = (b.tipo === 'projeto' ? b.r * 1.1 : b.r) + 2; return [b.x - dx / d * r, b.y - dy / d * r]; }
+  let tk = 0;
+  function desenha() {
+    coSel.attr('x1', d => P(d.a).x).attr('y1', d => P(d.a).y).attr('x2', d => P(d.b).x).attr('y2', d => P(d.b).y);
+    const seg = function (d) { const a = P(d.a), b = P(d.b), [x2, y2] = borda(a, b); this.setAttribute('x1', a.x); this.setAttribute('y1', a.y); this.setAttribute('x2', x2); this.setAttribute('y2', y2); };
+    pjSel.each(seg); cfSel.each(seg);
+    nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+    gL.selectAll('text').attr('x', d => d.x).attr('y', d => d.y + (d.tipo === 'pessoa' ? d.r + 12 : d.r + 13));
+    if (tk++ % 3 === 0) desenhaHulls();
+  }
+  sim.on('tick', desenha);
+
+  /* ---------- destaque ---------- */
+  function vizinhos(d) {
+    const s = new Set([d.id]);
+    [...coVis, ...pjVis, ...cfVis].forEach(a => { if (a.a === d.id) s.add(a.b); if (a.b === d.id) s.add(a.a); });
+    return s;
+  }
+  let foco = null; // conjunto de ids acesos
+  function aplicaEstilo() {
+    if (!nodeSel) return;
+    const f = foco;
+    nodeSel.style('opacity', n => !f || f.has(n.id) ? 1 : .1);
+    const liga = a => !f || (f.has(a.a) && f.has(a.b));
+    coSel.style('opacity', a => !liga(a) ? .03 : f ? .9 : (a.cruza ? .75 : .13));
+    pjSel.style('opacity', a => !liga(a) ? .03 : f ? .95 : (a.cruza ? .85 : .22));
+    cfSel.style('opacity', a => !liga(a) ? .04 : .9);
+    labSel.style('opacity', n => !f || f.has(n.id) ? 1 : .12);
+    gL.selectAll('text.viz').data(f ? vis.filter(n => f.has(n.id) && !labSel.data().includes(n)) : [], n => n.id).join('text').attr('class', 'no-l viz')
+      .attr('text-anchor', 'middle').text(n => n.nome).attr('x', n => n.x).attr('y', n => n.y + (n.tipo === 'pessoa' ? n.r + 12 : n.r + 13));
+    desenhaHulls();
+  }
+  function destaca(d) { foco = d ? vizinhos(d) : (st.fixoConjunto || null); aplicaEstilo(); }
+  function seleciona(d) { st.fixo = d; st.fixoConjunto = null; st.grupoFoco = null; destaca(d); painel(d); }
+  function focaConjunto(ids, rotulo) { st.fixo = null; st.fixoConjunto = new Set(ids); st.grupoFoco = rotulo || null; foco = st.fixoConjunto; aplicaEstilo(); }
+  function dica(ev, d) {
+    if (d.tipo === 'pessoa') {
+      const m = J.med.get(d.id) || {};
+      const gr = J.grupoDe.get(d.id);
+      mostra(ev, [['v', d.nome], ['l', `${d.partido || 'sem partido'}${d.uf ? ' · ' + d.uf : ''}`, cor(d.grupo)],
+        ['m', d.membro ? `${d.status}${d.cargo ? ' · ' + d.cargo : ''} na comissão` : 'não é membro da comissão'],
+        ['l', `${m.relatorias || 0} relatorias · ${m.assinadas || 0} proposições assinadas · ${m.parceiros || 0} parceiros`],
+        ...(m.conflitos ? [['l', `${m.conflitos} ${m.conflitos === 1 ? 'conflito registrado' : 'conflitos registrados'}`]] : []),
+        ...(J.pontes.has(d.id) ? [['m', 'ponte entre partidos']] : []),
+        ...(gr ? [['m', `grupo da rede ${gr.id}${J.fora.has(d.id) ? ` (maioria ${gr.maior})` : ''}`]] : [])]);
+    } else mostra(ev, [['v', d.nome], ['l', d.ementa], ['m', `${d.pautas} ${d.pautas === 1 ? 'vez' : 'vezes'} na pauta · último resultado: ${DESF[d.desfecho] || d.desfecho}`]]);
+  }
+
+  /* ---------- painel lateral ---------- */
+  const dot = id => el('span', { class: 'pt', style: `background:${cor(P(id).grupo)}` });
+  const nomeBtn = (id, extra = '') => el('button', { type: 'button', onclick: () => vaiPara(P(id)) }, dot(id), `${P(id).nome}${extra}`);
+  function painel(d) {
+    ui.det.replaceChildren();
+    if (!d) {
+      ui.det.append(el('h3', { class: 'eyebrow', style: 'margin:0', text: `Leitura da rede · até ${MESES[st.mes]}/2026` }));
+      // grupos da rede x partido
+      ui.det.append(el('h5', { text: 'Grupos que a rede forma' }));
+      const ulg = el('ul', { class: 'blocos' });
+      J.grupos.slice(0, 7).forEach(g => {
+        ulg.append(el('li', {}, el('button', { type: 'button', class: 'grp', onclick: () => { focaConjunto(g.pessoas.map(p => p.id), g.id); if (st.cont !== 'grupos') ui.sCont.querySelector('[data-v="grupos"]').click(); } },
+          el('b', { text: `${g.id} · ${g.pessoas.length} deputados` }), ' ',
+          el('span', { class: 'comp' }, ...g.comp.slice(0, 5).map(([p, n]) => el('span', { class: 'cp' }, el('span', { class: 'pt', style: `background:${corP(p)}` }), `${p} ${n}`))),
+          el('span', { class: 'm', text: g.share < .5 ? 'mistura partidos: nenhum chega à metade' : `${Math.round(g.share * 100)}% ${g.maior}; ${g.pessoas.length - g.comp[0][1]} de outros partidos (anel tracejado)` }))));
+      });
+      if (!J.grupos.length) ulg.append(el('li', { class: 'vazio', text: 'Ainda não há grupos com 3 ou mais deputados.' }));
+      ui.det.append(ulg);
+      // blocos de assinatura
+      ui.det.append(el('h5', { text: 'Blocos que assinam juntos' }));
+      const ulb = el('ul', { class: 'blocos' });
+      J.blocos.slice(0, 5).forEach(b => ulb.append(el('li', {}, el('button', { type: 'button', class: 'grp', onclick: () => focaConjunto(b.ids) },
+        el('b', { text: `${b.ids.length} deputados · ${b.n} proposições juntas, cada par` }),
+        el('span', { class: 'comp' }, ...b.ids.map(id => el('span', { class: 'cp' }, dot(id), P(id).nome)))))));
+      if (!J.blocos.length) ulb.append(el('li', { class: 'vazio', text: 'Nenhum grupo de 3 ou mais em que todos os pares empatam.' }));
+      ui.det.append(ulb);
+      // pontes
+      ui.det.append(el('h5', { text: 'Pontes entre partidos' }));
+      const ulp = el('ul');
+      J.cands.forEach(({ p }) => { const ps = [...new Set([...J.parc.get(p.id).keys()].map(partidoDe).filter(x => x && x !== p.partido))];
+        ulp.append(el('li', {}, nomeBtn(p.id, ` (${p.partido})`), el('span', { class: 'm', text: ` liga ${ps.length} ${ps.length === 1 ? 'partido' : 'partidos'}: ${ps.slice(0, 5).join(', ')}${ps.length > 5 ? '…' : ''}` }))); });
+      if (!J.cands.length) ulp.append(el('li', { class: 'vazio', text: 'Ninguém atende ao critério de ponte neste recorte.' }));
+      ui.det.append(ulp);
+      // pares improváveis
+      ui.det.append(el('h5', { text: 'Pares improváveis' }));
+      ui.det.append(el('p', { class: 'm', style: 'margin:0 0 4px', text: 'Assinam juntos mais do que o volume de cada um faria esperar.' }));
+      const uli = el('ul');
+      J.improv.forEach(e => uli.append(el('li', {}, el('button', { type: 'button', onclick: () => focaConjunto([e.a, e.b]) }, dot(e.a), `${P(e.a).nome} (${partidoDe(e.a)}) + `, dot(e.b), `${P(e.b).nome} (${partidoDe(e.b)})`),
+        el('span', { class: 'm', text: ` ${e.n} juntas · ${e.lift >= 10 ? Math.round(e.lift) : e.lift.toFixed(1).replace('.', ',')}× o esperado${e.cruza ? ' · entre partidos' : ''}` }))));
+      if (!J.improv.length) uli.append(el('li', { class: 'vazio', text: 'Nenhum par com 2 ou mais assinaturas juntas neste recorte.' }));
+      ui.det.append(uli);
+      return;
+    }
+    if (d.tipo === 'pessoa') {
+      const m = J.med.get(d.id), gr = J.grupoDe.get(d.id);
+      ui.det.append(el('div', { class: 'sub', text: d.membro ? `${d.status} da comissão${d.cargo ? ' · ' + d.cargo : ''}` : 'Fora da comissão' }),
+        el('h4', { text: d.nome }), el('div', { class: 'sub', text: `${d.partido || 'sem partido'}${d.uf ? ' · ' + d.uf : ''} · ${d.bloco}` }));
+      [['Relatorias', m.relatorias], ['Proposições assinadas', m.assinadas], ['Parceiros de trabalho', m.parceiros], ['Conflitos registrados', m.conflitos]].forEach(([k, v]) =>
+        ui.det.append(el('div', { class: 'linha' }, el('span', { text: k }), el('span', { text: v }))));
+      const sinais = [];
+      if (J.pontes.has(d.id)) sinais.push('ponte entre partidos');
+      if (gr) sinais.push(`grupo da rede ${gr.id}` + (J.fora.has(d.id) ? `, de maioria ${gr.maior}` : ''));
+      if (sinais.length) ui.det.append(el('p', { class: 'sub', style: 'margin:6px 0 0', text: sinais.join(' · ') }));
+      const pr = [...J.co.filter(e => e.a === d.id || e.b === d.id)].sort((a, b) => b.w - a.w);
+      ui.det.append(el('h5', { text: `Mais próximos (peso ajustado)` }));
+      const ul = el('ul'); pr.slice(0, 10).forEach(e => { const o = e.a === d.id ? e.b : e.a; ul.append(el('li', {}, nomeBtn(o, ` (${partidoDe(o)})`), el('span', { class: 'm', text: ` ${e.w.toFixed(2)} · ${e.n} juntas` }))); });
+      if (!pr.length) ul.append(el('li', { class: 'vazio', text: 'Nenhuma assinatura em conjunto neste recorte.' }));
+      ui.det.append(ul);
+      const pj = J.pjAt.filter(a => a.a === d.id);
+      ui.det.append(el('h5', { text: `Proposições (${new Set(pj.map(a => a.b)).size})` }));
+      const ul2 = el('ul'); d3.groups(pj, a => a.b).slice(0, 20).forEach(([b, as]) => ul2.append(el('li', {}, el('button', { type: 'button', onclick: () => vaiPara(P(b)), text: P(b).nome }),
+        el('span', { class: 'm', text: ` ${as.map(a => PAPEL_ROT[a.tipo]).join(', ')}` }))));
+      ui.det.append(ul2);
+    } else {
+      ui.det.append(el('div', { class: 'sub', text: d.subtipo === 'REQ' ? 'Requerimento' : 'Projeto' }), el('h4', { text: d.nome }), el('p', { style: 'margin:4px 0 8px', text: d.ementa }),
+        el('div', { class: 'linha' }, el('span', { text: 'Vezes na pauta' }), el('span', { text: d.pautas })),
+        el('div', { class: 'linha' }, el('span', { text: 'Último resultado' }), el('span', { text: DESF[d.desfecho] || d.desfecho })));
+      if (d.autor_instituicao) ui.det.append(el('div', { class: 'linha' }, el('span', { text: 'Autor' }), el('span', { text: d.autor_instituicao })));
+      const as = J.pjAt.filter(a => a.b === d.id);
+      [['Cooperação', as.filter(a => !a.conf)], ['Conflito', as.filter(a => a.conf)]].forEach(([t, l]) => {
+        if (!l.length) return; ui.det.append(el('h5', { text: t }));
+        const ul = el('ul'); d3.groups(l, a => a.a).forEach(([pId, xs]) => ul.append(el('li', {}, nomeBtn(pId, ` (${partidoDe(pId) || '—'})`), el('span', { class: 'm', text: ` ${xs.map(a => PAPEL_ROT[a.tipo]).join(', ')}` }))));
+        ui.det.append(ul); });
+      if (d.link) ui.det.append(el('p', { style: 'margin-top:10px' }, el('a', { href: d.link, target: '_blank', rel: 'noopener', text: 'Abrir na Câmara ↗' })));
+    }
+  }
+  function vaiPara(d) {
+    if (!d) return;
+    if (!vis.includes(d) && d.subtipo === 'REQ') { st.req = true; ui.ckReq.checked = true; atualiza(.3); }
+    if (!vis.includes(d)) return;
+    seleciona(d);
+    const k = 1.7;
+    svg.transition().duration(REDUZ ? 0 : 750).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - d.x * k, H / 2 - d.y * k).scale(k));
+  }
+  svg.on('click', () => { st.fixo = null; st.fixoConjunto = null; st.grupoFoco = null; foco = null; aplicaEstilo(); painel(null); });
+
+  /* ---------- controles ---------- */
+  const segClick = (g, fn) => g.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); fn(b.dataset.v); });
+  segClick(ui.sLayout, v => { st.layout = v; atualiza(.9); });
+  segClick(ui.sCont, v => { st.cont = v; desenhaHulls(); });
+  ui.selTam.addEventListener('change', () => { st.tam = ui.selTam.value; atualiza(.4); });
+  ui.ckConf.addEventListener('change', () => { st.conf = ui.ckConf.checked; atualiza(.2); });
+  ui.ckReq.addEventListener('change', () => { st.req = ui.ckReq.checked; atualiza(.6); });
+  ui.busca.addEventListener('change', () => { const q = ui.busca.value.trim().toLowerCase(); if (!q) return;
+    const d = vis.find(n => n.nome.toLowerCase() === q) || vis.find(n => n.nome.toLowerCase().includes(q)); if (d) vaiPara(d); });
+  if (ui.bCaso) ui.bCaso.addEventListener('click', () => vaiPara(byId.get(D.caso.bill_id)));
+  const fis = () => { st.rep = +ui.iRep.value; st.grav = +ui.iGrav.value; st.corte = +ui.iCorte.value; atualiza(.5); };
+  [ui.iRep, ui.iGrav, ui.iCorte].forEach(i => i.addEventListener('change', fis));
+  ui.bPadrao.addEventListener('click', () => { ui.iRep.value = FIS_PADRAO.repulsao; ui.iGrav.value = FIS_PADRAO.gravidade; ui.iCorte.value = FIS_PADRAO.corte;
+    [ui.iRep, ui.iGrav, ui.iCorte].forEach(i => i.dispatchEvent(new Event('input'))); fis(); });
+  const rotMes = m => `até ${MESES[m]}/2026`;
+  ui.mesR.addEventListener('input', () => { st.mes = +ui.mesR.value; ui.mesL.textContent = rotMes(st.mes); atualiza(.5); });
+  let tocando = null;
+  ui.play.addEventListener('click', () => {
+    if (tocando) { clearInterval(tocando); tocando = null; return; }
+    st.mes = 0; ui.mesR.value = 0; ui.mesL.textContent = rotMes(0); atualiza(.9);
+    tocando = setInterval(() => { if (st.mes >= 11) { clearInterval(tocando); tocando = null; enquadra(); return; }
+      st.mes++; ui.mesR.value = st.mes; ui.mesL.textContent = rotMes(st.mes); atualiza(.6); }, REDUZ ? 300 : 1300);
+  });
+  ui.w.querySelector('.zoom-b').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.z === 'in') svg.transition().duration(300).call(zoom.scaleBy, 1.4);
+    else if (b.dataset.z === 'out') svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.4); else enquadra(); });
+  function enquadra() {
+    if (!vis.length) return;
+    const xs = d3.extent(vis, d => d.x), ys = d3.extent(vis, d => d.y), pad = 30;
+    const k = Math.min(1.6, .96 * Math.min(W / (xs[1] - xs[0] + pad * 2), H / (ys[1] - ys[0] + pad * 2)));
+    svg.transition().duration(REDUZ ? 0 : 700).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (xs[0] + xs[1]) / 2, H / 2 - k * (ys[0] + ys[1]) / 2).scale(k));
+  }
+  sim.on('end', () => { if (!st.fixo && !tocando) enquadra(); });
+  const ro = new ResizeObserver(() => { const w2 = ui.svgE.clientWidth, h2 = ui.svgE.clientHeight; if (Math.abs(w2 - W) > 30 || Math.abs(h2 - H) > 30) { W = w2; H = h2; atualiza(.4); } });
+  ro.observe(ui.svgE);
+  limpezas.push(() => { ro.disconnect(); sim.stop(); clearInterval(tocando); });
+  atualiza(1);
+  // a física só anda enquanto o recolhido estiver aberto
+}
+
+/* =================================================================
+   05 · DE VOLTA À SALA: QUEM TRABALHA COM QUEM
+   A rede desenhada na mesma sala: cada deputado na sua cadeira, quem não é da comissão do lado de fora da porta.
+   Posição fixa: o lado do U diz o campo; uma linha que atravessa a sala liga campos diferentes.
+   Três perguntas ao rolar (relatoria, assinatura forte, resistência) e, no fim, a sala livre para explorar.
+   viewBox 470 × 430: a sala ocupa 0–400 e o lado de fora da porta, 404–470. Texto com 15,5 unidades
+   (≥ 11 px num celular de 375 px, onde o desenho fica com ~0,73 da escala).
+   ================================================================= */
+const REDE_V = { W: 470, H: 430 };
+const MIN_ASSINATURAS = 3;
+
+function secRede() {
+  const mem = D.composicao.membros, memById = new Map(mem.map(m => [m.id, m]));
+  const mesa = D.composicao.mesa.map(x => memById.get(x.id)).filter(Boolean), mesaIds = new Set(mesa.map(m => m.id));
+  const tit = mem.filter(m => m.status === 'Titular'), sup = mem.filter(m => m.status === 'Suplente');
+  const bancada = tit.filter(m => !mesaIds.has(m.id));
+  const nos = new Map(D.rede.nos.map(n => [n.id, n]));
+  const projeto = id => { const n = nos.get(id); return n && n.tipo === 'projeto' && n.subtipo !== 'REQ' ? n : null; };
+  const ar = D.rede.arestas;
+  const autorDe = new Map(ar.filter(a => a.tipo === 'autor').map(a => [a.b, a.a]));
+  // 1. relatoria: seta do relator para o autor do projeto (requerimentos não têm relator)
+  const setas = ar.filter(a => a.tipo === 'relator' && projeto(a.b) && autorDe.get(a.b) && autorDe.get(a.b) !== a.a).map(a => ({ de: a.a, para: autorDe.get(a.b), b: a.b }));
+  // 2. assinatura em conjunto: pares que assinaram juntos 3+ proposições (os requerimentos entram na contagem, não no desenho)
+  const cont = new Map();
+  D.rede.nos.filter(n => n.tipo === 'projeto').forEach(n => { const q = [...new Set(n.assinantes || [])].sort();
+    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const k = q[i] + '|' + q[j]; cont.set(k, (cont.get(k) || 0) + 1); } });
+  const soProjetos = new Map();
+  D.rede.nos.filter(n => n.tipo === 'projeto' && n.subtipo !== 'REQ').forEach(n => { const q = [...new Set(n.assinantes || [])].sort();
+    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const k = q[i] + '|' + q[j]; soProjetos.set(k, (soProjetos.get(k) || 0) + 1); } });
+  const pares = [...cont].filter(([, n]) => n >= MIN_ASSINATURAS).map(([k, n]) => { const [a, b] = k.split('|'); return { a, b, n }; });
+  const paresFora = cont.size - pares.length, paresSoProj = [...soProjetos.values()].filter(n => n >= MIN_ASSINATURAS).length;
+  // 3. resistência: pedido de vista, voto em separado e voto contrário, até a pasta do projeto
+  const resist = ar.filter(a => ['vista', 'votou_contra', 'voto_separado', 'pediu_retirada'].includes(a.tipo) && projeto(a.b)).map(a => ({ de: a.a, b: a.b, tipo: a.tipo }));
+  // quem é de fora e aparece em alguma pergunta
+  const pessoa = id => memById.get(id) || nos.get(id);
+  const foraIds = [...new Set([...setas.flatMap(x => [x.de, x.para]), ...pares.flatMap(x => [x.a, x.b]), ...resist.map(x => x.de)].filter(id => !memById.has(id) && pessoa(id)))];
+  // proporções por campo
+  const CAMPOS = ['Esquerda e governo', 'Centro', 'Oposição'];
+  const campo = id => pessoa(id)?.bloco || 'Sem partido';
+  const cad = new Map(CAMPOS.map(c => [c, mem.filter(m => m.bloco === c).length]));
+  const N = mem.length;
+  const porCampo = (lista, f) => new Map(CAMPOS.map(c => [c, lista.filter(x => campo(f(x)) === c).length]));
+  const relC = porCampo(setas, x => x.de), resC = porCampo(resist, x => x.de);
+  const razao = (n, tot, c) => (tot ? (n / tot) / (cad.get(c) / N) : 0);
+  const fmtR = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const curto = c => ({ 'Esquerda e governo': 'esquerda e governo', 'Centro': 'o centro', 'Oposição': 'a oposição' })[c];
+  const topRel = CAMPOS.reduce((a, c) => (razao(relC.get(c), setas.length, c) > razao(relC.get(a), setas.length, a) ? c : a), CAMPOS[0]);
+  const topRes = CAMPOS.reduce((a, c) => (resC.get(c) > resC.get(a) ? c : a), CAMPOS[0]);
+  const setasCruz = setas.filter(x => campo(x.de) !== campo(x.para)).length;
+  const paresCruz = pares.filter(x => campo(x.a) !== campo(x.b)).length;
+  const projRes = new Set(resist.map(x => x.b));
+  const linhaCampo = (mapa, tot) => CAMPOS.map(c => `${curto(c)} ${pct(tot ? mapa.get(c) / tot : 0)} com ${pct(cad.get(c) / N)} das cadeiras (${fmtR(razao(mapa.get(c), tot, c))}×)`).join('; ');
+  const maiorPar = [...pares].sort((a, b) => b.n - a.n)[0];
+  const PASSOS = [
+    { id: 'rede-1', q: 'relatoria', titulo: `${curto(topRel)[0].toUpperCase() + curto(topRel).slice(1)} relata ${pct(relC.get(topRel) / setas.length)} dos projetos com ${pct(cad.get(topRel) / N)} das cadeiras`,
+      texto: `Cada seta vai do relator ao autor do projeto que ele relatou. Em proporção ao tamanho de cada campo: ${linhaCampo(relC, setas.length)}. ${setasCruz} das ${setas.length} setas atravessam a sala, de um campo para outro. ${foraIds.filter(id => setas.some(x => x.para === id)).length} autores não são da comissão e esperam do lado de fora da porta.` },
+    { id: 'rede-2', q: 'assinatura', titulo: `${pares.length} pares assinam juntos ${MIN_ASSINATURAS} vezes ou mais; ${paresCruz} cruzam campos`,
+      texto: `A espessura conta as proposições assinadas juntas.${maiorPar ? ` O mais forte: ${pessoa(maiorPar.a).nome} e ${pessoa(maiorPar.b).nome}, ${maiorPar.n} vezes.` : ''} Quase tudo vem de requerimentos: contando só projetos de lei, ${paresSoProj ? `${paresSoProj} pares chegam` : 'nenhum par chega'} a ${MIN_ASSINATURAS}. Ficaram de fora ${paresFora} pares que assinaram juntos uma ou duas vezes.` },
+    { id: 'rede-3', q: 'resistencia', titulo: `${curto(topRes)[0].toUpperCase() + curto(topRes).slice(1)} faz ${resC.get(topRes)} dos ${resist.length} gestos de resistência com ${pct(cad.get(topRes) / N)} das cadeiras`,
+      texto: `Pedido de vista, voto em separado e voto contrário: uma linha violeta do deputado até a pasta do projeto, no centro da sala. Na ponta, ✕ é voto contrário e ○ é vista ou voto em separado. Em proporção: ${linhaCampo(resC, resist.length)}. São ${projRes.size} projetos e ${new Set(resist.map(x => x.de)).size} deputados.` },
+    { id: 'rede-livre', q: 'livre', titulo: 'Agora a sala é sua',
+      texto: 'Toque ou clique num deputado para acender as ligações dele nas três perguntas. Toque fora para limpar.' },
+  ];
+  const s = secao('s5', '05', 'De volta à sala: quem trabalha com quem', 'A rede de relações desenhada na mesma sala. Cada deputado fica na sua cadeira; quem não é da comissão espera do lado de fora da porta. Uma linha que atravessa a sala liga campos diferentes.');
+  const palco = el('div', { class: 'palco rd-palco' });
+  const svgE = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svgE.id = 'rede-sala'; svgE.setAttribute('viewBox', `0 0 ${REDE_V.W} ${REDE_V.H}`); svgE.setAttribute('role', 'img');
+  svgE.setAttribute('aria-label', 'A sala da comissão com as ligações de relatoria, assinatura e resistência');
+  palco.append(svgE);
+  const passos = el('div', { class: 'passos-sala rd-passos' });
+  const resumo = el('div', { class: 'rd-resumo', id: 'rd-resumo', 'aria-live': 'polite' });
+  PASSOS.forEach((p, i) => passos.append(el('article', { class: 'passo-s', id: p.id, 'data-i': i },
+    el('span', { class: 'eyebrow', text: p.q === 'livre' ? 'Para explorar' : `Pergunta ${i + 1} de 3` }), el('h3', { text: p.titulo }), el('p', { text: p.texto }), p.q === 'livre' ? resumo : null)));
+  s.append(el('div', { class: 'scrolly rd-scrolly' }, palco, passos));
+  s.append(el('p', { class: 'nota', text: `Relatoria: projetos com parecer aprovado na comissão em 2026 (o relator pelo documento de parecer). Assinatura em conjunto: autor, coautores e quem subscreveu a mesma proposição pautada em 2026; requerimentos contam nas assinaturas, mas não aparecem como ligação própria, porque já estão nos bilhetes da seção 02. Resistência: pedido de vista, voto em separado e voto contrário registrados no resultado da pauta. Campos: classificação aproximada feita para esta análise.` }));
+  // a rede de força continua disponível, recolhida
+  const completa = redeCompleta();
+  const det = el('details', { class: 'rd-completa' }, el('summary', { text: 'Ver a rede completa (física de forças, todos os tipos de ligação)' }), completa);
+  let iniciada = false;
+  det.addEventListener('toggle', () => { if (det.open && !iniciada) { iniciada = true; requestAnimationFrame(() => completa._iniciar()); } });
+  s.append(det);
+  requestAnimationFrame(() => montaRedeSala(svgE, passos, resumo, PASSOS, { mem, memById, mesa, mesaIds, bancada, sup, pessoa, foraIds, setas, pares, resist, campo, nos }));
+  return s;
+}
+
+function montaRedeSala(svgE, passosEl, resumoEl, PASSOS, Z) {
+  const { mem, memById, mesa, mesaIds, bancada, sup, pessoa, foraIds, setas, pares, resist, campo, nos } = Z;
+  const svg = d3.select(svgE);
+  // no celular o desenho encolhe para ~0,73: linhas e pontas de seta engrossam para continuar legíveis
+  const grosso = matchMedia('(max-width: 899px)').matches ? 1.45 : 1;
+  const lugares = salaLugares(bancada, sup, mesa);
+  // de fora: grade logo depois da porta
+  const cols = 3;
+  foraIds.forEach((id, i) => lugares.set(id, { x: 418 + (i % cols) * 19, y: 120 + Math.floor(i / cols) * 17, lado: 'fora' }));
+  const gSala = salaPlanta(svg);
+  svg.append('rect').attr('x', 402).attr('y', 96).attr('width', 66).attr('height', Math.max(60, Math.ceil(foraIds.length / cols) * 17 + 34)).attr('rx', 4)
+    .style('fill', 'var(--chip)').style('stroke', 'var(--line-2)').style('stroke-dasharray', '3 2').lower();
+  svg.append('text').attr('class', 'sala-t peq').attr('x', 435).attr('y', 90).attr('text-anchor', 'middle').text('de fora');
+  const defs = svg.append('defs');
+  defs.append('marker').attr('id', 'rd-seta').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5).attr('markerWidth', 7 * grosso).attr('markerHeight', 7 * grosso).attr('markerUnits', 'userSpaceOnUse').attr('orient', 'auto')
+    .append('path').attr('d', 'M0,0.5 L10,5 L0,9.5 Z').style('fill', 'var(--ink)');
+  const gSet = svg.append('g'), gCo = svg.append('g'), gRes = svg.append('g'), gCampo = svg.append('g'), gGente = svg.append('g'), gNome = svg.append('g');
+  const P = id => lugares.get(id);
+  // o lado do U diz o campo: o rótulo vai para o corredor do lado onde o campo tem mais titulares, à altura dessas cadeiras, por cima das linhas
+  const ladoDe = p => (p.y >= 340 ? 'fundo' : p.x < 200 ? 'esq' : 'dir');
+  ['Esquerda e governo', 'Centro', 'Oposição'].forEach(c => {
+    const pts = bancada.filter(m => m.bloco === c).map(m => P(m.id)).filter(Boolean);
+    if (!pts.length) return;
+    const lado = d3.rollups(pts, v => v.length, ladoDe).sort((a, b) => b[1] - a[1])[0][0], no = pts.filter(p => ladoDe(p) === lado);
+    const t = gCampo.append('text').attr('class', 'sala-t rd-campo').attr('text-anchor', 'middle').text(c);
+    if (lado === 'fundo') t.attr('x', d3.mean(no, p => p.x)).attr('y', 389);
+    else { const x = lado === 'esq' ? 50 : 352, y = d3.mean(no, p => p.y); t.attr('x', x).attr('y', y).attr('transform', `rotate(-90 ${x} ${y})`); }
+  });
+  const centro = { x: 200, y: 215 };
+  const curva = (a, b, puxa = .32, recua = 8) => { const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, c = { x: m.x + (centro.x - m.x) * puxa, y: m.y + (centro.y - m.y) * puxa };
+    const dx = b.x - c.x, dy = b.y - c.y, d = Math.hypot(dx, dy) || 1; const e = { x: b.x - dx / d * recua, y: b.y - dy / d * recua }; return `M${a.x},${a.y} Q${c.x},${c.y} ${e.x},${e.y}`; };
+  // gente
+  const gente = [...mem, ...foraIds.map(id => ({ ...pessoa(id), id, fora: true }))];
+  const pessoaSel = gGente.selectAll('g.bc').data(gente, d => d.id).join('g').attr('class', 'bc').attr('tabindex', 0).attr('role', 'button')
+    .attr('transform', d => `translate(${P(d.id).x},${P(d.id).y}) scale(${d.fora ? .9 : 1})`)
+    .attr('aria-label', d => `${d.nome}, ${d.partido}/${d.uf}${d.fora ? ', de fora da comissão' : ''}`);
+  pessoaSel.append('circle').attr('r', 9).style('fill', 'transparent');
+  pessoaSel.append('circle').attr('class', 'sel').attr('r', 10.5).attr('cy', -0.5).style('fill', 'none').style('stroke', 'var(--ink)').style('stroke-width', 2).style('opacity', 0);
+  pessoaSel.append('g').html(d => bonecoSVG(d.genero === 'F' ? 'F' : 'M', d.fora || d.status === 'Titular'
+    ? `fill:${corP(d.partido)};stroke:var(--surface);stroke-width:.6` : `fill:var(--surface);stroke:${corP(d.partido)};stroke-width:1.4`));
+  // camadas
+  const setaSel = gSet.selectAll('path').data(setas).join('path').attr('d', d => curva(P(d.de), P(d.para))).attr('marker-end', 'url(#rd-seta)')
+    .style('fill', 'none').style('stroke', 'var(--ink)').style('stroke-width', 1.5 * grosso).style('opacity', 0);
+  const coSel = gCo.selectAll('path').data(pares).join('path').attr('d', d => curva(P(d.a), P(d.b), .45, 0))
+    .style('fill', 'none').style('stroke', 'var(--ink)').style('stroke-linecap', 'round').style('stroke-width', d => Math.min(7, 1.2 + (d.n - 3) * .6) * grosso).style('opacity', 0);
+  // pastas da resistência no centro da sala
+  const projsRes = [...new Set(resist.map(x => x.b))];
+  const pcols = Math.min(5, projsRes.length), pastaPos = new Map(projsRes.map((b, i) => [b, { x: 200 + ((i % pcols) - (pcols - 1) / 2) * 26, y: 196 + Math.floor(i / pcols) * 26 }]));
+  const resLin = gRes.append('g'), resPas = gRes.append('g');
+  const resSel = resLin.selectAll('path').data(resist).join('path').attr('d', d => { const a = P(d.de), b = pastaPos.get(d.b); return curva(a, b, .1, 9); })
+    .style('fill', 'none').style('stroke', 'var(--conflito)').style('stroke-width', 1.5 * grosso).style('opacity', 0);
+  resLin.selectAll('text').data(resist).join('text').attr('class', 'rd-fim').attr('text-anchor', 'middle')
+    .attr('x', d => { const a = P(d.de), b = pastaPos.get(d.b), dd = Math.hypot(b.x - a.x, b.y - a.y) || 1; return b.x - (b.x - a.x) / dd * 12; })
+    .attr('y', d => { const a = P(d.de), b = pastaPos.get(d.b), dd = Math.hypot(b.x - a.x, b.y - a.y) || 1; return b.y - (b.y - a.y) / dd * 12 + 4; })
+    .text(d => (d.tipo === 'votou_contra' ? '✕' : '○')).style('opacity', 0);
+  const pastaSel = resPas.selectAll('g').data(projsRes).join('g').attr('transform', b => `translate(${pastaPos.get(b).x - 8},${pastaPos.get(b).y - 6}) scale(2)`).style('opacity', 0);
+  pastaSel.html(PAPEL.pasta);
+  pastaSel.on('pointerenter', (ev, b) => { const n = nos.get(b); mostra(ev, [['v', n.nome], ['l', n.ementa], ['m', resist.filter(x => x.b === b).map(x => `${pessoa(x.de).nome} ${x.tipo === 'votou_contra' ? 'votou contra' : x.tipo === 'vista' ? 'pediu vista' : 'voto em separado'}`).join('; ')]]); })
+    .on('pointermove', move).on('pointerleave', esconde);
+  setaSel.on('pointerenter', (ev, d) => mostra(ev, [['v', `${pessoa(d.de).nome} relatou o projeto de ${pessoa(d.para).nome}`], ['l', nos.get(d.b)?.nome || ''], ['m', campo(d.de) === campo(d.para) ? 'mesmo campo' : `${campo(d.de)} → ${campo(d.para)}`]])).on('pointermove', move).on('pointerleave', esconde);
+  coSel.on('pointerenter', (ev, d) => mostra(ev, [['v', `${d.n} proposições assinadas juntas`], ['l', `${pessoa(d.a).nome} e ${pessoa(d.b).nome}`], ['m', campo(d.a) === campo(d.b) ? 'mesmo campo' : 'entre campos']])).on('pointermove', move).on('pointerleave', esconde);
+  // quem tem ligação em cada pergunta
+  const liga = { relatoria: new Set(setas.flatMap(x => [x.de, x.para])), assinatura: new Set(pares.flatMap(x => [x.a, x.b])), resistencia: new Set(resist.map(x => x.de)) };
+  let passo = -1, sel = null;
+  const dur = () => (REDUZ ? 0 : 600);
+  function mostraCamadas(q, foco) {
+    const f = foco ? (x => x === foco) : null;
+    setaSel.transition().duration(dur()).style('opacity', d => q === 'relatoria' && !f ? (campo(d.de) !== campo(d.para) ? .85 : .38) : (q === 'livre' && f && (f(d.de) || f(d.para)) ? .9 : 0));
+    coSel.transition().duration(dur()).style('opacity', d => q === 'assinatura' && !f ? (campo(d.a) !== campo(d.b) ? .8 : .45) : (q === 'livre' && f && (f(d.a) || f(d.b)) ? .85 : 0));
+    const resV = d => (q === 'resistencia' && !f) || (q === 'livre' && f && f(d.de));
+    resSel.transition().duration(dur()).style('opacity', d => (resV(d) ? .75 : 0));
+    resLin.selectAll('text').transition().duration(dur()).style('opacity', d => (resV(d) ? 1 : 0));
+    pastaSel.transition().duration(dur()).style('opacity', b => (resist.some(x => x.b === b && resV(x)) ? 1 : 0));
+    // quem não tem ligação fica apagado na própria cadeira
+    const ativos = q === 'livre' ? (f ? new Set([foco, ...setas.filter(x => x.de === foco || x.para === foco).flatMap(x => [x.de, x.para]), ...pares.filter(x => x.a === foco || x.b === foco).flatMap(x => [x.a, x.b])]) : null) : liga[q];
+    pessoaSel.transition().duration(dur()).style('opacity', d => (!ativos ? 1 : ativos.has(d.id) ? 1 : .22));
+    pessoaSel.select('.sel').style('opacity', d => (foco && d.id === foco ? 1 : 0));
+    // nomes: o mais ligado em cada pergunta, ou o selecionado e seus parceiros mais fortes
+    let nomes = [];
+    if (q === 'livre' && foco) nomes = [foco];
+    else if (q === 'relatoria') nomes = [...d3.rollup(setas, v => v.length, x => x.de)].sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
+    else if (q === 'assinatura' && pares.length) { const m = [...pares].sort((a, b) => b.n - a.n)[0]; nomes = [m.a]; }
+    else if (q === 'resistencia') nomes = [...d3.rollup(resist, v => v.length, x => x.de)].sort((a, b) => b[1] - a[1]).slice(0, 1).map(x => x[0]);
+    gNome.selectAll('text').data(nomes, d => d).join(e => e.append('text').attr('class', 'sala-t rd-nome').style('opacity', 0).call(t => t.transition().duration(dur()).style('opacity', 1)), u => u, x => x.remove())
+      .attr('text-anchor', d => (P(d).x > 300 ? 'end' : P(d).x < 100 ? 'start' : 'middle'))
+      .attr('x', d => (P(d).x > 300 ? P(d).x - 12 : P(d).x < 100 ? P(d).x + 12 : P(d).x)).attr('y', d => P(d).y - 12).text(d => pessoa(d).nome);
+  }
+  function resumoDe(id) {
+    resumoEl.replaceChildren();
+    if (!id) { resumoEl.append(el('p', { class: 'vazio', text: 'Nenhum deputado selecionado.' })); return; }
+    const p = pessoa(id), linhas = [];
+    const relatou = setas.filter(x => x.de === id), relatado = setas.filter(x => x.para === id);
+    const junto = pares.filter(x => x.a === id || x.b === id).sort((a, b) => b.n - a.n);
+    const res = resist.filter(x => x.de === id);
+    const lista = (xs, total) => (total > xs.length ? `${xs.join(', ')} e mais ${total - xs.length}` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}` : xs[0]);
+    const nm = ids => lista(ids.slice(0, 4).map(i => pessoa(i).nome), ids.length);
+    if (relatou.length) linhas.push(`Relatou ${relatou.length} ${relatou.length === 1 ? 'projeto' : 'projetos'} de ${nm([...new Set(relatou.map(x => x.para))])}.`);
+    if (relatado.length) linhas.push(`Teve ${relatado.length} ${relatado.length === 1 ? 'projeto relatado' : 'projetos relatados'} por ${nm([...new Set(relatado.map(x => x.de))])}.`);
+    if (junto.length) linhas.push(`Assina junto ${MIN_ASSINATURAS}+ vezes com ${lista(junto.slice(0, 4).map(x => `${pessoa(x.a === id ? x.b : x.a).nome} (${x.n})`), junto.length)}.`);
+    if (res.length) linhas.push(`Resistiu ${res.length === 1 ? 'uma vez' : `${res.length} vezes`}: ${res.map(x => `${x.tipo === 'votou_contra' ? 'voto contrário' : x.tipo === 'vista' ? 'vista' : 'voto em separado'} no ${nos.get(x.b)?.nome}`).join('; ')}.`);
+    resumoEl.append(el('h4', {}, el('span', { class: 'pt', style: `background:${corP(p.partido)}` }), p.nome),
+      el('p', { class: 'sub', text: `${p.partido || 'sem partido'}${p.uf ? '/' + p.uf : ''} · ${p.bloco || ''}${memById.has(id) ? ` · ${memById.get(id).status}` : ' · de fora da comissão'}` }),
+      ...(linhas.length ? linhas.map(t => el('p', { text: t })) : [el('p', { class: 'vazio', text: 'Sem ligação nas três perguntas.' })]));
+  }
+  // interação: dica sempre; seleção no passo livre
+  pessoaSel.on('pointerenter', (ev, d) => mostra(ev, [['v', d.nome], ['l', `${d.partido} · ${d.uf}`, corP(d.partido)], ['m', d.fora ? 'de fora da comissão' : `${d.status} · ${d.bloco}`]]))
+    .on('pointermove', move).on('pointerleave', esconde)
+    .on('click', (ev, d) => { ev.stopPropagation(); if (PASSOS[passo]?.q !== 'livre') return; sel = sel === d.id ? null : d.id; mostraCamadas('livre', sel); resumoDe(sel); })
+    .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+  svg.on('click', () => { if (PASSOS[passo]?.q !== 'livre') return; sel = null; mostraCamadas('livre', null); resumoDe(null); });
+  function aplica(i) {
+    if (i === passo) return; passo = i;
+    passosEl.querySelectorAll('.passo-s').forEach(a => a.classList.toggle('ativo', +a.dataset.i === i));
+    const q = PASSOS[i].q;
+    if (q !== 'livre') { sel = null; }
+    mostraCamadas(q, q === 'livre' ? sel : null);
+    if (q === 'livre') resumoDe(sel);
+  }
+  const artigos = [...passosEl.querySelectorAll('.passo-s')];
+  let pend = false;
+  const confere = () => { pend = false; const lim = innerHeight * (matchMedia('(max-width: 899px)').matches ? .88 : .58); let k = 0;
+    artigos.forEach((a, j) => { if (a.getBoundingClientRect().top < lim) k = j; }); aplica(k); };
+  const onScroll = () => { if (!pend) { pend = true; requestAnimationFrame(confere); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  limpezas.push(() => removeEventListener('scroll', onScroll));
+  aplica(0); confere();
+}
+
+/* =================================================================
+   NOTAS
+   ================================================================= */
+function secNotas() {
+  const s = el('section', { class: 'bloco', id: 'notas' }, el('div', { class: 'cab' }, el('span', { class: 'num', text: '··' }), el('h2', { text: 'Como os dados foram montados' }), el('p', { text: `Fonte: ${D.meta.fonte}. Arquivo gerado em ${dataBR(D.meta.gerado_em)}.` })));
+  const ul = el('ul', { class: 'notas' });
+  D.meta.notas.forEach(n => ul.append(el('li', { text: n })));
+  ul.append(el('li', { text: 'Cores: uma família por campo (vermelhos para esquerda e governo, ouros para o centro, azuis para a oposição) e um tom por partido dentro dela. Os três campos foram testados para se distinguirem em protanopia, deuteranopia e tritanopia; o partido se lê pelo tom e pela sigla. A paleta escolhida no topo muda o fundo e a tinta, não as cores dos partidos.' }));
+  s.append(ul);
+  return s;
+}
+
+// no celular a barra rola com a página e o palco da sala fica preso no topo
+const medeNav = () => document.documentElement.style.setProperty('--nav-h', (matchMedia('(max-width: 899px)').matches ? 0 : (document.querySelector('.nav')?.offsetHeight || 64)) + 'px');
+medeNav(); addEventListener('resize', medeNav);
+try { new ResizeObserver(medeNav).observe(document.querySelector('.nav')); } catch (e) { /* sem ResizeObserver: fica a medida inicial */ }
+document.fonts?.ready?.then(medeNav);
+boot();
+})();
+</script>
+
+</body></html>
