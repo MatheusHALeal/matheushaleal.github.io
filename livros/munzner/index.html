@@ -20,7 +20,7 @@ h1{font-weight:800;font-size:clamp(36px,5.4vw,60px);line-height:1.03;letter-spac
 .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 64px;margin:30px 0 44px}
 .duas p{margin:0 0 16px;max-width:36em}
 .bt{display:inline-block;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:6px}
-.bt:hover{background:#7a1ca0}:focus-visible{outline:3px solid #7a1ca0;outline-offset:3px}
+.bt:hover{background:#7a1ca0}.tr{font:inherit;background:none;border:0;padding:13px 10px;text-decoration:underline;text-underline-offset:.18em;cursor:pointer;color:inherit}:focus-visible{outline:3px solid #7a1ca0;outline-offset:3px}
 .fx{background:#f3cf5e;padding-top:44px}
 .fx h2{font-size:28px;line-height:1.1;margin:0 0 30px;letter-spacing:-.01em}
 .vol{overflow-x:auto}
@@ -41,14 +41,17 @@ li b{font-size:20px;line-height:1}
 <div class="duas">
 <div><p>Um manual para decidir que gráfico usar. Antes do desenho, a autora faz duas perguntas: que dados você tem e o que quer descobrir neles. Só então vem a escolha de como mostrar.</p>
 <p><a href="https://www.cs.ubc.ca/~tmm/vadbook/">Página oficial do livro</a></p></div>
-<div><p>Fiz para meu estudo uma edição em português dos 15 capítulos, com cenas animadas que acompanham a leitura. O texto e as figuras são da autora, então essa edição fica fechada e o botão abaixo só abre na minha conta.</p>
-<p><a class="bt" href="https://claude.ai/artifact/VSVudW6Q43i9RTg1fw9X9H">Abrir minha edição</a></p></div>
+<div><p>Fiz para meu estudo uma edição em português dos 15 capítulos, com cenas animadas que acompanham a leitura. O texto e as figuras são da autora, então essa edição só abre com senha.</p>
+<p><a class="bt" href="ler/">Abrir com senha</a> <button class="tr" id="tr" type="button" hidden>Trancar neste aparelho</button></p></div>
 </div>
 </div>
 <div class="fx"><div class="cx"><h2>Os 15 capítulos</h2><div class="vol"><ol id="v"></ol></div></div><div class="tab"></div></div>
 <div class="cx"><p class="leg">As cores seguem as perguntas do livro: laranja para os dados (o quê), amarelo para a tarefa (por quê) e verde para o desenho (como). Os capítulos em branco tratam do conjunto.</p></div>
 <script>
 {
+const N = 'livro-munzner', B = document.getElementById('tr'), L = document.querySelector('.bt');
+const ve = () => { let a = null; try { a = sessionStorage.getItem(N) || localStorage.getItem(N); } catch (e) {} B.hidden = !a; L.textContent = a ? 'Continuar lendo' : 'Abrir com senha'; };
+B.onclick = () => { sessionStorage.removeItem(N); localStorage.removeItem(N); ve(); }; ve(); addEventListener('pageshow', ve);
 const G = { t: ['#fff', '#231f20'], q: ['#c8421b', '#fff'], p: ['#ffe9a3', '#231f20'], c: ['#1f7259', '#fff'] };
 const C = [['t','O que é visualização'],['q','Abstração dos dados'],['p','Abstração das tarefas'],['t','Quatro níveis de validação'],['c','Marcas e canais'],['c','Regras práticas'],['c','Arranjar tabelas'],['c','Arranjar dados espaciais'],['c','Arranjar redes e árvores'],['c','Mapear cor e outros canais'],['c','Manipular a vista'],['c','Dividir em várias vistas'],['c','Reduzir itens e atributos'],['c','Embutir: foco e contexto'],['t','Estudos de caso']];
 document.getElementById('v').innerHTML = C.map(([g, n], i) => `<li style="--c:${G[g][0]};--t:${G[g][1]};--h:${290 + (i * 37) % 60}px;--w:${88 + (i * 5) % 13}%"><span>${n}</span><b>${i + 1}</b></li>`).join('');
