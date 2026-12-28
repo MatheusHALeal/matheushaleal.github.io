@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estante de livros</title>
+<meta name="description" content="A estante de Matheus Leal: livros transformados em páginas para estudar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236f1d2c'/%3E%3Cpath d='M7 6h5v20H7zM13 9h5v17h-5zM20 7h5v19h-5z' fill='%23f0c36a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--par:#6f1d2c;--ouro:#f3cd85;--mad:#b87540;--mad2:#8a4f26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--par);color:#fff;font:17px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+header,.lin{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+header{padding-top:26px}
+header a{color:var(--ouro);display:inline-block;padding:8px 0}
+h1{font:700 clamp(38px,5.4vw,60px)/1.05 Besley,Georgia,serif;margin:22px 0 10px}
+header p{margin:0;max-width:36em;font-size:18px}
+section{margin-top:26px;background:linear-gradient(#5c1523,#6f1d2c)}
+.lin{display:flex;align-items:flex-end;gap:clamp(20px,5vw,72px);min-height:430px;padding-top:50px}
+.livros{display:flex;flex-wrap:wrap;gap:40px 46px;align-items:flex-end;list-style:none;margin:0;padding:0 0 0 30px;flex:1}
+.tabua{height:30px;background:var(--mad);border-top:7px solid #d99a60;box-shadow:0 14px 0 var(--mad2),0 34px 0 #55121f}
+.placa{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+h2{display:inline-block;position:relative;top:-1px;margin:0;background:#fff3d9;color:#3a1410;font:700 15px/1 Figtree,sans-serif;padding:9px 16px;border:2px solid #c99a45;border-radius:3px}
+.livro{display:block;width:226px;height:318px;perspective:1000px;perspective-origin:50% 100%;text-decoration:none;color:#231f20}
+.cubo{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(30deg);transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.capa,.lomb{position:absolute;top:0;height:100%;backface-visibility:hidden}
+.capa{inset:0;background:var(--c);padding:18px 16px;border-radius:0 4px 4px 0;box-shadow:inset 7px 0 0 #0000000f}
+.lomb{left:0;width:46px;background:var(--l);transform-origin:0 50%;transform:rotateY(-90deg) translateX(-46px);color:#fff;display:flex;align-items:center;justify-content:center}
+.lomb b{writing-mode:vertical-rl;font:700 14px/1.15 Figtree,sans-serif;max-height:296px;text-align:center}
+.capa b{display:block;font:700 25px/1.08 Figtree,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.capa i{position:absolute;left:16px;bottom:14px;font-style:normal;font-weight:600;font-size:14px}
+.capa svg{position:absolute;left:0;right:0;bottom:46px;width:100%}
+.livro:hover .cubo,.livro:focus-visible .cubo{transform:translateY(-12px) rotateY(6deg)}
+.livro:focus-visible{outline:3px solid var(--ouro);outline-offset:14px}
+.obj{flex:none;width:clamp(150px,24vw,300px);display:block}
+.nota{padding:64px max(5vw,18px) 60px;max-width:1240px;margin:auto;color:#ffe3e6}
+@media(max-width:620px){.obj{display:none}.lin{min-height:350px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="../">Todas as pastas</a><h1>Estante</h1><p>Os livros que transformei em página para estudar. Toque num deles para abrir.</p></header>
+<div id="estante"></div>
+<noscript><p class="nota"><a style="color:#fff" href="munzner/">Visualization Analysis and Design, Tamara Munzner</a></p></noscript>
+<p class="nota" id="nota"></p>
+<script>
+{
+// Livro novo: acrescente um objeto. Cada assunto vira uma prateleira.
+// capa = cor da capa, lombada = cor da lombada, desenho = SVG opcional (viewBox 0 0 196 130).
+const LIVROS = [
+  { titulo: 'Visualization Analysis and Design', autor: 'Tamara Munzner', ano: 2014, assunto: 'Visualização de dados',
+    href: 'munzner/', capa: '#ffffff', lombada: '#7a1ca0',
+    desenho: '<path d="M16 112h164" stroke="#231f20" stroke-width="2"/><g fill="#c8421b"><circle cx="34" cy="92" r="7"/><circle cx="56" cy="74" r="7"/><circle cx="78" cy="80" r="7"/></g><g fill="#eeb111"><path d="M94 60h13v13H94zM114 44h13v13h-13zM126 68h13v13h-13z"/></g><g fill="#2f9474"><path d="M146 40l9-15 9 15zM163 22l9-15 9 15zM150 62l9-15 9 15z"/></g>' },
+];
+const e = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const luz = '<svg class="obj" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 96L0 300h210L132 96z" fill="#f3cd85" opacity=".16"/><path d="M60 44h54l26 54H34z" fill="#e8b04a"/><path d="M98 44h16l26 54h-24z" fill="#c4872a"/><path d="M83 98h8v186h-8z" fill="#d79a3a"/><path d="M50 284h74v16H50z" fill="#c4872a"/><path d="M196 222h84l-12 78h-60z" fill="#e9e2f2"/><path d="M256 222h24l-12 78h-22z" fill="#c3b6d6"/><g fill="#3f9a5f"><path d="M236 224c-6-50-34-70-60-74 2 40 26 66 60 74z"/><path d="M240 224c2-60 22-92 54-104 6 50-14 88-54 104z"/></g><path d="M238 226c-14-60-8-110 4-146 18 42 16 100-4 146z" fill="#2c7a48"/></svg>';
+const grupos = new Map();
+for (const l of LIVROS) grupos.set(l.assunto, [...(grupos.get(l.assunto) || []), l]);
+document.getElementById('estante').innerHTML = [...grupos].map(([a, ls], i) =>
+  `<section><div class="lin"><ul class="livros">${ls.map(l =>
+    `<li><a class="livro" href="${e(l.href)}" aria-label="${e(l.titulo)}, ${e(l.autor)}, ${e(l.ano)}"><span class="cubo" style="--c:${e(l.capa)};--l:${e(l.lombada)}"><span class="lomb"><b>${e(l.titulo)}</b></span><span class="capa"><b>${e(l.titulo)}</b><svg viewBox="0 0 196 130" aria-hidden="true">${l.desenho || ''}</svg><i>${e(l.autor)}</i></span></span></a></li>`).join('')}</ul>${i ? '' : luz}</div>
+  <div class="tabua"><div class="placa"><h2>${e(a)}</h2></div></div></section>`).join('');
+document.getElementById('nota').textContent = (LIVROS.length === 1 ? 'Um livro por enquanto.' : LIVROS.length + ' livros.') + ' As capas são desenhos meus, não as das editoras.';
+}
+</script>
+</body>
+</html>

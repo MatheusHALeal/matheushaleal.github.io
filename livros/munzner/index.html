@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visualization Analysis and Design, na estante</title>
+<meta name="description" content="Visualization Analysis and Design, de Tamara Munzner, na estante de Matheus Leal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='21' r='5' fill='%23c8421b'/%3E%3Cpath d='M13 10h9v9h-9z' fill='%23eeb111'/%3E%3Cpath d='M20 9l5-8 5 8z' fill='%232f9474'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#231f20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.cx{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+a{color:inherit;text-underline-offset:.18em}
+.volta{display:inline-block;padding:8px 0;margin-top:26px}
+h1{font-weight:800;font-size:clamp(36px,5.4vw,60px);line-height:1.03;letter-spacing:-.025em;margin:22px 0 10px;max-width:13em}
+.aut{font-size:19px;margin:0}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 64px;margin:30px 0 44px}
+.duas p{margin:0 0 16px;max-width:36em}
+.bt{display:inline-block;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:6px}
+.bt:hover{background:#7a1ca0}:focus-visible{outline:3px solid #7a1ca0;outline-offset:3px}
+.fx{background:#f3cf5e;padding-top:44px}
+.fx h2{font-size:28px;line-height:1.1;margin:0 0 30px;letter-spacing:-.01em}
+.vol{overflow-x:auto}
+ol{list-style:none;margin:0;padding:12px 0 0;display:flex;gap:5px;align-items:flex-end;min-width:980px}
+li{flex:1;background:var(--c);color:var(--t);height:var(--h);border-radius:4px 4px 0 0;padding:14px 0 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:inset -8px 0 0 #0000001c}
+li span{writing-mode:vertical-rl;font-weight:700;font-size:16px;line-height:1.15}
+li b{font-size:20px;line-height:1}
+.tab{height:22px;background:var(--ink)}
+.leg{margin:26px 0 60px;max-width:44em}
+@media(max-width:700px){.vol{overflow:visible}ol{min-width:0;flex-direction:column;align-items:stretch;gap:4px}li{height:auto;width:var(--w);flex-direction:row-reverse;justify-content:flex-end;gap:14px;padding:11px 14px;border-radius:0 4px 4px 0;box-shadow:inset 0 -5px 0 #0000001c}li span{writing-mode:horizontal-tb}li b{width:1.4em;flex:none}.tab{display:none}}
+</style>
+</head>
+<body>
+<div class="cx">
+<a class="volta" href="../">Voltar à estante</a>
+<h1>Visualization Analysis and Design</h1>
+<p class="aut">Tamara Munzner, 2014</p>
+<div class="duas">
+<div><p>Um manual para decidir que gráfico usar. Antes do desenho, a autora faz duas perguntas: que dados você tem e o que quer descobrir neles. Só então vem a escolha de como mostrar.</p>
+<p><a href="https://www.cs.ubc.ca/~tmm/vadbook/">Página oficial do livro</a></p></div>
+<div><p>Fiz para meu estudo uma edição em português dos 15 capítulos, com cenas animadas que acompanham a leitura. O texto e as figuras são da autora, então essa edição fica fechada e o botão abaixo só abre na minha conta.</p>
+<p><a class="bt" href="https://claude.ai/artifact/VSVudW6Q43i9RTg1fw9X9H">Abrir minha edição</a></p></div>
+</div>
+</div>
+<div class="fx"><div class="cx"><h2>Os 15 capítulos</h2><div class="vol"><ol id="v"></ol></div></div><div class="tab"></div></div>
+<div class="cx"><p class="leg">As cores seguem as perguntas do livro: laranja para os dados (o quê), amarelo para a tarefa (por quê) e verde para o desenho (como). Os capítulos em branco tratam do conjunto.</p></div>
+<script>
+{
+const G = { t: ['#fff', '#231f20'], q: ['#c8421b', '#fff'], p: ['#ffe9a3', '#231f20'], c: ['#1f7259', '#fff'] };
+const C = [['t','O que é visualização'],['q','Abstração dos dados'],['p','Abstração das tarefas'],['t','Quatro níveis de validação'],['c','Marcas e canais'],['c','Regras práticas'],['c','Arranjar tabelas'],['c','Arranjar dados espaciais'],['c','Arranjar redes e árvores'],['c','Mapear cor e outros canais'],['c','Manipular a vista'],['c','Dividir em várias vistas'],['c','Reduzir itens e atributos'],['c','Embutir: foco e contexto'],['t','Estudos de caso']];
+document.getElementById('v').innerHTML = C.map(([g, n], i) => `<li style="--c:${G[g][0]};--t:${G[g][1]};--h:${290 + (i * 37) % 60}px;--w:${88 + (i * 5) % 13}%"><span>${n}</span><b>${i + 1}</b></li>`).join('');
+}
+</script>
+</body>
+</html>
