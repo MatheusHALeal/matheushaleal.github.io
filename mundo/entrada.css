@@ -8,7 +8,8 @@
 .tema span{font:400 clamp(20px,1.700vw,26px)/1.1 Marcellus,Georgia,serif;padding:11px 16px}.item span{font-size:15px;line-height:1.2;font-weight:500;padding:10px 12px}.r:hover span,.porta:focus-visible span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 :focus-visible{outline:2px solid #f4f1e8;outline-offset:2px;border-radius:4px}
 #volta,#abre{position:fixed;z-index:2;display:flex;align-items:center;font:500 17px/1.1 "Instrument Sans",sans-serif;border:0;border-radius:6px;min-height:48px;padding:0 20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}#volta{left:max(3vw,16px);top:20px;color:#f4f1e8;background:#0d1412c8}#abre{left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;color:#141a17;background:#f0c77f;font-weight:600}#abre:hover{background:#ffdb9c}
-@media(max-width:560px){.item span{font-size:14px}}
+#tudo{position:fixed;z-index:1;right:max(3vw,16px);bottom:24px;font-weight:500;background:#0d1412a6;border-radius:6px;padding:12px 16px;text-underline-offset:.28em}#tudo:hover{text-decoration:underline}
+@media(max-width:560px){#tudo{right:auto;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));white-space:nowrap}}@media(max-width:560px){.item span{font-size:14px}}
 #portas{display:none}.sem3d #c,.sem3d #rot,.sem3d #volta,.sem3d #abre{display:none}.sem3d #portas{position:fixed;inset:auto 0 16vh;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;font:400 30px/1.2 Marcellus,Georgia,serif}.sem3d #portas a{background:#101715e0;border-radius:6px;padding:16px 26px}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}@view-transition{navigation:none}}
