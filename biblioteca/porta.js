@@ -21,6 +21,11 @@
       const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', cod(u)))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 20);
       return URL.createObjectURL(new Blob([await (await bin(k, u, 'a/' + h + '.bin')).arrayBuffer()], { type: TIPO[u.split('.').pop().toLowerCase()] || '' })); })();
       p.catch(() => feitos.delete(u)); feitos.set(u, p); } return feitos.get(u); };
+    // figura dentro de desenho: quem escreve href="pasta/figura.png" num <image> recebe a figura decifrada
+    const P = Element.prototype, solta = (e, n, u) => e.localName === 'image' && /^(xlink:)?href$/.test(n) && /\.(png|jpe?g|webp|gif|svg)$/i.test(u) && !/^([a-z]+:|\/|#)/i.test(u);
+    const por = P.setAttribute, porNS = P.setAttributeNS;
+    P.setAttribute = function (n, v) { if (solta(this, n, String(v))) ARQ(String(v)).then(x => por.call(this, n, x), () => {}); else por.call(this, n, v); };
+    P.setAttributeNS = function (ns, n, v) { if (solta(this, n, String(v))) ARQ(String(v)).then(x => porNS.call(this, ns, n, x), () => {}); else porNS.call(this, ns, n, v); };
   }
   async function mostra(k) {
     const html = await (await bin(k, pag, pag + '.bin')).text();
