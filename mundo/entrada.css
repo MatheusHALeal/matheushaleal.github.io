@@ -1,0 +1,14 @@
+/* Só da entrada: a cena ocupa a tela e os rótulos são projetados por bosque.js */
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:#101715;color:#f4f1e8;font:17px/1.45 "Instrument Sans",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#c,.foto{position:fixed;inset:0;width:100%;height:100%;display:block}.foto{object-fit:cover}#c{cursor:grab;touch-action:none;opacity:0;transition:opacity 1.2s}#c.v{opacity:1}#c:active{cursor:grabbing}a{color:inherit;text-decoration:none}
+#nome{position:fixed;left:0;right:0;top:max(5.500vh,26px);text-align:center;pointer-events:none;transition:opacity .5s;padding:0 20px;text-shadow:0 0 28px #0009,0 1px 3px #0007}
+#nome:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-60px;height:270px;background:linear-gradient(#0a110e85,#0a110e00)}#nome h1{font:400 clamp(34px,4.200vw,62px)/1.05 Marcellus,Georgia,serif;letter-spacing:.015em;margin:0}#nome p{margin:12px auto 0;max-width:32em;transition:opacity .6s;font-size:clamp(16px,1.250vw,19px)}
+.r{position:fixed;left:0;top:0;white-space:nowrap;will-change:transform;transition:opacity .35s}
+.r span{display:block;background:#0d1412a6;border-radius:6px;transform:translate(-50%,-50%)}.porta span{font:400 clamp(25px,2.500vw,38px)/1 Marcellus,Georgia,serif;letter-spacing:.02em;padding:14px 20px}
+.tema span{font:400 clamp(20px,1.700vw,26px)/1.1 Marcellus,Georgia,serif;padding:11px 16px}.item span{font-size:15px;line-height:1.2;font-weight:500;padding:10px 12px}.r:hover span,.porta:focus-visible span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+:focus-visible{outline:2px solid #f4f1e8;outline-offset:2px;border-radius:4px}
+#volta,#abre{position:fixed;z-index:2;display:flex;align-items:center;font:500 17px/1.1 "Instrument Sans",sans-serif;border:0;border-radius:6px;min-height:48px;padding:0 20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}#volta{left:max(3vw,16px);top:20px;color:#f4f1e8;background:#0d1412c8}#abre{left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;color:#141a17;background:#f0c77f;font-weight:600}#abre:hover{background:#ffdb9c}
+@media(max-width:560px){.item span{font-size:14px}}
+#portas{display:none}.sem3d #c,.sem3d #rot,.sem3d #volta,.sem3d #abre{display:none}.sem3d #portas{position:fixed;inset:auto 0 16vh;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;font:400 30px/1.2 Marcellus,Georgia,serif}.sem3d #portas a{background:#101715e0;border-radius:6px;padding:16px 26px}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}@view-transition{navigation:none}}
