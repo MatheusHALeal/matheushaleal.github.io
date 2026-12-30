@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortar o texto em pedaços</title>
+<meta name="claude:search" content="Desvio sobre tokens. Uma frase começa em letras e se junta em pedaços diante do leitor, com o algoritmo BPE treinado na página sobre a Constituição de 1988. Mostra tropeços com letras, números e línguas. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="objetivo"><h1>Cortar o texto em pedaços</h1>
+<p class="abre">A prova é apostar no que vem depois de “o deputado rejeitou o projeto porque ele era…”. A máquina que conta palavras nem reconhece tudo o que vem antes: ela nunca viu “rejeitou”. Esta página não tenta completar a frase. Ela resolve só a primeira das quatro coisas que faltam, <b>ler</b>, mesmo quando há uma palavra inédita.</p>
+<p>A máquina não vê palavras como nós. Ela tem uma lista, montada antes de começar a aprender, e só enxerga o que está na lista. Um texto, para ela, é uma fila de itens dessa lista. Na máquina que conta, a lista eram as palavras da Constituição, e “rejeitou” não estava entre elas.</p>
+<p>Então é preciso decidir <b>que itens pôr na lista</b>. Palavras inteiras? Letras? Alguma coisa no meio? A cena mostra como “rejeitou” chegaria à máquina em cada caso.</p>
+<p>Vamos testar as três ideias na frase da prova, já com “caro” no fim: <i>o deputado rejeitou o projeto porque ele era caro</i>. Aqui ninguém aposta em nada. Só cortamos a frase e olhamos duas coisas. A primeira é se alguma parte da frase ficou fora da lista. A segunda é o comprimento da fila, porque fila curta é melhor, e já veremos por quê.</p></section>
+
+<section data-c="palavras"><h2>Primeira ideia: palavras inteiras</h2>
+<p>É a mais natural. A lista fica com todas as palavras que a máquina encontrou na Constituição. São 4.433 palavras diferentes.</p>
+<p>Passe a frase por essa lista. A fila é curta, nove lugares. Mas três das nove palavras não estão na lista: “rejeitou”, “porque” e “caro”. Para a máquina, são três buracos. Ela não tem o que ler naqueles lugares.</p></section>
+<section data-c="novas"><p>É só dar mais texto a ela, e a lista se completa? Dá para testar. Dividimos a Constituição em dez partes iguais e lemos uma depois da outra. Em cada parte, contamos as palavras que não tinham aparecido em nenhuma das anteriores.</p>
+<p>A primeira parte traz 1.174, porque a lista começa vazia. Depois o número cai até a sexta parte e volta a subir na sétima, quando o assunto muda para impostos. Daí em diante fica perto de 300. Se a lista fosse se completar, as últimas partes trariam quase zero. Não é o que acontece. A décima, depois de lidas todas as outras, ainda traz <b>326 palavras novas</b>, como “apreendido” e “viciados”.</p>
+<p>Um texto maior teria uma lista maior, e a frase seguinte ainda poderia trazer uma palavra que não está nela. Nem um dicionário inteiro resolveria: faltariam nomes, siglas, gírias e o que ainda vão inventar. Com palavras inteiras, o buraco diminui, mas não some.</p></section>
+
+<section data-c="letras"><h2>Segunda ideia: letras</h2>
+<p>Agora a lista tem só letras e um sinal que marca o fim de cada palavra. Com isso se escreve “rejeitou”, e também palavras que ainda nem existem. Os buracos da nossa frase somem.</p>
+<p>O problema passa a ser a fila. A frase, que tinha nove itens, agora tem 50. São 41 letras e nove marcas de fim.</p>
+<details><summary>Quantas letras tem a lista?</summary><p>São 35, contando as acentuadas, porque é o que aparece na Constituição. Com a marca de fim, 36 itens. O k, o w e o y não aparecem nenhuma vez, e bastaria acrescentá-los à mão. Para simplificar, deixamos de lado algarismos e pontuação.</p></details></section>
+<section data-c="limite"><h2>Por que fila comprida atrapalha</h2>
+<p>Na hora de apostar, a máquina olha para trás um número limitado de itens, porque cada item a mais dá mais trabalho. Tanto faz se cada item é uma palavra ou uma letra.</p>
+<p>Suponha que o limite seja quatro. Com palavras, ela enxerga “porque ele era caro”. Com letras, enxerga só “aro” e a marca de fim. O resto da frase saiu de vista.</p></section>
+
+<section data-c="ideia"><h2>Terceira ideia: algo no meio</h2>
+<p>As duas ideias falham por motivos opostos. Com palavras inteiras, sobram buracos. Com letras, a fila fica comprida.</p>
+<p>E se a lista tivesse as letras <b>e também alguns grupos de letras</b>? Veja “caro” na cena. Só com letras, são quatro itens, sem contar a marca de fim. Se o grupo “ca” estiver na lista, são três.</p>
+<p>E uma palavra em que nenhum grupo sirva, como “povo”? Continua sendo escrita com letras. A fila não encurta, mas nada fica de fora.</p></section>
+<section data-c="mini0"><h2>Que grupos pôr na lista?</h2>
+<p>Os que mais aparecem no texto, porque cada aparição economiza um lugar na fila. Para saber quais são, basta contar.</p>
+<p>Vamos fazer isso num texto minúsculo, de quatro palavras: caro, cara, carta e casa. Escritas em letras, elas formam uma fila de 17 itens.</p>
+<p>Agora olhe as letras de duas em duas, sempre vizinhas e dentro da mesma palavra. O “c” seguido de “a” aparece quatro vezes, uma em cada palavra. Nenhum outro par aparece tanto.</p>
+</section>
+<section data-c="mini1"><p>Então “ca” entra na lista. Onde havia um “c” e um “a”, agora há um item só. Aconteceu quatro vezes, e a fila caiu de 17 para 13.</p>
+<p>Conte de novo, agora com o “ca” valendo como uma peça. O par mais comum passou a ser “ca” seguido de “r”: três vezes.</p></section>
+<section data-c="mini2"><p>“Car” entra na lista, e a fila cai para 10. Se contar outra vez, nenhum par se repete. Qualquer grupo novo ocuparia um lugar na lista para servir uma vez só. Paramos aqui.</p>
+<p>A lista final tem as seis letras do começo e dois grupos, “ca” e “car”. Foi a contagem que escolheu os dois.</p>
+<details><summary>Por que não usar sílabas?</summary><p>Daria certo em muitas palavras. Mas cada língua separa as sílabas do seu jeito, e siglas e nomes não obedecem a nenhum. Contar funciona em qualquer texto, sem ninguém ensinar regra alguma.</p></details></section>
+<section data-c="carro"><h2>E uma palavra inédita?</h2>
+<p>Chega “carro”, que não estava entre as quatro. Com palavras inteiras, seria um buraco.</p>
+<p>Agora a máquina começa pelas letras e repete <b>as mesmas junções, na mesma ordem</b>: primeiro “c” com “a”, depois “ca” com “r”. Sobram “car”, “r” e “o”. Os três estão na lista, e ela consegue ler.</p></section>
+
+<section data-c="pares"><h2>Agora com a Constituição</h2>
+<p>Com quatro palavras, fizemos uma lista de brinquedo. Agora vamos montar a de verdade, a que vai ler a nossa frase.</p>
+<p>O procedimento é o mesmo, com a Constituição inteira no lugar das quatro palavras. O par mais comum é a letra “o” com a marca de fim, porque muita palavra termina em “o”. Aparece 8.696 vezes, e é o primeiro a entrar na lista. A cena mostra os sete primeiros.</p>
+<details><summary>Quem inventou isso?</summary><p>Em 1994, Philip Gage publicou o truque para comprimir arquivos. Em 2015, <a href="https://arxiv.org/abs/1508.07909">Rico Sennrich, Barry Haddow e Alexandra Birch</a>, da Universidade de Edimburgo, usaram a mesma ideia para cortar palavras. O nome da técnica é BPE, sigla em inglês para codificação por pares de bytes, que é como o computador guarda as letras.</p></details></section>
+<section data-c="encolhe"><h2>Quando parar?</h2>
+<p>A cada junção, a lista ganha um item e a fila da Constituição encurta. A cena mostra o tamanho da fila depois de mais e mais junções.</p>
+<p>Repare que o ganho vai diminuindo. Os pares mais comuns entram primeiro, e os que sobram aparecem pouco. O último que juntamos aparecia só quatro vezes no texto todo.</p>
+<p>E continuar tem um custo. Cada item da lista é uma opção a mais na hora de apostar, e a máquina só aprende a usar bem o que encontra muitas vezes. Um grupo que aparece quatro vezes quase não ensina nada.</p>
+<p>Por isso paramos em três mil. O número exato é escolha nossa. Um texto maior aguentaria mais.</p></section>
+<section data-c="junta3000"><h2>De volta à nossa frase</h2>
+<p>A lista está pronta. Cortada com ela, a frase fica com 14 itens. “Projeto” e “deputado” são um item cada, e “rejeitou” são três.</p>
+<p>Mova o controle para ver a frase com menos junções. Sem nenhuma, são as 50 letras e marcas. Com 200, já são 23 itens.</p></section>
+<section data-c="familia"><h2>E o “rejeitou”?</h2>
+<p>Era o primeiro dos três buracos. A palavra continua fora da Constituição, mas agora a máquina consegue ler: “rej”, “eit” e “ou”. Os dois primeiros vêm de palavras como “rejeitado”. O “ou” é a própria palavra “ou”, das mais comuns no texto.</p>
+<p>Os outros dois buracos também se fecharam: “porque” vira “por” e “que”, e “caro” vira “car” e “o”.</p>
+<p>Só não espere que os pedaços tenham sentido. O mesmo “rej” está no meio de “igrejas”, que não é parente de “rejeitar”. O método conta letras vizinhas, e mais nada.</p></section>
+<section data-c="tres"><h2>As três ideias, lado a lado</h2>
+<p>É a resposta que esta página procurava. Com palavras inteiras, a fila é curta, mas há buracos. Com letras, não há buracos, mas a fila é longa. Com pedaços, a frase cabe em 14 itens e <b>nada dela fica de fora</b>.</p>
+<p>Esses pedaços são os famosos <b>tokens</b>. Quando um serviço cobra por token, está contando os itens da fila.</p></section>
+
+<section data-c="numero"><h2>No fim, só números</h2>
+<p>Falta um detalhe. A máquina faz contas, e conta se faz com números. Então, em vez do pedaço, ela recebe o lugar que ele ocupa na lista.</p>
+<p>Procure o “o” na cena. É sempre o 37, nas três vezes em que aparece. A mesma peça tem sempre o mesmo número. A nossa lista tem 3.036 lugares: os 36 sinais do começo e três mil grupos.</p></section>
+<section data-c="codigos"><h2>E um sinal que não estava no texto?</h2>
+<p>A nossa lista não leria “kiwi”, porque a Constituição não tem k nem w. Muito menos “中”, que é “meio” em chinês.</p>
+<p>As listas dos modelos comerciais evitam isso mudando o começo. Todo sinal, de qualquer escrita, tem um número numa tabela mundial, o <b>Unicode</b>. São mais de 150 mil sinais, e pôr todos na lista a deixaria enorme.</p>
+<p>Mas, para gravar, o computador quebra cada número desses em partes que vão de 0 a 255, os <b>bytes</b>. Veja na cena: o “k” cabe em uma, o “ã” usa duas, e o “中”, três.</p>
+<p>Então a lista começa com essas 256 partes no lugar das letras, e junta pares como antes. Nada fica de fora.</p>
+<details><summary>Como um número vira partes?</summary><p>No Unicode, o “中” é o número 20.013, grande demais para um byte só. A regra que o quebra em 228, 184 e 173 chama-se UTF-8, e serve para qualquer sinal. O “k” é o 107 na tabela, e o byte dele também é 107.</p></details></section>
+<section data-c="cego"><h2>O que esse corte estraga</h2>
+<p>A leitura está resolvida. Mas cortar em pedaços tem efeitos colaterais, e um deles ficou famoso.</p>
+<p>Quantas letras “r” há na palavra da cena? Só com os números, não dá para saber. Aperte o botão, e fica fácil: são três. A máquina não tem esse botão. Ela recebe os números, e nenhum deles diz que letras o pedaço tem.</p>
+<p>É um dos motivos de modelos capazes de escrever programas errarem quantos “r” há em <i>strawberry</i>. Não é o único: <a href="https://arxiv.org/abs/2412.18626">um estudo de 2024</a> mostrou que eles também se perdem na contagem.</p>
+<details><summary>E com contas?</summary><p>O corte também atrapalha. Um dos modelos do ChatGPT recebia os números em grupos de três algarismos, a partir da esquerda: 1234 virava “123” e “4”, mas 567 ficava inteiro. As unidades, 4 e 7, caíam em lugares diferentes do pedaço, e ficava difícil saber o que somar com o quê. Na escola, separamos a partir da direita, 1.234, e as unidades ficam sempre no fim. <a href="https://arxiv.org/abs/2402.14903">Dois pesquisadores</a> fizeram o modelo ler assim, e o acerto nas somas subiu de 75,6% para 97,8%.</p></details></section>
+<section data-c="linguas"><h2>Quem paga mais</h2>
+<p>Há também um efeito que pesa no bolso. Para dizer a mesma coisa que em inglês, o português precisa de 48% mais pedaços. O birmanês precisa de quase doze vezes o que o inglês pede. Foi o que mediu <a href="https://arxiv.org/abs/2305.15425">um estudo de 2023</a>, com a lista que o ChatGPT usava.</p>
+<p>Um dos motivos é a contagem. Os grupos que entram na lista são os mais comuns no texto usado para montá-la, e ali o inglês costuma dominar. O inglês ganha grupos grandes, e as outras línguas saem picadas.</p>
+<p>Mais pedaços significam mais custo, mais espera e menos texto cabendo de uma vez na máquina.</p></section>
+<section data-c="fim"><h2>O que ainda falta</h2>
+<p><b>Ler</b> está resolvido. Mas o número de cada pedaço é só uma etiqueta, como número de armário.</p>
+<p>Veja a cena. “Profissional” e “projeto” são vizinhos na lista, e não têm nada a ver um com o outro. “Proposta”, bem mais próxima de “projeto” no sentido, está longe.</p>
+<p>É a segunda coisa que falta, <b>comparar</b>. A próxima parada troca a etiqueta por um endereço, num mapa em que os parecidos moram perto. Ela volta a usar palavras inteiras, só porque assim o desenho fica mais fácil de acompanhar. O que acontece ali vale para pedaços.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Corte o seu texto</h2>
+<p>Escreva uma frase e mova o controle. Algarismos e pontuação ficam de lado. Os pedaços são contados aqui mesmo, num único texto, a Constituição de 1988. Por isso palavras de lei ficam inteiras e “morango” sai em pedaços.</p>
+<div class="bancada"><div><label for="texto">Sua frase</label><input id="texto" value="A deputada comeu morango na constituinte" maxlength="90" autocomplete="off" spellcheck="false"><div class="ctl solto"><label for="lrod"><span>Junções: <b id="lrv"></b></span><input id="lrod" type="range" min="0" max="11" value="11"></label></div><p id="lt" aria-live="polite"></p></div><svg id="lf" role="img" aria-label="A frase cortada em pedaços"></svg></div></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units<small>Sennrich, Haddow e Birch, 2015</small></a><p>Leia a seção 3.2. O algoritmo inteiro cabe em vinte linhas de código, e é o mesmo desta página.</p></li>
+<li><a href="https://arxiv.org/abs/2112.10508">Between Words and Characters<small>Mielke e outros, 2021</small></a><p>A história de como o texto foi cortado, das palavras aos bytes. Os autores concluem que não há solução única.</p></li>
+<li><a href="https://arxiv.org/abs/2305.15425">Language Model Tokenizers Introduce Unfairness Between Languages<small>Petrov e outros, 2023</small></a><p>A tabela 1 mostra quanto cada língua paga a mais.</p></li>
+<li><a href="https://arxiv.org/abs/2402.14903">Tokenization Counts<small>Singh e Strouse, 2024</small></a><p>A mesma soma, cortada de dois jeitos. A primeira figura já basta.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="parada-2.html"><small>De volta à linha</small><b>Palavra vira número</b></a></nav>
+</main>
+<script src="palco.js"></script><script src="pedacos.js"></script><script src="d1.js"></script>
+</body>
+</html>

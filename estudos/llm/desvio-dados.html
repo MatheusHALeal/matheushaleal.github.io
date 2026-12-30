@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De onde vêm os dados</title>
+<meta name="claude:search" content="Desvio sobre os textos que treinam os modelos de linguagem. Um robô segue links, regras limpam páginas, um sorteio encontra cópias, e o leitor monta a própria coleção. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="vidas"><h1>De onde vêm os dados</h1>
+<p class="abre">Para treinar, basta texto. A máquina aposta na próxima palavra, olha a que veio e se corrige. Ninguém precisa marcar respostas. Mas quanto texto, e escolhido por quem?</p>
+<p><a href="https://arxiv.org/abs/2005.14165">O GPT-3</a>, de 2020, leu 300 bilhões de pedaços. Uma pessoa que lesse oito horas por dia, todos os dias, durante oitenta anos, passaria por 4,4 bilhões. Seriam precisas 68 vidas assim. Cada quadrado da cena é uma.</p>
+<details><summary>Como se chega a 68?</summary><p>A 250 palavras por minuto, oito horas dão 120 mil palavras. Em oitenta anos, 3,5 bilhões. Em inglês, um pedaço vale em média 0,8 palavra, então são 4,4 bilhões de pedaços. 300 ÷ 4,4 dá 68.</p></details></section>
+
+<section data-c="fontes"><h2>Só os bons livros?</h2>
+<p>O jeito óbvio seria dar a ela só o melhor: enciclopédia e livros. O problema é a conta. A Wikipédia inteira em inglês tinha 3 bilhões de pedaços, um centésimo do que o GPT-3 leu. As duas coleções de livros tinham 67.</p>
+<p>E reler os mesmos 70 bilhões até completar 300? Vimos em Como se treina o que acontece: quem vê as mesmas páginas vezes demais começa a decorá-las. Um pouco de releitura a equipe aceitou, como veremos. Tudo quatro vezes, não.</p>
+<p>Então quase todo o resto teve de vir da internet aberta, a barra maior da cena. As barras mostram quanto havia de cada fonte. Sobrava texto, e ele não leu tudo.</p></section>
+
+<section data-c="robo"><h2>Um robô que segue links</h2>
+<p>Ninguém tem a lista das páginas que existem. Um robô começa por algumas, copia o texto, anota os links que encontra e vai atrás deles. Cada página nova traz outras. Use o botão.</p>
+<p>Uma organização chamada <a href="https://commoncrawl.org/overview">Common Crawl</a> faz isso desde 2008 e entrega as cópias de graça. Boa parte dos modelos de linguagem começa por ali.</p>
+<p>Repare na página solta, no canto. Nenhum link leva até ela, e o robô nunca chega. Também ficam de fora as conversas privadas e o que está atrás de senha.</p></section>
+
+<section data-c="bruto"><h2>O que chega vem sujo</h2>
+<p>A cópia traz a página toda: menu, aviso de cookies, botão de compartilhar. Uma máquina treinada nisso aprenderia a escrever “Aceitar todos”.</p>
+<p>E se pessoas revisassem? O Google montou em 2019 uma coleção chamada C4, com as cópias de um único mês. Só em inglês, eram 1,1 bilhão de páginas. A um minuto por página, daria um ano de emprego a 9 mil pessoas. E a internet muda todo mês.</p>
+<p>Então quem limpa são regras. Duas delas, <a href="https://arxiv.org/abs/1910.10683">as do C4</a>: jogue fora a linha que não termina em ponto (vale também “?” e “!”), e a que tem menos de cinco palavras. Aplique as duas na cena.</p></section>
+<section data-c="cega"><p>Funciona bem, e é cega. A regra olha a forma e não entende o que lê. Na página de agora há pouco, ela levou junto o título da notícia, porque título não leva ponto. Um poema sem pontuação vai para o lixo. Uma propaganda bem pontuada passa.</p>
+<p>No C4, o texto em inglês tinha 1,4 trilhão de pedaços antes da limpeza. O C4 também joga fora a página que fica com menos de três frases, e outras coisas mais. Depois de todas as regras, <a href="https://arxiv.org/abs/2104.08758">sobraram 156 bilhões</a>. De cada nove pedaços, ficou um.</p></section>
+<section data-c="palavrao"><h2>A lista de palavras</h2>
+<p>Outra regra do C4 parecia óbvia: se a página tem uma palavra de uma lista de termos ofensivos, a página inteira sai. O alvo eram a pornografia e o insulto.</p>
+<p>Em 2021, <a href="https://arxiv.org/abs/2104.08758">Jesse Dodge e colegas</a> foram olhar o que tinha saído. Numa amostra, 31% das páginas eram sexuais. No resto havia também medicina, direito e política. E a regra pesou mais sobre alguns. Das páginas escritas no inglês típico dos brancos americanos, caíram 6%. No dos latinos, 32%. No dos negros, 42%. Quem separou os grupos foi um programa, pelo jeito de escrever, então os números são aproximados.</p>
+<p>Uma explicação provável está na própria lista. Ela inclui uma palavra que é insulto racial na boca de uns e tratamento entre amigos na de outros. A regra não sabe quem fala, nem com quem. O estudo mede a diferença, mas não prova a causa.</p>
+<p>Nada indica que alguém quisesse calar negros ou latinos. Bastou uma lista que não olha o contexto.</p></section>
+
+<section data-c="repete"><h2>O mesmo trecho, 61 mil vezes</h2>
+<p>A internet se copia. O C4 já tinha uma regra contra repetições, e muita coisa escapou. <a href="https://arxiv.org/abs/2107.06499">Katherine Lee e colegas</a> acharam nele um trecho de 61 palavras sobre decoração de casamento, copiado palavra por palavra 61.036 vezes.</p>
+<p>No total da coleção isso é quase nada. O problema é a insistência. Em cada correção, a máquina usa a média dos erros de muitos textos, e um trecho sozinho pesa pouco. Mas esse volta em milhares de correções e puxa sempre para o mesmo lado. O resto ela aprende. Esse, ela decora.</p>
+<p>Eles treinaram um modelo com essa coleção e o deixaram escrever sem dar assunto. Mais de 1% do que saía era cópia de trechos longos do treino. Outro, treinado sem as repetidas, copiou dez vezes menos.</p></section>
+<section data-c="assina"><h2>Achar cópias com um sorteio</h2>
+<p>Cópia exata é fácil de achar. Difícil é a quase igual, com outra data ou outro título. Comparar todas com todas não dá. As 365 milhões de páginas que restaram no C4 formam 67 quadrilhões de pares. A um milhão por segundo, são 2.100 anos.</p>
+<p>A saída é resumir cada página num número, sem olhar para as outras, de um jeito que páginas parecidas cheguem ao mesmo resumo. Dá para fazer com um sorteio. Cada palavra recebe um número ao acaso, o mesmo em todas as páginas. De cada página, guarda-se só o menor. É a assinatura dela.</p>
+<p>Na cena, as duas frases somam seis palavras diferentes, e quatro estão nas duas. O menor número dos seis pode cair em qualquer uma, com a mesma chance. Se cair numa das quatro, as duas frases ficam com a mesma assinatura. Se cair em “rejeitou”, não: a segunda frase não tem essa palavra, e o menor número dela será outro. Com “aprovou”, o mesmo. Então as assinaturas batem em 4 de cada 6 sorteios, justamente a parte que as frases têm em comum. Sorteie e confira.</p>
+<p>E sim, as duas frases dizem o contrário. O método enxerga palavras em comum, e não sentido. Por isso só se tratam como cópias as páginas muito parecidas.</p></section>
+<section data-c="gaveta"><p>Agora ninguém precisa comparar todas com todas. Cada página vai para a gaveta com o número da sua assinatura, e as parecidas tendem a cair juntas. De cada gaveta fica uma página, e as outras saem.</p>
+<p>Com um sorteio só, páginas bem diferentes também cairiam juntas por acaso. A solução é fazer vários e exigir que muitos batam ao mesmo tempo.</p>
+<details><summary>Como se faz de verdade</summary><p>O <a href="https://arxiv.org/abs/2406.17557">FineWeb</a>, uma coleção pública de 2024, faz 112 sorteios e os divide em 14 grupos de 8. Cada grupo de oito números é uma gaveta, então cada página entra em 14. Se duas páginas se encontram em uma delas, contam como cópias.</p><p>Duas páginas com metade em comum quase nunca acertam oito números de uma vez, e só 5% desses pares se encontram. Com 75% em comum, 77% se encontram. Com 90%, praticamente todos.</p><p>Em vez de palavras soltas, ele sorteia trechos de cinco palavras seguidas. Assim a ordem também conta.</p></details></section>
+
+<section data-c="vezes"><h2>Quem diz o que é bom</h2>
+<p>Limpar não basta para separar o texto bom do ruim. No GPT-3, a equipe juntou exemplos do que considerava bom: Wikipédia, livros e páginas indicadas no Reddit, um fórum da internet, com pelo menos três votos. Uma máquina aprendeu a reconhecer textos parecidos com esses, e deu preferência a eles.</p>
+<p>E quase tudo o que consideravam melhor foi lido mais vezes. A Wikipédia é 3% do que o GPT-3 leu, ou 9 bilhões de pedaços. Como ela só tem 3, passou inteira pelo treino umas três vezes. (O artigo dá 3,4, porque faz a conta antes de arredondar.) A equipe avisa que essas releituras custam um pouco de decoreba, e aceitou o preço.</p>
+<p>Da internet aberta, ele leu menos da metade. Entre as fontes preferidas há uma exceção, a segunda coleção de livros, também lida só em parte. O artigo não explica por quê, nem diz que livros são.</p>
+<p>São escolhas razoáveis. Mas são escolhas, e “bom” ficou sendo o que se parece com uma enciclopédia e com o gosto de quem votava naquele fórum.</p></section>
+<section data-c="linguas"><h2>Em que língua</h2>
+<p>Na coleta de dezembro de 2026 do Common Crawl, <a href="https://commoncrawl.github.io/cc-crawl-statistics/plots/languages">44% das páginas estavam em inglês</a> e 2,5% em português. São perto de dezoito páginas em inglês para cada uma na nossa língua.</p>
+<p>A escolha pode apertar ainda mais. O C4 e o FineWeb, nas versões que vimos aqui, ficam só com o inglês. No GPT-3 a equipe não separou por língua: 93% das palavras saíram em inglês, e todas as outras línguas dividiram 7%. É dessa fatia que vem o português dele.</p>
+<p>O que ele sabe do Brasil vem daí e do que se escreveu sobre nós em outras línguas, quase sempre em inglês.</p></section>
+<section data-c="corte"><h2>Até que dia</h2>
+<p>A coleta termina num dia, e o treino vem depois. O <a href="https://arxiv.org/abs/2303.08774">GPT-4</a> saiu em março de 2023, e quase tudo o que leu ia só até setembro de 2021. Um ano e meio de mundo ficou no meio, porque limpar, treinar e testar leva tempo. Em agosto de 2022, sete meses antes do lançamento, especialistas de fora já testavam o modelo.</p>
+<p>Chama-se <b>data de corte</b>. O que aconteceu depois dela, o modelo não tem como saber sozinho. Um desvio mais à frente, Buscar antes de responder, trata disso.</p></section>
+
+<section data-c="pedido"><h2>Com licença de quem</h2>
+<p>Quem publica uma página pode deixar nela um arquivo, o robots.txt, que diz aos robôs por onde não passar. É um pedido, e não uma tranca: o robô educado obedece. Mude o arquivo na cena.</p>
+<p>Durante anos quase ninguém se incomodou, porque os robôs eram de busca e traziam visitas. O de IA leva o texto e pode não trazer ninguém. <a href="https://arxiv.org/abs/2407.14933">Shayne Longpre e colegas</a> acompanharam os dois mil sites com mais texto no C4. Entre 2023 e 2024, um quarto desse texto foi fechado por esse arquivo. O pedido vale dali em diante, e não apaga as cópias já feitas.</p></section>
+<section data-c="justica"><p>E os livros e jornais? A briga está na Justiça, principalmente nos Estados Unidos, e ainda não acabou.</p>
+<p>Em junho de 2025, <a href="https://www.nbcnews.com/tech/tech-news/federal-judge-rules-copyrighted-books-are-fair-use-ai-training-rcna214766">um juiz decidiu</a> que treinar com livros é uso permitido pela lei americana, mas que guardar uma biblioteca de cópias piratas, não. É a opinião de um juiz, que não obriga os outros. A empresa era a Anthropic, que faz o Claude. Por causa das cópias piratas, ela fechou com autores e editoras um acordo de 1,5 bilhão de dólares, <a href="https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/">aprovado em julho de 2026</a>.</p>
+<p>No processo do jornal <i>The New York Times</i> contra a OpenAI, o ponto central seguia sem decisão no fim de outubro de 2026: treinar com as reportagens é permitido?</p></section>
+<section data-c="segredo"><h2>O que não se conta</h2>
+<p>O artigo do GPT-3 traz a tabela das fontes. Três anos depois, o do GPT-4 avisa que não vai dar detalhes sobre os dados, e cita a concorrência e a segurança.</p>
+<p>Por isso esta página se apoia no GPT-3, no C4 e no FineWeb. São os que mais se deixaram examinar. Dos modelos mais usados hoje, sabemos bem menos.</p></section>
+<section data-c="estoque"><h2>E se acabar?</h2>
+<p>O FineWeb tem 15 trilhões de pedaços, cinquenta vezes a leitura do GPT-3. Quanto existe ao todo? <a href="https://arxiv.org/abs/2211.04325">Pablo Villalobos e colegas</a> estimaram perto de 400 trilhões de texto público aproveitável, na internet inteira. No ritmo de 2024, a leitura de um modelo chegaria ao estoque inteiro entre 2026 e 2032. É uma projeção, com muita incerteza, e o período previsto já começou.</p>
+<p>Se acontecer, sobram três caminhos, segundo eles: aprender com texto escrito por outras máquinas, aproveitar imagens e outros tipos de dado, ou aprender mais com a mesma leitura. O primeiro volta no desvio Destilação.</p>
+<p>Fica a pergunta: por que tanta pressa em ler mais? O que muda quando a mesma receita recebe cinquenta vezes mais texto? É o assunto da próxima parada.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Monte a sua coleção</h2>
+<p>Oito páginas chegaram da internet. Tente ficar com a notícia uma vez só, sem o menu, e ainda salvar o poema e o posto de saúde. Será que dá? As regras rodam de verdade sobre os textos, que são inventados. A lista tem duas palavras, “sexo” e “droga”. Cópia é a página com mais de 75% das palavras em comum com outra que já entrou.</p>
+<div class="ctl solto" id="lr"></div><p id="lt" aria-live="polite" class="nota"></p><ul class="paginas" id="lp"></ul></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://arxiv.org/abs/2104.08758">Documenting Large Webtext Corpora<small>Jesse Dodge e outros, 2021</small></a><p>A autópsia do C4: de onde vieram as páginas e quem a limpeza deixou de fora. Curto e claro.</p></li>
+<li><a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1">FineWeb: decanting the web for the finest text data at scale<small>Penedo e outros, 2024</small></a><p>A receita inteira de uma coleção pública, com gráficos que se mexem.</p></li>
+<li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners<small>Brown e outros, 2020</small></a><p>A tabela 2.2 traz as fontes do GPT-3, e o apêndice A, a limpeza.</p></li>
+<li><a href="https://arxiv.org/abs/2107.06499">Deduplicating Training Data Makes Language Models Better<small>Katherine Lee e outros, 2021</small></a><p>A frase repetida 61 mil vezes e o que muda quando ela sai.</p></li>
+<li><a href="https://arxiv.org/abs/2407.14933">Consent in Crisis<small>Shayne Longpre e outros, 2024</small></a><p>Como os sites começaram a fechar as portas para os robôs de IA.</p></li>
+<li><a href="https://arxiv.org/abs/2211.04325">Will we run out of data?<small>Pablo Villalobos e outros, 2024</small></a><p>A conta do estoque de texto, com as suas incertezas.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="parada-5.html"><small>Próxima parada</small><b>Escala</b></a></nav>
+</main>
+<script src="palco.js"></script><script src="d4.js"></script>
+</body>
+</html>

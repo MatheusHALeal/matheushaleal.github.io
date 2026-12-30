@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como se treina</title>
+<meta name="claude:search" content="Desvio sobre treino de redes neurais. Uma bola desce um vale de erro, dois pesos em fila mostram a conta de volta, e uma rede treinada com a Constituição aprende a escrever passo a passo. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="chute"><h1>Como se treina</h1>
+<p class="abre">Na luz da escada, nós escolhemos os pesos à mão. Com milhões deles, ninguém escolhe. Eles começam sorteados, e a máquina encontra os números sozinha.</p>
+<p>Na cena, uma rede recém-sorteada tenta completar “o deputado rejeitou o”. Sorteie de novo e a aposta muda toda, sem fazer sentido.</p>
+<p>Treinar é partir dessa bagunça e corrigir, muitas e muitas vezes. Para corrigir, a máquina precisa saber três coisas: quanto errou, para que lado mexer e quanto mexer.</p></section>
+
+<section data-c="acerto"><h2>Quanto errou</h2>
+<p>O jeito óbvio seria contar acertos. A palavra com a maior barra é a resposta da máquina, e ela está certa ou errada.</p>
+<p>Quem dá o gabarito é o próprio texto: a máquina aposta, depois olha a palavra que veio.</p>
+<p>Só que acerto não enxerga progresso. Na cena, a palavra que veio é “projeto”. A chance dela foi de 10% para 30%, uma melhora enorme. Mas “pedido” ainda está na frente, e a contagem continua em zero. Quem só recebe “errado” não sabe que está no caminho.</p></section>
+<section data-c="regua"><p>A parada 1 já deu uma régua melhor. No jogo das perguntas, letra provável saía com poucas e letra rara pedia muitas. O erro da aposta é isto: quantas perguntas a palavra certa pediria, pelas chances que a máquina deu.</p>
+<p>Cada corte pela metade custa uma pergunta. Chance de 100%, erro zero. De 50%, erro 1. De 25%, erro 2. Entre um corte e outro, o erro é um número quebrado, e a calculadora faz a conta. 30% fica entre 50% e 25%, então o erro fica entre 1 e 2: dá 1,7. Já 10% pede mais de três cortes, e dá 3,3.</p>
+<p>Com essa régua, ir de 10% para 30% baixa o erro de 3,3 para 1,7. O progresso apareceu.</p></section>
+
+<section data-c="frases"><h2>Uma máquina de um peso só</h2>
+<p>Para ver a conta inteira, uma máquina de brinquedo. Ela leu quatro frases que começam por “rejeitou o”. Em três vinha “projeto” e em uma vinha “pedido”. Para ela, só existem essas duas palavras.</p>
+<p>Ela também só tem um peso, um número que pode ser corrigido. Ele diz quantas vezes a vantagem de “projeto” dobrou. Peso 0 é um para um, ou 50%. Peso 1 é dois para um, ou 67%. Peso 2 é quatro para um, ou 80%. Abaixo de zero, a vantagem é de “pedido”: com −2, “projeto” fica com 20%.</p>
+<p>Mexa no peso. Apostar mais em “projeto” melhora três frases e piora a outra. O que interessa é a média dos quatro erros.</p></section>
+<section data-c="vale"><p>Anote essa média para cada peso e ela desenha um vale. No fundo, a chance de “projeto” é 75%, as três frases em quatro. São três para um, entre o dois para um do peso 1 e o quatro para um do peso 2. A calculadora dá peso 1,6. Mesmo ali o erro não zera, sobra 0,81: uma das frases diz “pedido”, e peso nenhum muda isso.</p>
+<p>Aqui daria para contar e escrever 75% direto, como fazia a máquina da parada 1, porque só existe um começo de frase. Uma rede atende milhões de começos com os mesmos pesos, e o ajuste que serve para um estraga outro. Não há onde escrever cada porcentagem. É preciso descer o vale.</p></section>
+
+<section data-c="neblina"><h2>Para que lado</h2>
+<p>E por que não desenhar o vale inteiro e escolher o fundo? Com um peso, testar cem posições são cem contas. Com dois pesos, são cem vezes cem, dez mil. Com três, um milhão. <a href="https://arxiv.org/abs/2005.14165">O GPT-3</a>, de 2020, tem 175 bilhões de pesos.</p>
+<p>Esse vale ninguém desenha. A máquina está dentro dele com neblina, e só conhece o chão debaixo do pé.</p></section>
+<section data-c="inclina"><p>O chão basta. Com peso 0, a média dos erros é 1. Com peso 0,1, é 0,976. O chão desce para a direita, então é para lá que se vai. Caiu 0,024 em um décimo de ponto, ou 0,24 por ponto. Bem no lugar onde a máquina está, antes de o chão começar a aplainar, são 0,25 por ponto. Esse número é a <b>inclinação</b>.</p>
+<p>Com a nossa régua existe um atalho, que os matemáticos provaram e nós podemos conferir: a chance que a máquina deu menos o que aconteceu. Ela deu 50% a “projeto”, que veio em 75% das frases. 0,50 − 0,75 = −0,25. O sinal de menos avisa que o erro cai quando o peso sobe. E, quando a chance dada é igual ao que acontece, a conta dá zero: é o chão plano do fundo.</p>
+<p>Mexa no peso e veja: do outro lado do fundo, o sinal vira.</p></section>
+
+<section data-c="passo"><h2>Quanto mexer</h2>
+<p>Ande no sentido da descida, e ande mais onde o chão é mais inclinado. A máquina multiplica a inclinação por um número que nós escolhemos, o <b>tamanho do passo</b>, e anda ao contrário do sinal. Com inclinação de −0,25 e tamanho 2, a conta dá −0,5, e o peso sobe 0,5.</p>
+<p>Perto do fundo o chão fica plano, e as andadas encurtam sozinhas. Experimente os três tamanhos. Com 2, a máquina chega devagar. Com 6, chega em poucas andadas. Com 20, salta para o outro lado do vale, mais alto do que estava, e fica pulando.</p>
+<p>O método se chama <b>descida do gradiente</b>. Gradiente é o nome da lista com as inclinações de todos os pesos.</p></section>
+
+<section data-c="ida"><h2>De quem é a culpa</h2>
+<p>Com um peso, achar a inclinação é fácil. Numa rede, o erro só aparece na saída, e os pesos estão espalhados pelas camadas. Quanto cada um contribuiu?</p>
+<p>A cena tem uma rede mínima: um número entra, passa por três pesos em fila e sai. 2 × 3 = 6, depois 6 × 0,5 = 3, depois 3 × 2 = 6. Suponha que a saída devia ser maior, e que cada ponto a mais nela tire um ponto do erro.</p>
+<p>O jeito óbvio é mexer um pouco num peso e refazer a conta. Use os botões. Com o primeiro peso 0,1 maior, a saída sobe 0,2 e o erro cai 0,2. São 2 por ponto: a inclinação dele é −2.</p>
+<p>Funciona, mas pede uma conta inteira por peso. Com 175 bilhões deles, seriam 175 bilhões de contas completas para uma única correção.</p></section>
+<section data-c="volta"><p>A saída é começar pelo fim e voltar, passando um recado de bolinha em bolinha: “se você subir um ponto, o erro muda tanto”. Na saída, o recado é −1, como combinamos. Numa rede que aposta palavras, ele seria o atalho de antes: a chance dada menos o que aconteceu.</p>
+<p>Uma bolinha para trás, qualquer aumento ainda vai ser multiplicado por 2. O recado dela é −1 × 2 = −2. Mais uma para trás, entra o peso 0,5: −2 × 0,5 = −1. Cada recado sai do anterior com uma multiplicação. Ninguém refaz o caminho até a saída.</p>
+<p>Agora os pesos. O primeiro multiplica o 2. Se ele subir um ponto, a bolinha à frente sobe 2, e cada ponto dela muda o erro em −1. Dá 2 × −1 = −2, o mesmo que o botão mostrou. A regra vale para todos: o número que entra no peso vezes o recado da bolinha à frente. O do meio recebe 6, e o recado é −2: dá −12. É nele que vale mais mexer.</p>
+<p>Numa rede de verdade, milhares de pesos chegam à mesma bolinha, e todos usam o mesmo recado. Se uma bolinha alimenta várias, ela soma os recados que voltam. Por isso bastam uma ida e uma volta para ter a inclinação de todos.</p>
+<p>O nome é <b>retropropagação</b>. A ideia já existia nos anos 1970 e ficou conhecida em 1986, com <a href="https://doi.org/10.1038/323533a0">um artigo de David Rumelhart, Geoffrey Hinton e Ronald Williams</a>.</p></section>
+
+<section data-c="lotes"><h2>Ler um pouco e já corrigir</h2>
+<p>Falta uma economia. A inclinação certa é a média de todas as frases, mas ler o texto inteiro para fazer uma correção é desperdício. Então a máquina sorteia um punhado de frases, corrige os pesos e sorteia outro. Cada punhado se chama <b>lote</b>.</p>
+<p>Um lote é uma amostra, e a inclinação dele sai um pouco torta, ora para um lado, ora para o outro. Na cena há mil frases, três quartos delas com “projeto”. Uma linha lê todas antes de cada correção. A outra lê vinte e treme, mas chega perto do mesmo lugar. Em trinta correções, a primeira fez 30 mil leituras de frase. A segunda, 600.</p>
+<p>O GPT-3 leu 300 bilhões de pedaços de texto, em lotes de 3,2 milhões de pedaços. Dá perto de 94 mil correções, e cada uma mexe nos 175 bilhões de pesos.</p></section>
+
+<section data-c="aprende"><h2>Uma rede aprende a escrever</h2>
+<p>Fizemos isso com a Constituição. Uma rede de 31.659 pesos olha oito letras e aposta na próxima. A cada correção, lê um lote de 128 trechos sorteados.</p>
+<p>Mova o controle. Antes de corrigir, sai uma sopa. Depois de algumas centenas, aparecem sílabas. Depois de milhares, palavras quase certas e pedaços de lei. Ninguém corrigiu a gramática. Só o erro foi caindo.</p></section>
+<section data-c="decora"><h2>Aprender ou decorar</h2>
+<p>O erro da cena anterior foi medido em parágrafos que a rede nunca leu. Faz diferença. Demos a outra rede, do mesmo tipo, só 20 mil letras, menos de um décimo da Constituição, e deixamos o treino correr.</p>
+<p>No trecho que ela estuda, o erro cai para 0,2. Nos parágrafos escondidos, ele cai no começo e depois sobe, até ficar pior do que era depois de dez correções. A rede parou de aprender a língua e passou a decorar o trecho.</p>
+<p>Por isso se esconde uma parte do texto e se vigia o erro ali. Quando ele para de cair, é hora de parar o treino. E por isso mais texto ajuda tanto: quanto mais há para ler, mais difícil é decorar.</p></section>
+
+<section data-c="fundos"><h2>O que o treino não garante</h2>
+<p>O nosso vale tinha um fundo só. O de uma rede tem muitos, e a descida para no que encontrar, conforme o lugar do sorteio. Nada garante que seja o mais baixo. Na prática, costuma ser bom o bastante, e o porquê ainda é tema de pesquisa.</p>
+<p>Outro limite é a própria régua. A máquina só persegue o que nós medimos, e nós medimos a chance da próxima palavra. Se a frase é verdadeira, a régua não pergunta.</p>
+<p>De volta à trilha. A nossa rede vê oito letras, e a do desvio anterior via quatro palavras. O que vem antes disso, para elas, não existe. Como enxergar mais longe é o assunto da próxima parada.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Desça o vale</h2>
+<p>Escolha em quantas das quatro frases vem “projeto”, o tamanho do passo, e ande. Tente fazer a máquina passar do fundo. Depois, veja o que acontece quando as quatro frases dizem a mesma coisa.</p>
+<div class="bancada ensina"><svg id="lv" role="img" aria-label="Vale do erro e o caminho do peso"></svg><div><p class="rot">Frases com “projeto”</p><div class="ctl solto" id="lf"></div><p class="rot">Tamanho do passo</p><div class="ctl solto" id="lp"></div><p class="rot">Andar</p><div class="ctl solto" id="la"></div><p id="lt" aria-live="polite"></p></div></div></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://www.3blue1brown.com/topics/neural-networks">Neural Networks, capítulos 2 a 4<small>Grant Sanderson, 3Blue1Brown</small></a><p>A descida e a volta em vídeo. É o melhor próximo passo depois desta página.</p></li>
+<li><a href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors<small>Rumelhart, Hinton e Williams, 1986</small></a><p>Quatro páginas na Nature. O começo descreve o método em palavras.</p></li>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing, capítulos 4 e 6<small>Dan Jurafsky e James Martin, edição de agosto de 2026</small></a><p>A seção 4.6 faz a descida com números. A 6.6 faz a volta numa rede pequena.</p></li>
+<li><a href="https://karpathy.github.io/2019/04/25/recipe/">A Recipe for Training Neural Networks<small>Andrej Karpathy, 2019</small></a><p>O que dá errado na prática, contado por quem treina.</p></li>
+<li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners<small>Brown e outros, 2020</small></a><p>O artigo do GPT-3. A tabela 2.1 traz o tamanho do lote e do passo.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="parada-3.html"><small>Próxima parada</small><b>Lembrar do começo da frase</b></a></nav>
+</main>
+<script src="palco.js"></script><script src="d3.js"></script>
+</body>
+</html>

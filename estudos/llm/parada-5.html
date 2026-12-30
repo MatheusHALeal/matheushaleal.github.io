@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala</title>
+<meta name="claude:search" content="Quinta parada do estudo de modelos de linguagem. A mesma receita em máquinas cada vez maiores, a regra que prevê a melhora, os saltos que podem ser da régua e a divisão entre tamanho e leitura. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="tamanhos"><h1>Escala</h1>
+<p class="abre">Sem a fila, dava para treinar máquinas bem maiores no mesmo tempo. Valia a pena? Máquina grande custa caro. E, em Como se treina, vimos uma decorar em vez de aprender, porque tinha pouco texto.</p>
+<p>Uma empresa americana, a OpenAI, apostou que sim. Entre 2018 e 2020 treinou três máquinas com quase a mesma receita, a da atenção. A primeira, o GPT-1, tinha 117 milhões de pesos. A terceira, o GPT-3, 175 bilhões, 1.500 vezes mais.</p>
+<p>O que apareceu no caminho mudou a área. Esta parada conta o que se ganha com o tamanho, por que dá para prever parte disso e onde a previsão falha.</p></section>
+
+<section data-c="tarefas"><h2>Uma aposta que esconde outras</h2>
+<p>Até ali, cada tarefa tinha a sua máquina. Uma traduzia, outra resumia, outra respondia perguntas, e cada uma precisava de milhares de exemplos marcados por gente.</p>
+<p>Olhe agora as quatro lacunas da cena. São só próximas palavras. Mas, para acertar todas, é preciso saber um pouco de gramática, de geografia, de aritmética e de inglês. Quem fica muito bom em adivinhar a próxima palavra acaba aprendendo pedaços de outras coisas, porque elas ajudam a adivinhar.</p>
+<p>Foi o que os autores <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">do GPT-2</a> testaram em 2019. Puseram depois de uma notícia a sigla “TL;DR”, que em fóruns americanos anuncia um resumo, e deixaram a máquina continuar. Ela tentou resumir. Saiu mal, pouco melhor que três frases sorteadas da notícia. Mas ninguém a tinha treinado para isso. Será que uma máquina maior faria melhor?</p></section>
+
+<section data-c="largura"><h2>Testar pequeno antes</h2>
+<p>Podia ser que a maior fosse só um pouco melhor. Treinar uma dessas é caro demais para tentar às cegas. O jeito é fazer pequeno, várias vezes, e ver como a melhora anda.</p>
+<p>Fizemos isso com a nossa rede de letras, a que lê a Constituição. São cinco tamanhos, sempre com o mesmo texto, de 200 mil letras. A régua é a da primeira parada: quantas perguntas de sim ou não faltam, em média, para descobrir a próxima letra. Medimos num trecho que ela nunca leu.</p>
+<p>Cada rede tem de duas a pouco mais de três vezes os pesos da anterior, e cada uma erra menos. A dúvida cai de 2,96 para 1,64 perguntas.</p></section>
+<section data-c="texto"><p>Agora o contrário. A rede é sempre a maior, e o que cresce é o texto, também umas três vezes a cada passo. A dúvida cai de novo, de 3,50 para 1,64 perguntas.</p></section>
+<section data-c="juntos"><p>E um pode compensar o outro? Até certo ponto. A cena traz os 25 treinos, cada tamanho com cada quantidade de texto. Procure 2,64 no fim da segunda linha. Uma rede quase três vezes maior, na linha de baixo, chega a 2,47 com dez vezes menos texto. Ali o tamanho compensou.</p>
+<p>Agora os casos em que não compensa.</p>
+<p>Leia a primeira coluna, a de pouco texto. A rede maior é a pior de todas: 3,50 contra 3,30 da menor. Ela decora depressa o pouco que tem. Leia a primeira linha, a da rede menor. Dez vezes mais texto, de 20 mil para 200 mil letras, muda pouco: 2,99 para 2,96. Faltam pesos para guardar o que ele ensina.</p>
+<p>O melhor resultado está no canto em que os dois são grandes. Para melhorar muito, máquina e texto têm de crescer <b>juntos</b>.</p></section>
+
+<section data-c="regra"><h2>Sempre a mesma fatia</h2>
+<p>Em 2020, <a href="https://arxiv.org/abs/2001.08361">Jared Kaplan e colegas</a> fizeram isso em grande, com máquinas de atenção. O treino mais caro custava milhões de vezes o mais barato. Dentro dessa faixa, a melhora seguia uma regra simples: <b>cada vez que a conta do treino fica dez vezes maior, a dúvida cai perto de 11%</b>.</p>
+<p>Chame de 100 a dúvida do primeiro treino, só para ter de onde partir. O primeiro passo leva a 89,1. O segundo tira 10,9% de 89,1, e chega a 79,4. Arraste o controle e siga.</p>
+<p>Repare no preço. O ganho encolhe um pouco a cada passo, e o custo se multiplica por dez. Para ir de 100 a 50, são seis passos: um milhão de vezes a conta.</p></section>
+<section data-c="eixo"><h2>Por que vira uma reta</h2>
+<p>Desenhada numa régua comum, a regra é uma curva que despenca e depois quase para. É difícil dizer onde ela estará no treino seguinte.</p>
+<p>Troque a régua. Nesta, andar um passo não soma, <b>multiplica</b>: 1, 10, 100, mil. Como cada passo de custo multiplica por dez e cada passo de dúvida tira sempre a mesma fatia, os pontos se alinham. Os dados são os mesmos. Uma reta é fácil de continuar com o olho.</p></section>
+<section data-c="prever"><h2>Saber antes de gastar</h2>
+<p>Aí está o valor da regra. Faça três treinos baratos, trace a reta e leia nela o resultado de um treino que ainda não existe. A cena mostra o jeito, com pontos tirados da própria regra. Se a previsão não compensar o preço, não se gasta.</p>
+<p>No <a href="https://arxiv.org/abs/2303.08774">relatório do GPT-4</a>, a OpenAI diz ter previsto assim a dúvida final do modelo, com treinos que custaram de mil a 10 mil vezes menos. É a empresa falando do próprio produto. No gráfico que ela publicou, a linha traçada só com os treinos pequenos passa pelo ponto do GPT-4.</p>
+<p>A reta não vem de uma teoria. É um padrão observado, e já veremos onde ela falha. E ela prevê só a dúvida, que não é o mesmo que prever o que a máquina saberá fazer.</p></section>
+
+<section data-c="exemplos"><h2>Aprender com o que está escrito</h2>
+<p>O GPT-3 trouxe uma surpresa. Em vez de treinar de novo para cada tarefa, bastava escrever alguns exemplos antes da pergunta. Mude o número de exemplos na cena.</p>
+<p>Em <a href="https://arxiv.org/abs/2005.14165">somas de três algarismos</a>, ele acerta 34% sem exemplo e 80% com cinquenta. Nenhum peso muda. Os exemplos ficam só no texto que ele está lendo, e a atenção consulta esse texto a cada palavra. Na conversa seguinte, nada disso existe mais.</p>
+<p>Será que ele tinha decorado as somas? Os autores procuraram 2 mil delas no texto de treino e acharam 17, menos de 1%. Isso não basta para explicar 80% de acerto.</p></section>
+<section data-c="salto"><h2>O salto</h2>
+<p>Agora olhe as mesmas somas em máquinas de tamanhos diferentes. Com dois algarismos, as cinco menores acertam menos de 10%. A de 6,7 bilhões de pesos chega a 12%, a de 13 passa da metade, e a de 175 acerta todas. Troque para três e quatro algarismos: o salto vem ainda mais tarde.</p>
+<p>A dúvida caía aos poucos, e a habilidade apareceu de repente. Em 2022, <a href="https://arxiv.org/abs/2206.07682">Jason Wei e colegas</a> juntaram dezenas de casos assim e deram a eles o nome de <b>habilidades emergentes</b>. Se for desse jeito, ninguém sabe o que a próxima máquina fará, para o bem ou para o mal.</p>
+<p>Um cuidado antes de se impressionar: entre a penúltima e a última o tamanho cresce 13 vezes, e não há nenhuma no meio. Parte do degrau pode vir desse buraco. Mas não todo ele: com dois algarismos, a nota já pula de 12% para 56% quando o tamanho só dobra.</p></section>
+<section data-c="regua"><h2>Ou é a régua?</h2>
+<p>Pense numa conta cuja resposta tem quatro algarismos. Ela só vale se os quatro saírem certos. Se cada um sai certo metade das vezes, os quatro juntos saem em ½ × ½ × ½ × ½, ou 6% das vezes. É uma simplificação: numa soma de verdade, um “vai um” errado pode estragar o algarismo vizinho.</p>
+<p>Arraste o controle de 50% para 90%. Por algarismo, a melhora é gradual. Na conta inteira, vai de 6% a 66%. A nota “certo ou errado” esconde o progresso no começo e o mostra todo de uma vez no fim.</p></section>
+<section data-c="curvas"><p>Em 2023, <a href="https://arxiv.org/abs/2304.15004">Rylan Schaeffer e colegas</a> usaram esse argumento. Refizeram contas com modelos da família do GPT-3 e deram nota por algarismo. O salto virou uma subida suave. Dos casos de emergência num grande conjunto de provas, mais de 92% usavam duas réguas do tipo tudo ou nada.</p>
+<p>O assunto <b>não está fechado</b>. O próprio artigo de 2022 já avisava desse efeito, e dizia que ele não explica todos os casos. E, para quem usa, a conta inteira é a que importa: uma soma com três algarismos certos e um errado está errada.</p></section>
+
+<section data-c="forma"><h2>Maior, ou mais lida?</h2>
+<p>Volte ao nosso teste, em que máquina e texto precisavam crescer juntos. Com o dinheiro contado, quanto vai para cada um?</p>
+<p>A conta do treino é quase uma multiplicação: pesos × pedaços lidos × 6. O 6 é quantas contas cada peso faz por pedaço lido: duas na ida, multiplicar e somar, e cerca de quatro na volta, que dá o dobro do trabalho. É a aproximação que a área usa. Por isso a conta tem a forma de um retângulo. A mesma área pode ser larga e baixa, ou estreita e alta.</p>
+<p>Em 2021, a DeepMind, do Google, tinha feito o Gopher: 280 bilhões de pesos e 0,3 trilhão de pedaços. Em 2022, <a href="https://arxiv.org/abs/2203.15556">Jordan Hoffmann e colegas</a>, da mesma casa, fizeram o Chinchilla, com 70 bilhões de pesos e 1,4 trilhão de pedaços. É quatro vezes menor e leu quase cinco vezes mais. O menor ganhou do maior na grande maioria das provas.</p>
+<p>Multiplicando, a conta dele sai uns 17% maior. Essa diferença não basta para explicar a vitória. Logo adiante aparece uma fórmula que prevê a dúvida, e por ela o Chinchilla ficaria na frente mesmo com a conta igualada.</p></section>
+<section data-c="razao"><h2>Vinte por peso</h2>
+<p>Depois de treinar mais de 400 modelos, eles chegaram a uma regra de bolso: o melhor uso do dinheiro fica perto de <b>vinte pedaços lidos para cada peso</b>. O GPT-3 leu menos de dois. Era grande demais para o que leu.</p>
+<p>Não foi descuido. O estudo de 2020 trazia também um conselho sobre como dividir o dinheiro: a maior parte em tamanho, pouco em leitura. Segundo o artigo do Chinchilla, o conselho saiu errado por causa do teste. Lá, máquinas de todos os tamanhos tinham lido a mesma quantidade de texto. Assim não dava para ver quanto elas ganhariam lendo mais.</p>
+<p>O desvio anterior terminou perguntando por que tanta pressa em ler mais. A resposta está aqui. Uma máquina de 175 bilhões de pesos pediria 3,5 trilhões de pedaços. É mais de dez vezes o que o GPT-3 leu.</p>
+<details><summary>Vinte virou lei?</summary><p>Não. A regra cuida só do custo de treinar. Depois de pronto, o modelo é usado milhões de vezes, e um modelo menor gasta menos em cada uma. Por isso passou a valer a pena ler muito além dos vinte. A Meta treinou versões pequenas do <a href="https://arxiv.org/abs/2407.21783">Llama 3</a> por muito mais tempo que o ideal da regra, de propósito.</p></details></section>
+
+<section data-c="chao"><h2>O que o tamanho não tira</h2>
+<p>A fórmula do Chinchilla divide a dúvida em três partes. A cena mostra as três, em perguntas de sim ou não por pedaço. Não compare com as da nossa rede, que eram por letra: um pedaço tem várias letras. Os números da fórmula são os que <a href="https://arxiv.org/abs/2404.10102">outro grupo refez em 2024</a>, porque o ajuste original não batia com os dados do próprio artigo.</p>
+<p>Uma parte existe porque falta tamanho. Outra, porque falta leitura. Essas duas encolhem com dinheiro, cada vez mais devagar. No GPT-3, somam 0,28 pergunta. Com cem vezes a conta, bem dividida, ainda sobraria 0,11.</p>
+<p>A terceira é a maior de todas, e <b>não encolhe</b>. Depois de “o deputado rejeitou o”, várias palavras cabem, e nem a máquina perfeita saberia qual vem. É a surpresa que Shannon mediu na primeira parada, e que faz parte da língua. Ninguém tem a máquina perfeita para medir isso. O 2,62 é uma estimativa: o ponto em que a curva dos testes parece parar.</p>
+<p>Isso põe um limite na regra dos 11% de 2020. Ela descreve bem os treinos daquela faixa, em que a parte que encolhe ainda pesava muito. Na cena, dez vezes a conta do GPT-3 leva de 2,90 para 2,79, uns 4%, e não 11%. Os próprios autores avisaram que um dia a reta teria de se curvar. Prever continua possível, mas com uma curva que para num piso.</p>
+<p>E há o que essa régua nem enxerga. Uma frase falsa e bem escrita também é provável. Errar menos a próxima palavra não é o mesmo que dizer a verdade.</p></section>
+<section data-c="aberto"><h2>Até onde vai?</h2>
+<p>Ninguém sabe. Cada passo custa dez vezes o anterior, e o texto público tem fim. Se só aumentar ainda compensa é assunto de disputa, e as empresas contam cada vez menos do que fazem, o que torna difícil conferir. O que mudou à vista de todos foi o lugar do esforço: parte dele foi para a máquina pensar por mais tempo antes de responder. É a parada 7, Raciocínio.</p>
+<p>Fica uma pergunta mais terrena. O treino do GPT-3 pediu 314 sextilhões de contas. Se os 8 bilhões de pessoas do mundo fizessem uma conta por segundo, sem parar, levariam mais de um milhão de anos. Que máquina dá conta disso? É o próximo desvio.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Divida o dinheiro</h2>
+<p>A conta do treino está paga. Escolha o tamanho da máquina, e o resto do dinheiro vira leitura. Procure o ponto em que a barra fica mais curta. Ela mostra só a dúvida que dá para tirar, em perguntas por pedaço. A previsão é da fórmula do Chinchilla, com os números refeitos em 2024.</p>
+<div class="bancada ensina"><div><div class="ctl solto" id="lc"></div><div class="ctl solto"><label for="lg"><span>Tamanho: <b id="lv"></b> de pesos</span><input id="lg" type="range" min="9" max="12" step="0.02" value="11"></label></div><p id="ln"></p><p id="lt" aria-live="polite"></p></div><svg id="lb" role="img" aria-label="Dúvida que sobra na sua divisão e na melhor possível"></svg></div></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners<small>Brown e outros, 2020</small></a><p>O artigo do GPT-3. A tabela H.1 traz as notas de cada tamanho, e a seção 6 conta o que ele não faz.</p></li>
+<li><a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models<small>Kaplan e outros, 2020</small></a><p>A regra em sua primeira forma. A figura 1 resume tudo.</p></li>
+<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models<small>Hoffmann e outros, 2022</small></a><p>O Chinchilla. Corrige a divisão entre tamanho e leitura que o artigo de 2020 recomendava.</p></li>
+<li><a href="https://arxiv.org/abs/2206.07682">Emergent Abilities of Large Language Models<small>Wei e outros, 2022</small></a><p>O catálogo dos saltos, com os cuidados dos próprios autores.</p></li>
+<li><a href="https://arxiv.org/abs/2304.15004">Are Emergent Abilities of Large Language Models a Mirage?<small>Schaeffer, Miranda e Koyejo, 2023</small></a><p>A resposta: troque a régua e o salto some. Leia junto com o anterior.</p></li>
+<li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson<small>Rich Sutton, 2019</small></a><p>Duas páginas de opinião, muito citadas: métodos simples com muita máquina costumam vencer os engenhosos.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><span><small>Próximo desvio, em preparo</small><b>Hardware</b></span></nav>
+</main>
+<script src="palco.js"></script><script src="p5.js"></script>
+</body>
+</html>

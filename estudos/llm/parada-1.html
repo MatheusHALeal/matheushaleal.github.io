@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adivinhar a próxima palavra</title>
+<meta name="claude:search" content="Primeira parada de um estudo sobre modelos de linguagem. O leitor adivinha letras de uma frase, vê a incerteza virar medida e brinca com um modelo de contagem treinado na página com a Constituição de 1988. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="jogo"><h1>Adivinhar a próxima palavra</h1>
+<p class="abre">Tudo o que um modelo de linguagem faz, do teclado do celular ao ChatGPT, começa com uma aposta sobre o que vem a seguir. Este estudo conta como se fez uma máquina boa nessa aposta. Você também sabe fazê-la.</p>
+<p>A frase da cena está coberta a partir de “o relator”. Toque na letra que você acha que vem agora. Se não for ela, tente outra, até a letra aparecer. Cada barra guarda quantas tentativas a letra pediu.</p>
+<p>Quando cansar, peça para mostrar o resto. As barras que aparecem embaixo são de uma máquina fazendo a mesma coisa, depois de ler um único texto: a Constituição de 1988.</p></section>
+
+<section data-c="jogo"><h2>Um experimento de 1951</h2>
+<p>Essa brincadeira é um experimento de verdade. <a href="https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf">Claude Shannon</a>, engenheiro dos laboratórios Bell, pedia a uma pessoa que adivinhasse um texto letra por letra e anotava o número de tentativas. Num dos trechos publicados, 79 dos 102 símbolos saíram de primeira.</p>
+<p>As tentativas não se espalham por igual. O começo de cada palavra costuma dar trabalho, porque ali quase tudo é possível. No meio, a palavra já se entregou.</p></section>
+
+<section data-c="solta"><h2>Contar é o primeiro modelo</h2>
+<p>Para apostar, a máquina precisa saber o que é comum. O jeito mais simples é contar. Pegamos a Constituição, tiramos os acentos e a pontuação e contamos cada letra. O espaço conta também, porque decidir onde a palavra acaba faz parte da aposta.</p>
+<p>A cada cem símbolos, uns quinze são espaços e uns onze são a letra “a”. Isso é uma <b>probabilidade</b>: a fatia das vezes em que algo aconteceu.</p></section>
+<section data-c="t"><p>Agora mostre à máquina uma letra que já saiu, o “t”. As barras mudam. Depois de um “t” quase sempre vem vogal ou “r”, e as outras letras somem. O nome disso é <b>probabilidade condicional</b>: a chance de algo, sabendo o que veio antes.</p></section>
+<section data-c="q"><p>E depois de um “q”? Em 924 vezes, veio “u” em todas. Não sobrou dúvida nenhuma.</p>
+<p>Guarde estas três telas, porque um modelo atual faz a mesma coisa. Ele olha o que já foi escrito e devolve uma lista de barras, uma para cada continuação possível. O que mudou em setenta anos foi a maneira de calcular as barras.</p></section>
+
+<section data-c="iguais"><h2>Medir a dúvida</h2>
+<p>Depois do “q” não há dúvida. Depois do “t” há alguma. Quanta? Para responder com um número, vale um jogo.</p>
+<p>Alguém escondeu uma letra. Pode ser A, B, C ou D, com a mesma chance, e você só pode fazer perguntas de sim ou não. Mude a letra escondida na cena e siga o caminho. Dá sempre duas perguntas.</p></section>
+<section data-c="elimina"><p>Mas por que começar com “é A ou B?”, e não com “é A?”, depois “é B?”, uma por uma? Também vale. Qualquer pergunta serve, desde que a resposta seja sim ou não.</p>
+<p>A diferença está no que sobra. Com oito letras, “é A?” pode dar sorte e acabar na hora. Só que, em sete de cada oito vezes, ela descarta uma letra e deixa sete. Perguntar pela metade descarta quatro, qualquer que seja a resposta.</p></section>
+<section data-c="oito"><p>Some os oito casos. Uma por uma, há dias de sorte e dias de sete perguntas, e a média é 4,4. Cortando ao meio, são sempre três. Com chances iguais, nenhum outro jeito de perguntar tem média menor que essa.</p></section>
+<section data-c="oito"><p>Agora dá para dizer a ideia de Shannon: <b>o tamanho da dúvida é o número de perguntas que faltam, perguntando do melhor jeito</b>. Tem de ser o melhor jeito porque a conta mede a dúvida, e não a habilidade de quem pergunta.</p>
+<p>Se você já sabe a letra, faltam zero. Entre duas opções iguais, falta uma. Entre quatro, duas. Entre oito, três. Cada pergunta dessas mede um <b>bit</b>.</p></section>
+<section data-c="rodadas"><p>Só que as letras de um texto não têm a mesma chance. O “a” aparece muito mais que o “z”.</p>
+<p>Vamos deixar o jogo parecido com isso. Em oito rodadas, a letra escondida foi A em quatro, B em duas, C em uma e D em uma. Você ainda começaria perguntando “é A ou B?”</p></section>
+<section data-c="desigual"><p>A regra continua sendo cortar ao meio. Só que o que se corta são as chances, e não a lista de letras. A sozinha já é metade das rodadas, então a pergunta do meio passou a ser “é A?”.</p>
+<p>Metade das vezes o jogo acaba ali, com uma pergunta só. O preço é que C e D, mais raras, agora pedem três.</p></section>
+<section data-c="media"><p>Vale a troca? Ponha as oito rodadas lado a lado e conte os quadrados. Cada um é uma pergunta.</p>
+<p>Começando por “é A ou B?”, são 16 perguntas, ou 2 por rodada. Começando por “é A?”, são 14, ou 1,75 por rodada. As opções continuam sendo quatro, mas a dúvida encolheu, porque uma delas é bem mais provável.</p>
+<p>Essa média, com as melhores perguntas, é a <b>entropia</b>. Por ser média, ela pode dar um número quebrado.</p>
+<details><summary>A conta sempre fecha assim?</summary><p>Aqui fecha porque as chances são metades exatas: 1/2, 1/4, 1/8 e 1/8. Com outras chances, o melhor jogo gasta um pouco mais que a entropia, mas sempre menos de uma pergunta a mais por rodada. A entropia é o piso dessa média.</p></details></section>
+<section data-c="jogot"><h2>O jogo com letras de verdade</h2>
+<p>Troque A, B, C e D pelas letras que vêm depois do “t” na Constituição. A regra é a mesma: letra comum sai com poucas perguntas, letra rara pede mais. O “e”, que vem 24 vezes em cem, sai com duas. O “u”, que vem 5, pede quatro.</p>
+<p>Na cena, a largura de cada pilha é a chance da letra, como o A que ocupava quatro das oito rodadas. A média do melhor jogo é 2,6. A entropia, o piso dessa média, é 2,5. Daqui em diante usamos sempre a entropia.</p></section>
+<section data-c="lado"><p>Faça a mesma conta para as três telas do começo. Depois do “q” só há uma barra, e não há o que perguntar. Depois do “t” há umas seis barras, e faltam 2,5 perguntas. Sem pista, as barras se espalham pelo alfabeto, e faltam 3,9.</p>
+<p>É só isso que a entropia diz: <b>quanto mais espalhadas as barras, mais perguntas</b>.</p></section>
+<section data-c="porletra"><h2>Uma nota para a máquina</h2>
+<p>O “t” e o “q” são dois casos. Cada letra deixa a sua dúvida: depois de um “d” faltam 2,1 perguntas, depois de um espaço, quase 3,9, porque ali começa outra palavra.</p>
+<p>Para saber como a máquina se sai no texto inteiro, tire a média, contando mais as letras que aparecem mais. Dá <b>3,1</b>. Esta é a nota de quem só olha a letra anterior.</p></section>
+<section data-c="queda"><p>Agora deixe a máquina olhar mais longe. Depois de “depu”, na Constituição, só vem “t”. Quanto mais letras ela vê, menos continuações restam, e a nota cai: 3,9 sem ver nada, 3,1 vendo uma letra, 1,4 vendo quatro.</p>
+<p>Menor é melhor. A máquina que aposta bem deixa pouca coisa por perguntar.</p>
+<details><summary>Um cuidado com esta conta</summary><p>Estas notas foram medidas no mesmo texto em que a máquina contou, e por isso parecem melhores do que seriam num texto novo. É o mesmo erro de estudar com a prova na mão.</p></details></section>
+<section data-c="pessoas"><p>E uma pessoa, que nota tira? Shannon fez a conta para o inglês. Se as 26 letras e o espaço tivessem todos a mesma chance, faltariam 4,8 perguntas por letra. Quem conhece as cem letras anteriores, ele estimou, precisa de <b>mais ou menos uma</b>.</p>
+<p>A diferença é o que o leitor já sabe. De quase cinco perguntas, quase quatro chegam respondidas pelo conhecimento da língua e do assunto. É esse conhecimento que os modelos de linguagem tentam aprender.</p>
+<details><summary>Dá para comparar com a nossa máquina?</summary><p>Só como referência. A língua é outra e o método também: Shannon partiu dos palpites de uma pessoa, e não de contagens. O número dele é uma estimativa, com um mínimo e um máximo.</p></details></section>
+
+<section data-c="gera0"><h2>Deixar a máquina escrever</h2>
+<p>Quem sabe apostar também sabe escrever: sorteie uma letra seguindo as barras, junte ao texto e aposte de novo. É assim, um pedaço por vez, que o ChatGPT escreve até hoje.</p>
+<p>Sem olhar para trás, sai uma sopa com as letras certas na quantidade certa.</p></section>
+<section data-c="gera2"><p>Olhando duas letras para trás, aparecem sílabas do português e palavras que quase existem.</p></section>
+<section data-c="gera5"><p>Olhando cinco, a máquina soa como um constituinte com sono. Ninguém ensinou a ela o que é “Tribunal” ou “Senado Federal”. Ela só repete o que costuma vir depois.</p>
+<p>Use o controle da cena para mudar quantas letras ela enxerga. <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon publicou uma escada como essa em 1948</a>, com letras e depois com palavras, montada à mão.</p></section>
+
+<section data-c="lei"><h2>Onde a contagem acaba</h2>
+<p>Se mais contexto ajuda, por que não olhar vinte palavras para trás? Comece devagar, com duas. Na Constituição, depois de “projeto de” vem “lei” em 12 de 12 vezes. A máquina acerta sem saber o que é um projeto.</p></section>
+<section data-c="novas"><p>O problema é que a língua quase não se repete. Escondemos da máquina um parágrafo em cada dez e procuramos nele sequências que ela nunca tinha visto. Quase toda palavra sozinha era conhecida. De cada dez trios de palavras, sete eram novos. Com seis palavras seguidas, quase tudo era novo.</p>
+<p>Para quem só conta, o que nunca apareceu tem chance zero. Ler mais ajuda, mas o número de frases possíveis cresce muito mais depressa do que qualquer biblioteca.</p></section>
+<section data-c="prova"><h2>Uma prova para a máquina</h2>
+<p>O objetivo deste estudo é entender como se faz uma máquina que aposta bem na próxima palavra, em <b>qualquer</b> texto. Contar não chega lá. As próximas páginas trazem ideias melhores, e é bom ter uma prova sempre igual, para ver o que cada ideia acrescenta.</p>
+<p>A prova é este começo de frase: <i>o deputado rejeitou o projeto porque ele era…</i> Complete de cabeça. “Caro” serve, “ruim” também, e “contra” muda quem é “ele”, mas cabe. Não existe uma resposta só. “Banana” não serve, e você sabe disso na hora.</p>
+<p>É isso que queremos da máquina: barras altas nas palavras que fazem sentido ali e quase nada nas outras. O objetivo não é completar esta frase. <b>Ela é só a prova.</b></p></section>
+<section data-c="prova1"><p>Como se sai a máquina que conta? Ela nunca leu “porque ele era”, nem “ele era”. Sobra olhar só a última palavra. “Era” aparece uma única vez na Constituição, e depois dela vem “residente”.</p>
+<p>Então a máquina aposta tudo em “residente”. O deputado rejeitou o projeto porque ele era residente. Reprovada.</p></section>
+<section data-c="buraco"><p>Para apostar melhor, ela teria de usar o resto da frase. Só que ali há palavras que ela nem reconhece. A cena mostra a frase já terminada, com “caro”, um dos finais que servem. Três das nove palavras a máquina nunca viu, e a primeira é “rejeitou”.</p>
+<p>Ela viu “rejeitado” três vezes. Só que, para quem conta, “rejeitou” e “rejeitado” são duas marcas diferentes, tão distantes quanto “rejeitado” e “banana”.</p></section>
+<section data-c="caminho"><h2>O que falta aprender</h2>
+<p>Para ir bem na prova, a máquina precisa fazer quatro coisas que a contagem não faz. Toque nos botões para ver em que parte da frase cada uma aparece.</p>
+<p><b>Ler</b> uma palavra que nunca viu, como “rejeitou”. <b>Comparar</b>, e perceber que “rejeitou” e “rejeitado” são parecidas. <b>Lembrar</b>, no fim da frase, do que estava no começo. E <b>ligar</b> “ele” ao projeto ou ao deputado, porque é isso que separa “caro” de “contra”.</p>
+<p>As próximas páginas cuidam de uma por vez, nessa ordem. No meio há dois desvios, que abrem a máquina para mostrar como ela funciona. Depois disso, o estudo conta como ela cresceu e aprendeu a conversar. Começamos por <b>ler</b>.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Escreva o começo e veja a aposta</h2>
+<p>A máquina conhece só a Constituição de 1988. Digite e observe as barras se concentrarem ou se espalharem a cada letra. Quando ela nunca viu o seu começo, usa só o final dele, e a parte ignorada fica apagada.</p>
+<div class="bancada"><div><label for="comeco">Seu começo</label><input id="comeco" type="text" value="a lei " autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><p id="usado"></p><p id="medida"></p><button type="button" id="continua">Continuar escrevendo</button></div><svg id="bl" role="img" aria-label="Letras mais prováveis depois do começo digitado"></svg></div></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf">Prediction and Entropy of Printed English<small>Claude Shannon, 1951</small></a><p>O experimento de adivinhação. Leia a introdução e a seção 3, com as frases e as tentativas anotadas. O resto é a matemática dos limites e pode ficar para depois.</p></li>
+<li><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">A Mathematical Theory of Communication<small>Claude Shannon, 1948</small></a><p>De onde vem o bit. A parte que interessa aqui é curta: as aproximações do inglês, da sopa de letras até quase frases.</p></li>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing, capítulos 1 e 3<small>Dan Jurafsky e James Martin, edição de agosto de 2026</small></a><p>O livro-base do estudo, gratuito. O capítulo 3 trata da contagem de sequências e dos remendos para o que nunca apareceu.</p></li>
+<li><a href="https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-publicacaooriginal-1-pl.html">Constituição de 1988, publicação original<small>Câmara dos Deputados</small></a><p>O texto que a máquina leu: 35 mil palavras, sem as emendas posteriores e sem as numerações de artigos.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="desvio-pedacos.html"><small>Próximo desvio</small><b>Cortar o texto em pedaços</b></a></nav>
+</main>
+<script src="modelo.js"></script><script src="palco.js"></script><script src="p1.js"></script>
+</body>
+</html>

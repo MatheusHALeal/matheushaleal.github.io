@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palavra vira número</title>
+<meta name="claude:search" content="Segunda parada do estudo. Uma palavra inventada é descoberta pela companhia, as palavras da Constituição viram pontos e formam bairros diante do leitor, e contas com palavras aparecem com seus limites. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="tarpeu"><h1>Palavra vira número</h1>
+<p class="abre">A máquina não sabe o que as palavras querem dizer. Mesmo assim, só de ler, descobre quais são parecidas. Esta página mostra como.</p>
+<p>Comece por você. Leia as três frases da cena. “Tarpeu” é uma palavra que inventamos. O que ela parece ser?</p>
+<p>Uma fruta, não é? Ninguém contou. Você descobriu pelas palavras em volta: feira, maduro, descasquei.</p></section>
+<section data-c="cabe"><h2>O que é ser parecido</h2>
+<p>Agora troque “tarpeu” por outra palavra, nos botões da cena.</p>
+<p>Com “abacaxi” e com “mamão”, as frases continuam boas. Com “ônibus”, não: ninguém descasca um ônibus.</p>
+<p>Se abacaxi e mamão cabem nas mesmas frases, vão aparecer por aí com as mesmas palavras em volta. É isso que vamos chamar de <b>parecido</b>.</p></section>
+<section data-c="serve"><h2>Para que a máquina quer isso</h2>
+<p>Volte à nossa prova: apostar no que vem depois de “o deputado rejeitou o projeto porque ele era…”. “Rejeitou” é uma palavra que a máquina nunca leu.</p>
+<p>Mas ela leu “rejeitado”, três vezes: era um projeto, um veto e um decreto. Se soubesse que as duas palavras são parecidas, usaria com uma o que aprendeu com a outra. É isso que falta agora: saber <b>comparar</b>.</p>
+<p>Para juntar essas duas, vai ser preciso ler mais do que a Constituição. Primeiro vamos ver o método, com palavras que estão nela. No fim da página, voltamos a este par.</p>
+<p>Comparar, para um computador, é fazer conta, e conta se faz com números. Então o objetivo desta página é dar <b>números</b> a cada palavra, de um jeito que palavras parecidas recebam números parecidos.</p></section>
+
+<section data-c="janela"><h2>Primeira ideia: contar a companhia</h2>
+<p>Com o tarpeu, você olhou as palavras em volta. A máquina faz o mesmo, e conta.</p>
+<p>Ela percorre a Constituição inteira, 35 mil palavras, e para em cada “deputados”. São 53 paradas. Em cada uma, anota as quatro palavras de antes e as quatro de depois, sem sair do parágrafo.</p>
+<p>Siga as paradas no botão. A cena mostra duas das contas: quantas vezes ela já anotou “câmara” e quantas anotou “federal”.</p>
+<details><summary>Por que quatro?</summary><p>É escolha nossa. Com menos, escapam companhias. Com mais, começa a entrar palavra que já trata de outro assunto.</p></details></section>
+<section data-c="soma"><h2>O que é andar junto</h2>
+<p>No fim das 53 paradas, “câmara” foi anotada 34 vezes. É muito?</p>
+<p>Compare com o texto todo. A Constituição só tem 42 “câmara”, e em 34 delas havia um “deputados” a até quatro palavras. As duas <b>andam juntas</b>. Já “saúde” não foi anotada nenhuma vez.</p>
+<details><summary>E palavrinhas como “dos”?</summary><p>“Dos” foi anotada 39 vezes, mais que “câmara”. Mas o texto tem 409 “dos”. Ela anda com quase todo mundo, então não ajuda a distinguir ninguém, e por isso a deixamos fora da tabela a seguir. Quem usa a tabela inteira dá peso menor a essas palavras.</p></details>
+<details><summary>De quem é a ideia?</summary><p>É dos anos 1950. O linguista <a href="https://doi.org/10.1080/00437956.1954.11659520">Zellig Harris</a> propôs que a diferença de sentido entre duas palavras corresponde, mais ou menos, à diferença entre os ambientes em que elas aparecem.</p></details></section>
+<section data-c="tabela"><h2>Uma linha para cada palavra</h2>
+<p>A máquina faz o mesmo com as outras palavras. Para em cada “senado” e anota. Para em cada “saúde” e anota. Cada palavra ganha uma linha, e cada coluna é uma companhia.</p>
+<p>Leia a primeira linha: perto de “deputados”, 34 vezes “câmara” e 21 vezes “federal”. As outras quatro companhias nunca foram anotadas. A casa fica vazia, e vale zero.</p>
+<p>A tabela inteira teria uma linha e uma coluna para cada palavra do texto. Escolhemos cinco linhas e seis colunas, para caber na tela.</p></section>
+<section data-c="igual"><h2>Linhas parecidas, palavras parecidas</h2>
+<p>Compare as linhas de “deputados” e “senado”. Os números não são iguais, mas caem nas mesmas colunas. Os de “saúde”, “previdência” e “educação” caem todos nas outras.</p>
+<p>É o caso do abacaxi e do mamão. Cada palavra virou uma fila de números, e as que têm as mesmas companhias têm filas parecidas. A máquina não precisou saber o que é um senado.</p>
+<p>A olho, dá para ver que duas filas se parecem. Mas a máquina precisa de uma conta que diga <b>quanto</b>. É o que vem agora.</p></section>
+
+<section data-c="vira"><h2>A palavra vira números</h2>
+<p>Para saber quanto duas palavras se parecem, vamos seguir uma só, desde o começo: abacaxi. As frases da cena são inventadas.</p>
+<p>Em cada frase, a máquina olha quem está perto do abacaxi. Se é “feira”, guarda um quadradinho na fila de cima. Se é “estrada”, na de baixo. Só olhamos essas duas companhias para o desenho caber no papel.</p>
+<p>No fim, são 8 e 2. Para a máquina, abacaxi não é uma fruta. É esse <b>par de números</b>.</p></section>
+<section data-c="anda"><h2>Os números viram um lugar</h2>
+<p>Agora os mesmos quadradinhos viram passos. Os 8 de “feira” levam a palavra para a direita. Os 2 de “estrada” levam para cima.</p>
+<p>O ponto onde ela para é o <b>lugar</b> do abacaxi. As frases deram os números, e os números deram o lugar.</p></section>
+<section data-c="outras"><p>As outras palavras fazem o mesmo caminho, cada uma com os seus números. Mamão tem 4 e 1. Caminhão, 2 e 6. Ônibus, 1 e 3.</p>
+<p>Veja onde elas param. As frutas ficam mais para o lado da feira, e os veículos, mais para o alto, na direção da estrada. Aqui os números são nossos. Num texto de verdade, a máquina chega a eles só contando, sem que ninguém diga o que é fruta.</p></section>
+<section data-c="perto"><h2>Estar perto não basta</h2>
+<p>Parece que é só ver quem está perto de quem. Mas meça no desenho: o mamão está mais perto do ônibus que do abacaxi.</p>
+<p>É que “mamão” aparece menos no texto. Foi anotado poucas vezes, 4 e 1, e quem tem números pequenos fica perto do canto, seja fruta ou ônibus.</p></section>
+<section data-c="direcao"><h2>O que comparar é a direção</h2>
+<p>Agora puxe uma seta do canto até cada ponto. A do mamão e a do abacaxi têm tamanhos diferentes, mas apontam para o <b>mesmo lado</b>. É porque nos dois há quatro “feira” para cada “estrada”.</p>
+<p>O tamanho da seta diz quanto a palavra foi anotada. A direção diz com quem ela anda, e é isso que a máquina compara.</p>
+<p>Foi esse o caminho: a palavra virou números, e os números viraram uma seta. Essa seta se chama <b>vetor</b>, e o papel onde todas elas cabem, <b>espaço vetorial</b>.</p></section>
+<section data-c="nota0"><h2>Uma nota para cada par</h2>
+<p>Falta o número que diz quanto duas palavras se parecem. Ele sai da abertura entre as duas setas.</p>
+<p>Mamão e abacaxi apontam para o mesmo lado, e a nota é 1, a maior aqui. Mamão e ônibus se abrem bastante, e a nota cai para 0,54. Se uma palavra só andasse com “feira” e outra só com “estrada”, as setas abririam como um canto de parede, e a nota seria zero.</p>
+<details><summary>Como se faz a conta?</summary><p>Multiplique os números casa a casa e some. Para mamão (4 e 1) e ônibus (1 e 3), dá 4 × 1 + 1 × 3 = 7. Depois divida pelos tamanhos das duas setas, que medem 4,12 e 3,16 quadradinhos, para que o tamanho não conte. Dá 0,54. O nome técnico da nota é <b>semelhança de cosseno</b>.</p></details></section>
+<section data-c="nota"><h2>De volta à Constituição</h2>
+<p>Na nossa tabela, cada fila tem seis números, e não dois. Seriam seis direções para andar, e no papel só cabem duas. Mas a conta da nota é a mesma, com seis números ou com mil. O espaço vetorial continua existindo, só que na conta, e não no papel.</p>
+<p>Por mais números que haja, duas setas sempre se abrem num ângulo só, e esse cabe no papel. É ele que a cena desenha para cada par.</p>
+<p>“Saúde” se parece mais com “educação”, 0,69, do que com “previdência”, 0,29, que anda quase só com “social”. Com “deputados”, a nota é zero, porque nestas seis colunas nenhuma companhia se repete.</p>
+<details><summary>E “deputados” com “senado”?</summary><p>Tiram 0,63. As companhias são as mesmas, mas em proporções diferentes: “câmara” anda muito com “deputados” e pouco com “senado”. Por isso a nota não chega a 1.</p></details></section>
+<section data-c="custo"><h2>Quanto custa contar</h2>
+<p>Contar é barato. Não é preciso reler o texto para cada palavra: numa passada só, a máquina anota as vizinhas de todas. São 35 mil palavras, com até oito vizinhas cada. Perto do começo e do fim dos parágrafos há menos, e o total fica em 250 mil anotações. Um computador comum faz isso em menos de um segundo.</p>
+<p>Grande é a tabela. O texto tem 4.433 palavras diferentes, então são 4.433 linhas por 4.433 colunas, quase 20 milhões de casas. Só 122 mil têm algum número, menos de uma em cada cem. A maioria das palavras nunca se encontra.</p>
+<p>E ela cresce depressa. Com um milhão de palavras diferentes, seria um trilhão de casas.</p>
+<details><summary>Não dá para guardar só as casas cheias?</summary><p>Dá, e é o que se faz. Isso resolve o espaço, mas não o defeito que vem a seguir.</p></details></section>
+<section data-c="defeito"><h2>O que a contagem não vê</h2>
+<p>Imagine um texto em que “médico” só aparece ao lado de “hospital”, e “doutor” só ao lado de “clínica”. Para nós, são quase a mesma coisa.</p>
+<p>Para a contagem, não têm nenhuma companhia em comum. A nota é zero, a mesma de “deputados” e “saúde”.</p>
+<p>Ela não percebe que hospital e clínica também se parecem, porque os dois recebem pacientes.</p></section>
+<section data-c="curta0"><h2>Segunda ideia: ajustar em vez de contar</h2>
+<p>Em 2003, <a href="https://www.jmlr.org/papers/v3/bengio03a.html">Yoshua Bengio e colegas</a>, em Montreal, seguiram outro caminho. Cada palavra ganha uma fila curta de números, que não conta nada. No nosso caso, são quarenta, e não 4.433.</p>
+<p>No começo, os números são sorteados, como na cena. Cada barra é um deles, para cima se é positivo e para baixo se é negativo. Depois, a máquina vai corrigindo todos enquanto lê, com um objetivo: que palavras usadas do mesmo jeito terminem com números parecidos. Inclusive “médico” e “doutor”, que a contagem não juntou. Como ela corrige é o que vem a seguir.</p>
+<p>Como toda fila de números marca um lugar, vamos chamar essa de <b>endereço</b> da palavra. O nome técnico é <b>embedding</b>.</p>
+<details><summary>Quantos números tem um endereço?</summary><p>Quarenta foi escolha nossa, para um texto pequeno. O GPT-3, de 2020, usava 12.288. Sozinho, nenhum deles quer dizer algo que se possa nomear. O que conta é o lugar que marcam juntos.</p></details>
+<details><summary>O exemplo do gato e do cachorro</summary><p>É do artigo de 2003. Se a máquina leu “o gato anda no quarto”, deve achar plausível “um cachorro corria na sala”, mesmo sem nunca ter lido isso. Com endereços parecidos para “gato” e “cachorro”, o que ela aprendeu com um vale para o outro.</p></details></section>
+
+<section data-c="puxa"><h2>Como os endereços se ajustam</h2>
+<p>A máquina lê uma palavra e aposta em quem está por perto: as palavras de endereço próximo ao dela. No começo, com endereços sorteados, a aposta é um chute. Então ela confere, e puxa o endereço um pouco para junto dos das palavras que de fato estavam lá.</p>
+<p>“Deputado” e “senador” podem nunca estar na mesma frase. Mas os dois andam com “votou”, “eleitor” e “mandato”. Aperte o botão: <b>puxados para o mesmo lugar, acabam vizinhos.</b> O gato, que anda com outras palavras, fica de fora.</p>
+<details><summary>Só com puxões, não terminaria tudo amontoado?</summary><p>Terminaria. Por isso há também um empurrão: a cada passo, a máquina afasta a palavra de algumas outras, sorteadas.</p></details>
+<details><summary>Quem inventou este treino?</summary><p>Em 2013, <a href="https://arxiv.org/abs/1301.3781">Tomas Mikolov e colegas do Google</a> simplificaram a ideia de Bengio. A rede dele apostava na próxima palavra. A deles só aposta em quem anda por perto, o que é mais leve, e aprendeu com 1,6 bilhão de palavras em menos de um dia. Chama-se <b>word2vec</b>.</p></details></section>
+<section data-c="medico"><h2>E o médico e o doutor?</h2>
+<p>Volte ao caso que a contagem não via. “Hospital” e “clínica” andam com “paciente”, então são puxadas para o mesmo lugar.</p>
+<p>“Médico” vai atrás de “hospital”, e “doutor”, atrás de “clínica”. Aperte o botão: os dois acabam perto um do outro, sem nenhuma companhia em comum.</p></section>
+
+<section data-c="curta1"><h2>Agora com a Constituição</h2>
+<p>Fizemos esse treino de verdade, com trinta leituras do texto inteiro. As barras, que eram sorteadas, ficaram assim.</p>
+<p>Os desenhos de “câmara” e “deputados” se parecem: a nota entre elas é 0,77. O de “saúde” é outro, e a nota com “deputados” fica pouco abaixo de zero. Isso agora é possível, porque há números negativos, e as direções podem se abrir além do canto de parede. Ninguém disse à máquina o que essas palavras querem dizer.</p></section>
+<section data-c="nasce0"><h2>O mapa das palavras</h2>
+<p>Comparar barras cansa. É mais fácil ver os lugares, e a cena faz isso com 27 palavras.</p>
+<p>Dois números marcam um ponto na tela. Quarenta também marcam um lugar, mas nenhuma tela mostra. O que você vê é a sombra dele, achatada em duas direções.</p>
+<p>Voltamos ao começo, com os números sorteados. Por isso só há bagunça.</p></section>
+<section data-c="nasce8"><p>E este é o mapa depois das trinta leituras. Mova o controle para trás e para a frente, e veja a bagunça se arrumar.</p>
+<p>Formaram-se bairros. Quase todos os nomes do Congresso ficaram de um lado, a saúde e a educação foram para outro, e os números de contar se juntaram. Ninguém disse à máquina que esses grupos existiam.</p>
+<details><summary>O que esta cena esconde</summary><p>A sombra foi tirada do ângulo que mais separa estas palavras. Mesmo assim, duas que parecem próximas aqui podem estar longe em outra direção, como dois prédios que se encobrem numa foto. </p><p>O nosso texto também é minúsculo: 35 mil palavras, contra o 1,6 bilhão do artigo. Por isso há vizinhanças estranhas, como “rural” ao lado de “despesas”.</p></details></section>
+<section data-c="mapa"><p>Toque numa palavra para ligá-la às quatro mais próximas. A medida é a nota de antes, agora com os quarenta números. Por isso os valores mudam em relação aos da tabela.</p>
+<p>Repare que próximo não quer dizer sinônimo. Duas coisas aproximam as palavras: ter as mesmas companhias, como “deputado” e “senador”, e andar uma com a outra, como “câmara” e “deputados”. O mapa não separa os dois casos. Para apostar na próxima palavra, os dois ajudam.</p>
+<details><summary>Por que alguns fios atravessam a tela?</summary><p>Porque a nota usa os quarenta números, e a tela mostra só a sombra deles. Duas palavras próximas de verdade podem aparecer separadas.</p></details></section>
+<section data-c="volta"><h2>De volta a “projeto” e “proposta”</h2>
+<p>No fim da página anterior, “projeto” era vizinha de “profissional” na lista, e “proposta” estava longe. Aquele número era só uma etiqueta.</p>
+<p>O mapa completo tem 1.023 palavras. Nele, a mais próxima de “projeto” é “proposta”. “Profissional” ficou em 786º lugar.</p>
+<p>“Sessão” vem logo atrás de “proposta”. É o outro tipo de proximidade: as duas andam juntas, em trechos como “novo projeto, na mesma sessão legislativa”.</p></section>
+
+<section data-c="falta"><h2>E “rejeitou” com “rejeitado”?</h2>
+<p>O método está pronto, mas para este par falta texto. No nosso mapa só entraram palavras que aparecem cinco vezes ou mais. “Rejeitado” aparece três, e “rejeitou”, nenhuma. Sem companhia, não há para onde puxar.</p>
+<p>Uma máquina de verdade lê bilhões de palavras. Lá as duas aparecem muitas vezes, ao lado de projetos, vetos e propostas, e o mesmo puxão tende a aproximá-las.</p></section>
+
+<section data-c="conta"><h2>Uma curiosidade: rei e rainha</h2>
+<p>Este trecho e os dois seguintes não fazem falta para a prova. <a href="#banco">Pule para o fim da parada</a> se quiser. Mas estes mapas ficaram famosos por uma conta, e vale conhecê-la com um pé atrás.</p>
+<p>Se palavras são pontos, dá para ir de uma a outra. Meça o passo de “homem” até “rei” e dê o mesmo passo a partir de “mulher”. Você chega perto de “rainha”.</p>
+<p>Quem mostrou isso, em 2013, foram <a href="https://aclanthology.org/N13-1090/">Mikolov, Wen-tau Yih e Geoffrey Zweig</a>. Ninguém tinha ensinado à máquina o que é realeza. Mas nem sempre dá certo. O artigo fez também perguntas de gramática, como “ano está para anos como lei está para quê?”, e a conta errou mais da metade.</p>
+</section>
+<section data-c="regra"><h2>O truque na apresentação</h2>
+<p>Pedimos uma conta dessas ao nosso mapa: “câmara” está para “deputados” como “senado” está para quê? Esperávamos “senadores”.</p>
+<p>O passo de “câmara” a “deputados”, dado a partir de “senado”, termina num ponto do mapa. A cena mostra as palavras mais perto desse ponto. Em primeiro vem “senado”, que já estava na pergunta. Em segundo, “deputados”, que também estava. “Senadores” é só o terceiro.</p>
+<p>O costume é descartar as palavras da pergunta, e aí a resposta parece perfeita. Faz sentido, porque ninguém quer ouvir de volta uma palavra da própria pergunta. Mas é preciso contar que a regra existe.</p></section>
+<section data-c="vies"><h2>O mapa aprende também o que é ruim</h2>
+<p>A máquina copia as companhias que encontra, inclusive as injustas. Com endereços treinados em notícias, <a href="https://arxiv.org/abs/1607.06520">um estudo de 2016</a> encontrou o passo da cena: homem está para programador como mulher está para dona de casa.</p>
+<p>O preconceito está lá. Mas essa conta não é uma boa régua para medi-lo, por causa da regra de descarte que acabamos de ver.</p>
+<details><summary>Por que não é uma boa régua?</summary><p>Quem apontou foi <a href="https://arxiv.org/abs/1905.09866">outro grupo</a>, três anos depois. Se a pergunta é “homem está para médico como mulher está para quê?”, a regra do descarte proíbe a resposta “médico”, porque a palavra já estava na pergunta. O viés existe, dizem eles, mas é preciso medi-lo de outro jeito.</p></details></section>
+
+<section data-c="fixo" id="banco"><h2>Um endereço só não basta</h2>
+<p>Já temos um jeito de <b>comparar</b>, que só depende de haver texto. Mas ele tem um limite. No mapa, cada palavra mora num lugar só. E “banco” é de sentar e é de guardar dinheiro.</p>
+<p>Um endereço único fica no meio do caminho, sem servir direito a nenhum dos dois.</p></section>
+<section data-c="ele"><p>Na nossa prova é pior. “Ele” não tem sentido próprio. Se a frase termina em “caro”, é o projeto. Se termina em “contra”, é o deputado.</p>
+<p>Nenhum endereço fixo resolve isso, porque a resposta está nas outras palavras da frase. É a quarta coisa da prova, <b>ligar</b>, e só chegaremos a ela na parada 4.</p>
+<p>Antes, uma pergunta. Dissemos que a máquina aposta e corrige os números. Que máquina é essa? É o próximo desvio. Depois dele, a parada 3 cuida de <b>lembrar</b>.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Visite uma vizinhança</h2>
+<p>Escolha uma palavra da Constituição. As barras mostram as mais próximas no mapa, com a nota calculada pelos quarenta números, que vai até 1. A ordem pode não ser a da tabela. Lá, “saúde” combinava mais com “educação” do que com “previdência”, mas só contavam seis companhias, escolhidas por nós. Aqui contam todas. As frases são trechos em que ela aparece, para você julgar se a companhia explica o resultado.</p>
+<div class="bancada"><div><label for="palavra">Palavra</label><input id="palavra" value="saúde" list="todas" autocomplete="off" spellcheck="false"><datalist id="todas"></datalist><div class="exemplos" id="exemplos" aria-label="Exemplos"><button type="button">educação</button><button type="button">tribunal</button><button type="button">terras</button><button type="button">três</button><button type="button">banco</button></div><p id="lt" aria-live="polite"></p><ul class="frases" id="frases"></ul></div><svg id="lv" role="img" aria-label="As seis palavras mais próximas"></svg></div></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://www.jmlr.org/papers/v3/bengio03a.html">A Neural Probabilistic Language Model<small>Bengio e outros, 2003</small></a><p>A introdução explica por que contar não basta, com o gato e o cachorro. É a raiz dos modelos de hoje.</p></li>
+<li><a href="https://arxiv.org/abs/1301.3781">Efficient Estimation of Word Representations in Vector Space<small>Mikolov e outros, 2013</small></a><p>O word2vec. Veja a figura 1, com as duas maneiras de treinar, e a tabela 8, com as contas que deram certo.</p></li>
+<li><a href="https://aclanthology.org/N13-1090/">Linguistic Regularities in Continuous Space Word Representations<small>Mikolov, Yih e Zweig, 2013</small></a><p>Cinco páginas, com a conta do rei e da rainha.</p></li>
+<li><a href="https://arxiv.org/abs/1905.09866">Fair is Better than Sensational<small>Nissim, van Noord e van der Goot, 2019</small></a><p>Mostra quanto do espanto vinha da maneira de perguntar.</p></li>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing, capítulo 5<small>Dan Jurafsky e James Martin, edição de agosto de 2026</small></a><p>O capítulo sobre endereços de palavras, da tabela de vizinhos ao word2vec.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="desvio-redes.html"><small>Próximo desvio</small><b>Redes neurais</b></a></nav>
+</main>
+<script src="palco.js"></script><script src="p2.js"></script>
+</body>
+</html>

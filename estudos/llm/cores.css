@@ -1,0 +1,13 @@
+/* botão Cores no topo e o painel que ele abre */
+.ap{position:relative}.ap button{font:500 16px/1 "Instrument Sans",system-ui,sans-serif;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--tinta);cursor:pointer}
+.ap .abre-ap{background:var(--neutro)}.ap .abre-ap i{width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,var(--azul) 50%,var(--foco) 50%)}
+#painel-ap{position:absolute;z-index:20;right:0;top:calc(100% + 8px);width:232px;padding:10px;border-radius:10px;background:var(--fundo);border:1px solid var(--fio);box-shadow:0 10px 34px #0004}
+#painel-ap>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--fio)}#painel-ap>div:first-child button{justify-content:center}
+#painel-ap [data-k]{width:100%}#painel-ap i{width:42px;height:20px;border-radius:4px;outline:1px solid #8886}#painel-ap button:hover{background:var(--neutro)}#painel-ap button[aria-pressed=true]{background:var(--tinta);color:var(--fundo)}
+/* entrada do site no escuro: só o que a tudo.css fixa em claro */
+.escuro .corpo,.escuro .topo{background:var(--fundo)}.escuro body{background:var(--fundo)}.escuro .busca input,.escuro .mais,.escuro .mapa ul ul a.x{background:var(--neutro)}.escuro .busca input:focus{background:var(--neutro)}.escuro .busca input::placeholder{color:var(--sua)}
+.escuro .modo [aria-pressed=true]{color:var(--fundo)}.escuro .g>img{outline-color:var(--fio)}.escuro.escuro .lista .g:hover{background:var(--neutro)}
+.com-busca{grid-template-columns:212px minmax(0,1fr) auto auto}
+@media(max-width:860px){.escuro .mapa ul ul a{background:var(--neutro)}.com-busca{grid-template-columns:minmax(0,1fr) auto auto}}
+@media(max-width:480px){.ap .abre-ap{font-size:0;gap:0;padding:0 13px}.topo:not(.com-busca){flex-wrap:nowrap}.topo:not(.com-busca)>a{white-space:nowrap}.topo:not(.com-busca) .nome{font-size:20px}.com-busca .modo button{padding:0 11px}}
+@media(max-width:350px){.topo:not(.com-busca)>a:not(.nome){display:none}}

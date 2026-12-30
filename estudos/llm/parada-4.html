@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atenção</title>
+<meta name="claude:search" content="Parada sobre o mecanismo de atenção dos modelos de linguagem. Fios ligam as palavras de uma frase, uma seta num plano mostra a conta por dentro e o leitor pode arrastá-la para ver os pesos mudarem. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="quem"><h1>Atenção</h1>
+<p class="abre">O deputado rejeitou o projeto porque ele era caro. Quem era caro? Você respondeu sem perceber. Para uma máquina, esta foi durante décadas uma pergunta difícil.</p>
+<p>Troque uma palavra no fim da frase, com os botões da cena. Se ele era <i>contra</i>, “ele” passa a ser o deputado. A palavra “ele” continua igual, e tudo o que vem antes dela também. O que decide aparece depois, e o nome a que ela se refere ficou lá atrás. A máquina precisa ir buscar as duas coisas, o fim da frase e o nome. Os pesos da cena saem de uma conta que esta página abre mais adiante, com números inventados por nós.</p>
+<p>É a quarta coisa que a prova pede: <b>ligar</b>. Por enquanto a frase aparece inteira, com o final já escrito, porque assim dá para ver a ligação sendo feita. No fim da página voltamos à prova, que para em “era…”.</p></section>
+
+<section data-c="aperto"><h2>O problema que ficou</h2>
+<p>Até 2014, os tradutores automáticos feitos com redes neurais liam a frase palavra por palavra e guardavam tudo num bloco de números de tamanho fixo. Depois escreviam a tradução olhando só para esse bloco. Cada palavra lida mexia nos números, e o que entrou primeiro ia se apagando.</p>
+<p>Cabiam no mesmo espaço uma frase de cinco palavras e uma de cinquenta. Em geral, nas longas a qualidade caía muito. A parada 3 conta essa história.</p></section>
+<section data-c="olhar"><h2>Voltar a olhar para o original</h2>
+<p>Em 2014, <a href="https://arxiv.org/abs/1409.0473">Dzmitry Bahdanau, Kyunghyun Cho e Yoshua Bengio</a> desconfiaram que o bloco fixo era o gargalo. A saída deles foi não resumir: guardar uma anotação para cada palavra, também uma lista de números, e, a cada palavra traduzida, decidir de novo para onde olhar.</p>
+<p>Ao escrever <i>bill</i>, a máquina olha quase só para “projeto”. A grossura do fio é o peso de cada palavra na decisão. Não é o peso do desvio, que fica fixo depois do treino. Este é uma fatia do olhar, refeita a cada palavra. Toque em outra palavra em inglês para ver o olhar mudar.</p></section>
+<section data-c="it"><p>Agora a palavra difícil. Em inglês, “ele” vira <i>it</i> para o projeto e <i>he</i> para o deputado. Quem traduz é obrigado a decidir. O peso se divide entre “ele”, o nome a que se refere e o fim da frase.</p>
+<p>No teste dos autores, o modelo que voltava a olhar não piorou nem em frases de cinquenta palavras ou mais.</p></section>
+
+<section data-c="mesma"><h2>A frase olha para si mesma</h2>
+<p>Três anos depois, <a href="https://arxiv.org/abs/1706.03762">um grupo do Google</a> levou a ideia ao limite no artigo “Attention Is All You Need”. O olhar já servia para ir de uma língua à outra. Ele também pode ficar dentro da mesma frase: cada palavra olha para todas, inclusive para si, e volta mais bem informada. Outros já tinham tentado isso, quase sempre sem largar a leitura em fila. Para traduzir, este foi o primeiro modelo a largá-la e deixar só o olhar ligando uma palavra à outra. O nome da máquina é <b>Transformer</b>, e ela está dentro de quase todos os modelos de linguagem de hoje.</p>
+<p>Antes de olhar, “ele” é um pronome vazio. Sem critério para escolher, só resta dividir o olhar por igual entre as nove palavras: 11% para cada uma. Falta o critério.</p></section>
+<section data-c="util"><p>O critério óbvio seria a nota de semelhança da parada 2: olhar para quem tem endereço parecido. Não serve. O mais parecido com “ele” é “ela” ou “eles”, que também não dizem de quem se fala.</p>
+<p>“Ele” não precisa de outra palavra igual. Precisa de uma que o complete. Então a máquina tem de separar o que uma palavra <b>é</b> do que ela <b>procura</b>.</p></section>
+<section data-c="papeis"><p>Por isso cada palavra ganha três papéis. A <b>busca</b> diz o que ela procura. A <b>chave</b> diz o que ela tem a oferecer. O <b>valor</b> é o que ela entrega a quem a escolher.</p>
+<p>As frases da cena são tradução nossa. Na máquina, busca, chave e valor são três listas de números. Cada uma sai do endereço da palavra, multiplicado por pesos e somado, como nos neurônios do desvio. Ninguém escreve o que elas significam: os pesos se ajustam no treino.</p></section>
+<section data-c="volta1"><p>Cada rodada tem buscas e chaves próprias. Na primeira, “ele” procura o que se diz a seu respeito. A chave que melhor responde é a de “caro”. O valor que chega é algo como: <i>isto é coisa que custa</i>. Os 68% são inventados, para a história andar. A conta que produz um peso desses vem agora.</p></section>
+
+<section data-c="antes"><h2>A conta por dentro</h2>
+<p>Imagine cada palavra como um ponto num plano. Para a direita ficam as que têm jeito de coisa. Para cima, as que têm jeito de gente. “Projeto” está à direita, “deputado” está no alto. Esses pontos são as chaves da segunda rodada, em que “ele” pergunta outra coisa: de quem se fala? Fomos nós que os pusemos ali. Numa máquina treinada, saem do treino.</p>
+<p>A busca de “ele” é uma seta. Antes de ouvir “caro” ela é curta e fica no meio, a 0,3 para a direita e 0,3 para cima. Não pende para coisa nem para gente, e “projeto” e “deputado” empatam.</p>
+<p>São duas direções porque é o que cabe na tela. No artigo de 2017, cada busca tinha 64.</p></section>
+<section data-c="soma"><p>Chega então o valor de “caro”, que também é um passo no plano. “Ele” não recebe o passo inteiro, só a parte que cabe ao peso do fio. Essa parte se soma ao endereço de “ele”, e a busca é refeita a partir do endereço novo. Para a conta caber aqui, fizemos a busca igual ao endereço.</p>
+<p class="conta" id="contav"></p>
+<p>O 2,5 também é escolha nossa. Ele não é o ponto de “caro” no plano. Aquele ponto é a chave, o que “caro” oferece na segunda rodada. O valor é outra lista, o que ele entregou na primeira. As outras palavras também mandam um pouco, e deixamos de fora para a conta ficar curta.</p></section>
+<section data-c="plano"><p>Agora a seta aponta para um lado. Quem está nesse lado combina com ela, e quem está no outro não. Só falta medir quanto.</p></section>
+<section data-c="sombra"><p>Desça de cada ponto uma linha que encontre a da seta em ângulo reto. A sombra é o pedaço que vai do começo da seta até esse encontro, a faixa grossa da cena. Quem está no rumo da seta faz sombra comprida. Quem está de lado faz sombra curta.</p>
+<p>Há uma conta que mede isso sem desenho, o <b>produto escalar</b>: multiplique lado com lado, altura com altura, e some. O resultado é a nota de cada palavra: a sombra vezes o tamanho da seta. É prima da nota da parada 2, com uma diferença. Lá só contava a direção. Aqui o tamanho também conta, e seta curta quer dizer preferência fraca.</p>
+<p class="conta" id="conta"></p></section>
+<section data-c="partes"><p>A nota ainda não é peso, porque os pesos precisam somar 100%. O óbvio seria dividir cada nota pelo total. Só que nota pode ser negativa, como na parada 2, e não existe fatia negativa.</p>
+<p>A saída é a mesma conta fixa que fazia as barras no desvio, e ela se chama <b>softmax</b>. Cada ponto a mais na nota multiplica a fatia por um número. Na nossa cena, por 2: um ponto a mais, o dobro da fatia. Nada fica negativo, e quem combina melhor domina.</p>
+<p class="conta" id="contas"></p>
+<details><summary>E a raiz que aparece na fórmula?</summary><p>A fórmula do artigo divide as notas pela raiz do número de direções antes da softmax. Com muitas direções, as notas ficam grandes demais e uma palavra leva quase tudo. Aí mexer um pouco nos números não muda nada, e o treino não sabe para que lado corrigir. Dividir segura isso. E por que a raiz? Porque é mais ou menos nesse ritmo que as notas crescem quando se somam mais direções.</p><p>A softmax multiplica a fatia por 2,7 a cada ponto, um número fixo da matemática, o <i>e</i>. A nossa cena divide as notas pela raiz de 2, que é 1,4. Cada ponto encolhe, e o 2,7 vira 2.</p></details></section>
+<section data-c="liga"><p>Pronto: na segunda rodada, “ele” olha para “projeto”. Os valores de todas as palavras se somam a “ele”, cada um na proporção do seu peso. O de “projeto” é o que mais conta, e o pronome deixa de ser vazio.</p>
+<p>Troque o fim da frase. “Contra” é coisa de gente, a seta sobe e o fio salta para “deputado”. A conta é a mesma, com números diferentes, e em nenhum lugar há uma regra sobre pronomes. Aqui nós escolhemos os números. Numa máquina de verdade, é o treino que os encontra.</p>
+<p>Foram precisas duas rodadas: sem ouvir “caro” primeiro, a seta não saberia para onde apontar. Cada rodada é uma <b>camada</b>, e a máquina empilha várias. Em cada uma, depois do olhar, cada palavra ainda passa sozinha por uma pequena rede como a do desvio, sem ver as outras. O modelo de 2017 era um tradutor: seis camadas liam a frase original e seis escreviam a tradução.</p></section>
+
+<section data-c="ordem"><h2>A ordem precisa ser contada</h2>
+<p>Há um efeito estranho. Embaralhe a frase e os fios vão junto, com os mesmos pesos. Em nenhum momento a conta perguntou em que lugar a palavra estava. Para a conta que fizemos, “o deputado rejeitou o projeto” e “o projeto rejeitou o deputado” são o mesmo saco de palavras.</p>
+<p>A solução é somar ao endereço de cada palavra outra lista de números, que depende só do lugar: uma para o primeiro, outra para o segundo, e assim por diante. É a <b>posição</b>. Só então a ordem passa a existir.</p></section>
+<section data-c="cabecas"><h2>Vários olhares ao mesmo tempo</h2>
+<p>Uma palavra precisa de mais de um tipo de informação. Por isso cada camada tem várias <b>cabeças</b>, cada uma com suas buscas, chaves e valores. No fim, o que todas trouxeram é juntado. Eram oito em 2017. Na cena, uma liga o pronome ao nome, outra liga o verbo a quem age, outra só olha a palavra anterior.</p>
+<p>Demos papéis limpos às três para a ideia ficar visível. Numa máquina treinada, algumas cabeças têm função reconhecível e muitas não. O próprio artigo mostra duas que parecem resolver pronomes, numa frase sobre a lei e sua aplicação.</p></section>
+<section data-c="mascara"><h2>Quem escreve não pode espiar</h2>
+<p>Até aqui a frase estava inteira na mesa, como para quem traduz. Um modelo como o GPT escreve da esquerda para a direita, e no treino seria trapaça olhar a palavra que ele deve adivinhar. Então quase metade dos olhares é tapada: cada palavra só vê a si mesma e as que vieram antes.</p>
+<p>Isso muda a nossa história. Quando o GPT lê “ele”, ainda não existe “caro” para consultar, e o “ele” fica com a dúvida. Quem junta as peças é “caro”: ao chegar, olha para trás e guarda, na própria lista de números, que o caro é o projeto. As palavras seguintes consultam “caro”.</p>
+<p>E as barras da parada 1? No treino, todas as palavras apostam ao mesmo tempo, cada uma na sua seguinte. Por isso cada uma tem o próprio futuro tapado. Na hora de escrever, só interessa a aposta da última. A lista de números dela, já informada por todas as anteriores, vira uma nota para cada palavra do vocabulário, e a softmax faz as barras.</p></section>
+<section data-c="custo"><h2>O preço de olhar para todos</h2>
+<p>Ler em fila obriga a esperar: a décima palavra depende da nona. Olhar para todos dispensa a fila, e a frase inteira é processada ao mesmo tempo. Placas de vídeo são boas nisso, em fazer muitas contas iguais de uma vez. Vale para ler e para treinar, quando o texto já existe. Para escrever, ainda é uma palavra por vez. O modelo básico de 2017 treinou em doze horas, com oito placas. O maior traduziu melhor do inglês para o alemão do que tudo o que havia sido publicado.</p>
+<p>Mas o número de pares cresce ao quadrado. Nove palavras formam 81 pares. Noventa formam 8.100. Com um milhão de palavras, seria um trilhão, em cada cabeça de cada camada. Tapar o futuro corta quase metade, mas a conta continua crescendo do mesmo jeito. Boa parte do que veio depois, inclusive o trabalho recente dos laboratórios chineses, é a procura de um jeito de não pagar essa conta inteira.</p></section>
+<section data-c="quem"><h2>O que a atenção não é</h2>
+<p>É tentador ler os fios como o raciocínio da máquina. Cuidado. Em 2019, um artigo mostrou que, em modelos anteriores ao Transformer, muitas vezes dá para trocar os pesos por outros bem diferentes e obter a mesma resposta. <a href="https://arxiv.org/abs/1902.10186">O título era “Attention is not Explanation”</a>. Meses depois veio <a href="https://arxiv.org/abs/1908.04626">a réplica, “Attention is not not Explanation”</a>: depende do que se chama de explicação. A discussão continua aberta.</p></section>
+<section data-c="balanco"><h2>De volta à prova</h2>
+<p><i>O deputado rejeitou o projeto porque ele era…</i> A máquina que conta apostou tudo em “residente”. O que mudou desde então está na cena: cada uma das quatro coisas ganhou uma peça.</p>
+<p>Com elas, quem aposta é “era”, a última palavra. Ela consulta “ele”, “projeto” e “deputado”, todos já escritos. Se o assunto for o projeto, “caro” e “ruim” ganham força. Se for o deputado, “contra”.</p>
+<p>Qual seria a nota? Ainda não dá para dizer. Os pesos desta página fomos nós que inventamos, e a máquina de verdade só os encontra depois de ler muito. Mas você pode aplicar a prova: dê o começo da frase a um assistente de hoje e peça cinco finais.</p>
+<p>Falta, então, juntar as peças numa máquina e dar a ela muito para ler. Sem a fila, dava para pôr mais placas para trabalhar juntas e treinar máquinas bem maiores no mesmo tempo. Valia a pena fazê-las maiores? É a próxima parada.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Mexa na busca</h2>
+<p>Arraste a ponta da seta de busca. Os fios mostram para onde “ele” passa a olhar. Leve a seta para o alto, para a direita, para o meio e para o centro.</p>
+<div class="bancada mexe"><svg id="lp" role="img" aria-label="Plano com a seta de busca. Use as setas do teclado para movê-la." tabindex="0"></svg><div><svg id="lf" role="img" aria-label="Peso de cada palavra"></svg><p id="lt" aria-live="polite"></p></div></div>
+<p class="nota">Os pontos do plano foram escolhidos por nós, para a conta caber na tela. A conta é a do artigo.</p></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://arxiv.org/abs/1409.0473">Neural Machine Translation by Jointly Learning to Align and Translate<small>Bahdanau, Cho e Bengio, 2014</small></a><p>Comece por este. A introdução explica o gargalo em uma página, e a figura 3 mostra os pesos de quatro frases traduzidas do inglês para o francês.</p></li>
+<li><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer<small>Jay Alammar</small></a><p>O Transformer desenhado passo a passo. Bom de ler entre um artigo e outro.</p></li>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need<small>Vaswani e outros, 2017</small></a><p>O artigo que criou o Transformer. Leia a seção 3 com calma, veja a tabela 1, sobre custo, e as figuras do fim, com os pronomes.</p></li>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing, capítulo 7<small>Dan Jurafsky e James Martin, edição de agosto de 2026</small></a><p>A mesma conta, com todas as peças e a notação completa.</p></li>
+<li><a href="https://bbycroft.net/llm">LLM Visualization<small>Brendan Bycroft</small></a><p>Um GPT pequeno em três dimensões, com cada número no lugar. Depois desta parada ele fica legível.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="desvio-dados.html"><small>Próximo desvio</small><b>De onde vêm os dados</b></a></nav>
+</main>
+<script src="palco.js"></script><script src="p4.js"></script>
+</body>
+</html>

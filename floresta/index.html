@@ -1,25 +1,3 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A floresta de Matheus Leal</title>
-<meta name="description" content="Uma floresta em 3D com uma biblioteca e um lugar para cada tema de análise.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101715'/%3E%3Cpath d='M7 27V15a9 9 0 0 1 18 0v12h-5V15a4 4 0 0 0-8 0v12z' fill='%23f0c77f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../mundo/entrada.css">
-<script>{const h=new Date().getHours()+new Date().getMinutes()/60;window.LUZ=h<4.8||h>=20?'noite':h<7.2||h>=18.3?'anoitecer':h<15.5?'manha':'tarde';window.luz=(i,n)=>{i.src=i.dataset.raiz+n+'-'+LUZ+'.webp'}}</script>
-</head>
-<body>
-<img class="foto" data-raiz="../mundo/fotos/" alt="" onerror="this.remove()"><script>luz(document.currentScript.previousElementSibling,(innerWidth/innerHeight<.82?'entrada-cel':'entrada'))</script><noscript><img class="foto" src="../mundo/fotos/entrada-tarde.webp" alt=""></noscript>
-<canvas id="c" aria-hidden="true"></canvas>
-<header id="nome"><h1>Matheus Leal</h1><p id="fr">Lendo Knowledge is Beautiful, de David McCandless.</p></header><nav id="rot" aria-label="Lugares da floresta"></nav>
-<nav id="portas" aria-label="Portas"><a href="../biblioteca/">Biblioteca</a><a href="../analises/">Análises</a></nav>
-<a id="tudo" href="../">Ver tudo numa página</a>
-<button id="volta" tabindex="-1">Voltar</button><a id="abre" href="../biblioteca/" tabindex="-1">Abrir a biblioteca</a>
-<noscript><style>#portas{display:flex!important;position:fixed;inset:auto 0 16vh;gap:12px 40px;justify-content:center;font:400 30px/1.2 Marcellus,Georgia,serif}</style></noscript>
-<script>window.SITE={"frases":["Lendo Knowledge is Beautiful, de David McCandless.","Investigando o que há em comum entre 15 mil cremes.","Seguindo o dinheiro da eleição de 2026."],"livros":[{"t":"Information is Beautiful","a":"David McCandless","m":"Visualização de dados","f":"#8cc7dc","c":"#14212b","w":500,"d":"\u003cpath fill=\"#fff\" d=\"M20 12h70v62H20z\"/>\u003cpath fill=\"#d6246e\" d=\"M94 12h44v36H94z\"/>\u003cpath fill=\"#14212b\" d=\"M142 12h34v58h-34z\"/>\u003cpath fill=\"#f7d417\" d=\"M94 52h44v44H94z\"/>\u003cpath fill=\"#f7d417\" d=\"M20 78h28v40H20z\"/>\u003cpath fill=\"#14212b\" d=\"M52 78h38v18H52z\"/>\u003cpath fill=\"#d6246e\" d=\"M52 100h18v18H52z\"/>\u003cpath fill=\"#fff\" d=\"M74 100h42v18H74zM142 74h34v22h-34z\"/>\u003cpath fill=\"#14212b\" d=\"M120 100h18v18h-18z\"/>\u003cpath fill=\"#d6246e\" d=\"M142 100h34v18h-34z\"/>","u":"../biblioteca/information-is-beautiful/"},{"t":"Narrative Visualization: Telling Stories with Data","a":"Edward Segel e Jeffrey Heer","m":"Visualização de dados","f":"#cf3a17","c":"#ffffff","w":600,"d":"\u003cpath d=\"M176 12L92 56H14M176 118L92 74H14M14 36v58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\u003cg fill=\"#fff\">\u003ccircle cx=\"26\" cy=\"65\" r=\"4.4\"/>\u003ccircle cx=\"39\" cy=\"65\" r=\"4.4\"/>\u003ccircle cx=\"52\" cy=\"65\" r=\"4.4\"/>\u003ccircle cx=\"65\" cy=\"65\" r=\"4.4\"/>\u003ccircle cx=\"78\" cy=\"65\" r=\"4.4\"/>\u003ccircle cx=\"91\" cy=\"65\" r=\"4.4\"/>\u003c/g>\u003cg fill=\"#ffd9a8\">\u003ccircle cx=\"114\" cy=\"54\" r=\"4.4\"/>\u003ccircle cx=\"114\" cy=\"76\" r=\"4.4\"/>\u003ccircle cx=\"130\" cy=\"44\" r=\"4.4\"/>\u003ccircle cx=\"130\" cy=\"65\" r=\"4.4\"/>\u003ccircle cx=\"130\" cy=\"86\" r=\"4.4\"/>\u003ccircle cx=\"146\" cy=\"35\" r=\"4.4\"/>\u003ccircle cx=\"146\" cy=\"55\" r=\"4.4\"/>\u003ccircle cx=\"146\" cy=\"75\" r=\"4.4\"/>\u003ccircle cx=\"146\" cy=\"95\" r=\"4.4\"/>\u003ccircle cx=\"162\" cy=\"25\" r=\"4.4\"/>\u003ccircle cx=\"162\" cy=\"45\" r=\"4.4\"/>\u003ccircle cx=\"162\" cy=\"65\" r=\"4.4\"/>\u003ccircle cx=\"162\" cy=\"85\" r=\"4.4\"/>\u003ccircle cx=\"162\" cy=\"105\" r=\"4.4\"/>\u003c/g>","u":"../biblioteca/narrative-visualization/"}],"analises":[["Projetos clonados","https://relatorios.sigalei.com/projetos_clonados/index.html"],["Buracos negros da Câmara","https://relatorios.sigalei.com/buracos_negros_camara/index.html"],["O dinheiro atravessa partidos","https://relatorios.sigalei.com/rede_financiamento_2026.html"],["Como uma pauta pega","https://relatorios.sigalei.com/contagio_de_pautas/index.html"],["Onde mora o voto","https://relatorios.sigalei.com/onde_mora_o_voto/index.html"],["Termômetro regulatório","https://relatorios.sigalei.com/termometro_regulatorio/index.html"],["Comissões por dentro","../dados-publicos/comissoes/"]]}</script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="../mundo/bosque.js"></script>
-</body>
-</html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página em outro endereço</title><link rel="canonical" href="../"><meta http-equiv="refresh" content="0;url=../"></head>
+<body><p><a href="../">A página agora fica aqui.</a></p></body></html>

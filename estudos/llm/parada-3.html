@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lembrar do começo da frase</title>
+<meta name="claude:search" content="Terceira parada do estudo de modelos de linguagem. Uma rede lê palavra por palavra com uma memória, o começo se apaga, portões resolvem parte do problema e duas redes traduzem por um bloco fixo de números. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="janela"><h1>Lembrar do começo da frase</h1>
+<p class="abre">“Os deputados da comissão que analisa o projeto…” e agora: <i>rejeitou</i> ou <i>rejeitaram</i>? Você sabe porque lembra da segunda palavra. A nossa rede não lembra.</p>
+<p>Ela tem quatro lugares na entrada. Quando chega a hora de apostar, o que ela vê é “que analisa o projeto”. Tudo ali está no singular, e a aposta sai errada.</p>
+<p>É a terceira coisa que a prova pede: <b>lembrar</b>. Na frase da prova, esta rede só veria “projeto porque ele era”, e o deputado já teria sumido. Aqui usamos uma frase mais comprida, com o mesmo verbo, porque o erro fica fácil de ver.</p></section>
+<section data-c="lugares"><p>Por que não abrir mais lugares? Porque cada lugar tem os seus próprios pesos. Passar de quatro para cem lugares são vinte e cinco vezes mais pesos na entrada, todos para treinar.</p>
+<p>O endereço da palavra é o mesmo em qualquer lugar, mas os pesos que o leem mudam. O que a rede aprendeu a fazer com “deputados” no segundo lugar, tem de aprender de novo no terceiro. No fim, com cem lugares, a palavra 101 continua de fora.</p></section>
+
+<section data-c="fila"><h2>Ler em ordem, com uma memória</h2>
+<p>Você não lê uma frase de cem palavras com cem olhos. Lê uma por vez e carrega na cabeça o que importa. Dá para montar uma rede assim.</p>
+<p>Ela guarda um bloco de números, a <b>memória</b>. A cada palavra, junta a memória que tinha com a palavra que chegou, e disso sai a memória nova. Os pesos são os mesmos em todas as palavras. Por isso a frase pode ter qualquer tamanho.</p>
+<p>O nome é <b>rede recorrente</b>, porque a saída de um passo volta como entrada do seguinte. Em 1990, <a href="https://doi.org/10.1207/s15516709cog1402_1">Jeffrey Elman</a> pôs uma delas para adivinhar a próxima palavra de frases curtas.</p></section>
+
+<section data-c="conta"><h2>O começo se apaga</h2>
+<p>Vamos fazer a conta com uma memória de um número só. Acima de zero, a máquina aposta no plural. Abaixo, no singular. Em zero, ela não sabe. Para simplificar, só os substantivos mexem na memória, e por enquanto só um deles: “deputados”, que soma 1.</p>
+<p>A cada palavra, a máquina multiplica a memória antiga por um peso e soma o que a palavra traz. Digamos que esse peso seja 0,8. Depois de “deputados”, a memória é 1. Depois de “da”, 0,8. Depois de “comissão”, 0,8 × 0,8, que dá 0,64.</p>
+<p>Quando chega a hora do verbo, sobrou 0,26. A aposta ainda sai certa, mas por pouco.</p></section>
+<section data-c="some"><p>Vinte palavras depois, seria 0,01. Ainda está acima de zero, mas qualquer empurrão de outra palavra vira o resultado. Este é o desenho da perda: a cada palavra, some um pedaço do que restava.</p>
+<p>E se o peso fosse maior que 1? Com 1,2, a memória passa de 38 em vinte palavras. A palavra mais antiga grita sempre mais alto, mande ou não no verbo.</p>
+<p>Com 1 exato, ela fica como está, e parece resolvido. Não está.</p></section>
+<section data-c="mistura"><p>Agora deixe os outros substantivos mexerem na memória. “Comissão” e “projeto” estão no singular, então cada um traz −1.</p>
+<p>Com peso 0,8, a memória termina em −1,15. A máquina aposta em “rejeitou”. O substantivo mais perto ganhou do que mandava no verbo.</p>
+<p>Troque para o peso 1. Agora nada se apaga, mas também nada se separa: 1 − 1 − 1 = −1. Errou de novo. O defeito não é só esquecer. É deixar tudo entrar.</p></section>
+
+<section data-c="culpa"><h2>O treino também esquece</h2>
+<p>Se o começo importa, o treino não deveria ensinar a rede a guardá-lo? Deveria. Só que a correção faz o caminho de volta, do verbo até “deputados”, <a href="desvio-treino.html">como vimos no desvio</a>. E, a cada palavra que atravessa, é multiplicada pelo mesmo peso.</p>
+<p>Chega 0,26 depois de seis palavras e 0,01 depois de vinte. A rede recebe o aviso forte sobre as palavras de perto e quase nada sobre as de longe. Aprende primeiro a olhar para o lado errado.</p>
+<p>É o <b>gradiente que some</b>. Sepp Hochreiter descreveu o problema em 1991, na sua dissertação. Com peso 1,2 acontece o contrário: vinte palavras atrás, a correção chega 38 vezes maior, e vira o passo grande demais que salta o vale.</p></section>
+
+<section data-c="portoes"><h2>Portões</h2>
+<p>A saída veio em 1997, de <a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter e Jürgen Schmidhuber</a>. A memória passa a ter peso 1, sem se apagar, e ganha guardas. Cada <b>portão</b> é um número entre 0 e 1 que multiplica o que tenta passar. Zero fecha, 1 abre.</p>
+<p>Na cena, o portão de entrada abre para “deputados” e fecha para o resto. “Comissão” ainda traz −1, mas −1 × 0 é zero. A memória chega ao verbo valendo 1, e sai “rejeitaram”.</p>
+<p>Na volta do treino, o mesmo caminho está livre. A correção atravessa a memória multiplicada por 1 e chega inteira ao começo.</p></section>
+<section data-c="esquece"><p>Falta poder limpar. Quando a frase acaba, o plural de “deputados” só atrapalha a próxima. <a href="https://doi.org/10.1162/089976600300015015">Três anos depois</a> veio o portão de esquecer, que multiplica a memória antiga. É o lugar do velho peso 0,8, mas agora decidido a cada palavra. O nome engana: aberto, em 1, ele deixa a memória passar inteira. Fechado, em 0, ele apaga tudo. É o que acontece no ponto final.</p>
+<p>Na cena do trecho passado, “comissão” foi barrada, porque a memória já tinha um sujeito. Aqui ela entra, porque a memória está vazia. Por isso não basta dar um valor fixo a cada palavra: a decisão depende do que veio antes.</p>
+<p>Quem decide? Cada portão é um neurônio, com pesos próprios, que olha a palavra que chega e o que a rede traz da frase. Uma conta fixa espreme a soma dele entre 0 e 1: muito negativa vira quase 0, muito positiva vira quase 1. Ninguém escreve a regra. É o treino que encontra os pesos.</p>
+<p>Como raramente é 0 ou 1 exato, os portões reduzem a perda, mas não acabam com ela.</p>
+<p>A rede se chama <b>LSTM</b>, de <i>long short-term memory</i>: uma memória de curto prazo, só do texto em andamento, que dura mais palavras do que a simples. Há ainda um terceiro portão, que escolhe qual parte da memória entra na aposta de agora.</p>
+<details><summary>A memória simples falha sempre?</summary><p>Não, e nós testamos. Pusemos as duas para adivinhar a próxima letra da Constituição, com o mesmo número de pesos e um treino de poucos minutos. A simples errou menos: 1,8 pergunta por letra, contra 2,2 da que tem portões. O erro das duas ainda caía quando paramos, e o da segunda caía mais depressa.</p><p>Noutro teste, a rede lia uma letra, depois quarenta letras sem importância, e tinha de dizer qual foi a primeira. As duas acertaram sempre. As do meio nunca importavam, então basta aprender a dar valor zero a elas. Com “comissão” isso não serve: às vezes ela manda no verbo, às vezes não. Os valores 0,8 e 1 desta página são um exemplo para enxergar o problema.</p><p>A vantagem dos portões aparece com mais texto e redes maiores. Em 2015, <a href="https://arxiv.org/abs/1506.02078">Andrej Karpathy e colegas</a> compararam as duas em <i>Guerra e paz</i>, que tem catorze vezes o tamanho da Constituição. Com perto de 50 mil pesos, a com portões não levava vantagem. Com 400 mil, errava de 8% a 11% menos.</p></details></section>
+
+<section data-c="duas"><h2>Duas redes para traduzir</h2>
+<p>Em 2014, essa memória foi posta para traduzir. A ideia cabe numa linha, e o tradutor é um par de redes: uma lê a frase inteira em inglês, e a memória dela, no fim, vira o começo da memória da outra, que escreve em francês.</p>
+<p>Entre as duas só passa um bloco de números. No trabalho de <a href="https://arxiv.org/abs/1409.3215">Ilya Sutskever, Oriol Vinyals e Quoc Le</a>, no Google, eram 8 mil. </p>
+<p>A nota de tradução vai de 0 a 100 e mede quanto o resultado coincide com o de tradutores humanos. Maior é melhor, e <a href="https://aclanthology.org/P02-1040/">nem um humano costuma chegar a 100</a>. Cinco tradutores desses, trabalhando juntos, tiraram 34,8. O sistema tradicional da comparação, montado com muitas peças separadas, tirou 33,3.</p></section>
+<section data-c="bloco"><h2>O bloco não cresce</h2>
+<p>Repare no que isso exige. São 8 mil números para uma frase de cinco palavras e 8 mil para uma de cinquenta. Numa divisão grosseira, 1.600 por palavra na curta e 160 na longa.</p>
+<p>No mesmo ano, <a href="https://arxiv.org/abs/1409.1259">Kyunghyun Cho e colegas</a> mediram a consequência em redes menores: a tradução ia bem em frases curtas e piorava depressa conforme a frase crescia.</p></section>
+<section data-c="inverte"><h2>Um truque revelador</h2>
+<p>O grupo do Google achou um jeito curioso de melhorar a tradução: dar a frase de trás para a frente. Um tradutor sozinho foi de perto de 26 para 30,6 só com isso. Os cinco do 34,8 já usavam o truque.</p>
+<p>A cena mostra o motivo provável. Em ordem, cada palavra espera cinco passos até ser traduzida. De trás para a frente, a primeira espera um, a segunda três, e a última nove. A média continua cinco. Mas o começo da tradução fica colado no começo da frase, e o treino tem por onde pegar.</p>
+<p>Nos tradutores do Google, com o truque, as frases longas quase não sofreram. Isso separa dois apertos: a distância e o tamanho do bloco. O truque só mexe na distância. Com 8 mil números, o bloco ainda deu conta das frases daquele teste. Nas redes menores de Cho, não deu. E ele continua fixo: sempre haverá uma frase grande demais.</p></section>
+
+<section data-c="espera"><h2>Ler em fila obriga a esperar</h2>
+<p>Há um segundo preço. A memória da décima palavra precisa da memória da nona, que precisa da oitava. Aumente o número de máquinas na cena: o tempo não muda, porque só uma delas tem o que fazer.</p>
+<p>Dá para entregar textos diferentes a máquinas diferentes, e isso se faz. Mas dentro de cada texto a fila continua. Quanto mais longo ele é, maior a espera, e comprar máquinas não a encurta.</p></section>
+<section data-c="notas"><h2>E se não precisar resumir?</h2>
+<p>Volte ao tradutor. A primeira rede produz uma memória a cada palavra, e nós jogávamos todas fora, menos a última. E se guardássemos todas, como anotações na margem?</p>
+<p>Aí a segunda rede não dependeria de um resumo. A cada palavra que escreve, poderia voltar às anotações e olhar a que interessa. Falta ensinar a ela para onde olhar.</p>
+<p>Das quatro coisas da prova, <b>lembrar</b> fica assim, pela metade. A memória alcança mais longe, mas ainda é um resumo. A próxima parada troca o resumo pela consulta, e com isso resolve também a que falta, <b>ligar</b>.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Opere os portões</h2>
+<p>Só três palavras trazem número: “deputados”, “comissão” e “projeto”. Toque nelas para abrir ou fechar o portão de entrada de cada uma. O controle é o portão de esquecer, aqui igual em todos os passos: quanto a memória guarda de um para o outro. O verbo certo é “rejeitaram”.</p>
+<div class="bancada ensina"><svg id="lv" role="img" aria-label="Memória depois de cada palavra"></svg><div><p class="rot">Portão de entrada aberto</p><div class="ctl solto" id="lw"></div><p class="rot">Quanto a memória guarda</p><div class="ctl solto" id="lg"></div><p id="lt" aria-live="polite"></p></div></div></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Understanding LSTM Networks<small>Christopher Olah, 2015</small></a><p>O texto mais claro sobre os portões, com um diagrama para cada um.</p></li>
+<li><a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/">The Unreasonable Effectiveness of Recurrent Neural Networks<small>Andrej Karpathy, 2015</small></a><p>Redes com memória escrevendo Shakespeare e código, letra por letra. Mostra a que uma célula da memória reage.</p></li>
+<li><a href="https://doi.org/10.1207/s15516709cog1402_1">Finding Structure in Time<small>Jeffrey Elman, 1990</small></a><p>A rede que lê em ordem e adivinha a próxima palavra.</p></li>
+<li><a href="https://doi.org/10.1162/neco.1997.9.8.1735">Long Short-Term Memory<small>Sepp Hochreiter e Jürgen Schmidhuber, 1997</small></a><p>O artigo dos portões. É técnico; a introdução explica o gradiente que some.</p></li>
+<li><a href="https://arxiv.org/abs/1506.02078">Visualizing and Understanding Recurrent Networks<small>Karpathy, Johnson e Li, 2015</small></a><p>Memória simples contra memória com portões, com o mesmo número de pesos.</p></li>
+<li><a href="https://arxiv.org/abs/1409.3215">Sequence to Sequence Learning with Neural Networks<small>Sutskever, Vinyals e Le, 2014</small></a><p>As duas redes que traduzem e o truque da frase invertida, na seção 3.3.</p></li>
+<li><a href="https://arxiv.org/abs/1409.1259">On the Properties of Neural Machine Translation<small>Cho e outros, 2014</small></a><p>A medida da queda nas frases longas.</p></li>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing, capítulo 14<small>Dan Jurafsky e James Martin, edição de agosto de 2026</small></a><p>O exemplo do verbo longe do sujeito vem daqui, adaptado.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="parada-4.html"><small>Próxima parada</small><b>Atenção</b></a></nav>
+</main>
+<script src="palco.js"></script><script src="p3.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redes neurais</title>
+<meta name="claude:search" content="Desvio sobre redes neurais. O leitor mexe nos pesos de um neurônio, tenta resolver a luz da escada com uma linha reta, dobra uma folha de papel e treina uma pequena rede no navegador. Texto à esquerda e cena animada em campo colorido à direita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6eee7'/%3E%3Cpath d='M5 9C16 9 16 23 27 23' fill='none' stroke='%231f6b52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estudo.css">
+<link rel="stylesheet" href="cores.css">
+<script src="cores.js"></script>
+</head>
+<body>
+<header class="topo"><a class="nome" href="../../">Matheus Leal</a><a href="../../#estudos">Estudos</a><span aria-hidden="true">/</span><a href="index.html">LLM, do começo</a></header>
+<main>
+<div class="leitura">
+<div class="palco" aria-label="Cena que acompanha o texto"><svg id="cena" role="img" aria-labelledby="leg"></svg><div class="ctl" id="ctl"></div><p class="leg" id="leg" aria-live="polite"></p></div>
+<div class="texto">
+<section data-c="caixa"><h1>Redes neurais</h1>
+<p class="abre">Na parada anterior, uma máquina apostava e corrigia os próprios números. Que máquina é essa? Vista de fora, é a caixa da cena: entram os endereços das palavras, sai uma aposta para a próxima.</p>
+<p>Esta página abre a caixa. Primeiro, a peça de que ela é feita. Depois, o que uma peça sozinha não consegue, e como várias juntas conseguem. No fim, voltamos às palavras. Como a máquina corrige os números fica para o desvio seguinte.</p>
+<p>É um desvio, então nenhuma das quatro coisas da prova se resolve aqui. Mas <b>lembrar</b> e <b>ligar</b>, que ainda faltam, são feitas com esta mesma peça.</p></section>
+
+<section data-c="neuronio"><h2>A peça</h2>
+<p>Um endereço tem quarenta números, e não cabe na tela. Comecemos por algo que se decide com dois. Um deputado olha o custo e o apoio de um projeto, em notas de 0 a 10, e resolve se aprova.</p>
+<p>O apoio empurra para cima e vale por dois. O custo empurra para baixo e vale por três. Há uma folga de cinco pontos a favor. Se a soma passa de zero, ele aprova. Mexa nas duas notas.</p>
+<p>Isto é um <b>neurônio</b>: multiplicar cada entrada por um <b>peso</b>, somar tudo com a folga e ver se passou de zero. Os pesos, 2 e −3, e a folga são invenção nossa. Outro deputado teria outros.</p>
+<details><summary>Por que esse nome?</summary><p>Em 1943, <a href="https://doi.org/10.1007/BF02478259">Warren McCulloch e Walter Pitts</a> descreveram células nervosas como peças de lógica, que disparam ou não disparam. A conta herdou o nome. A semelhança com o cérebro é distante, e nada nesta página depende dela.</p></details></section>
+
+<section data-c="reta0"><h2>Todos os projetos de uma vez</h2>
+<p>Para saber o que a peça consegue, vale ver todas as decisões dela juntas. Duas notas marcam um ponto, como na parada 2: o custo para a direita, o apoio para cima. Cada ponto da cena é um projeto.</p>
+<p>De um lado ficam os que a conta aprova. Do outro, os que ela rejeita. E a fronteira é uma <b>linha reta</b>.</p>
+<p>Tinha de ser. O custo tira três por ponto, e o apoio devolve dois. Então cada ponto de custo a mais pede um ponto e meio de apoio, sempre a mesma troca. Uma subida que nunca muda de passo é uma reta.</p></section>
+<section data-c="reta1"><h2>Mudar o peso é mudar a decisão</h2>
+<p>Mexa no peso do custo, e a linha gira. Mexa na folga, e ela se desloca. Projetos que passavam deixam de passar.</p>
+<p>Guarde isto: quando dissermos que a máquina <b>corrige os números</b>, é isso que ela faz. Recebe exemplos já decididos, uns aprovados, outros rejeitados, e mexe nos pesos até a linha separar os dois grupos.</p>
+<details><summary>Quem fez isso primeiro?</summary><p>Em 1958, <a href="https://doi.org/10.1037/h0042519">Frank Rosenblatt</a> apresentou o <b>perceptron</b>, um neurônio que acertava os próprios pesos a partir de exemplos, em vez de recebê-los prontos. Animou muita gente.</p></details></section>
+
+<section data-c="escada"><h2>O que uma linha não separa</h2>
+<p>Uma linha reta resolve muita coisa. Agora, um caso em que ela falha, e que você talvez tenha em casa: a lâmpada da escada, com um interruptor embaixo e outro em cima.</p>
+<p>Mexer em qualquer um dos dois muda a luz. Experimente. A regra cabe numa frase: a luz acende quando os dois discordam.</p></section>
+<section data-c="gira"><p>Será que um neurônio aprende essa regra? São só quatro casos. Troque interruptor por número, 0 para baixo e 1 para cima, e cada caso vira um canto da cena.</p>
+<p>Gire e mova a linha para deixar as duas luzes acesas de um lado e as duas apagadas do outro. Não dá. As acesas estão em cantos opostos, e toda reta que junta as duas leva uma apagada junto. O melhor possível é acertar três de quatro.</p></section>
+<section data-c="nao"><p>Parece um caso bobo, mas a linguagem está cheia dele. “Bom” é elogio e “ruim” é crítica. Com um “não” na frente, tudo se inverte: “não ruim” é elogio, ainda que morno.</p>
+<p>O “não” funciona como o segundo interruptor, e os elogios ficam em cantos opostos. Uma máquina que só traça retas não entende um “não”.</p>
+<details><summary>O que aconteceu quando notaram isso?</summary><p>Em 1969, Marvin Minsky e Seymour Papert dedicaram um livro, <i>Perceptrons</i>, a limites desse tipo. A crítica pesou, e por muitos anos a pesquisa preferiu máquinas de regras escritas à mão.</p></details></section>
+
+<section data-c="papel0"><h2>A saída: dobrar</h2>
+<p>Se a reta não se curva, mexa no papel. Imagine os quatro casos da escada desenhados numa folha.</p>
+<p>O número sobre cada caso é quantos interruptores estão ligados, isto é, para cima. Repare que as duas acesas têm o mesmo número, 1.</p></section>
+<section data-c="papel1"><p>Então dá para arrumar os casos numa fila, por esse número. As acesas caem juntas, no 1. As apagadas ficam nas pontas, no 0 e no 2.</p>
+<p>Um corte só ainda não basta, porque o meio está entre as pontas.</p></section>
+<section data-c="papel2"><p>Agora dobre a fila no 1. As pontas se encontram, e um único corte separa as acesas das apagadas.</p>
+<p>É o que uma rede faz: <b>dobra o desenho até que uma linha reta baste</b>. Só falta dobrar com contas, porque a máquina não tem papel.</p></section>
+
+<section data-c="linear"><h2>Multiplicar e somar não dobra</h2>
+<p>A primeira tentativa seria pôr um neurônio depois do outro. Para isso, ele deixa de responder sim ou não e passa adiante o número da sua soma. Mas isso não acrescenta nada.</p>
+<p>Veja a tabela. Um multiplica por 2 e soma 1. O seguinte multiplica por 3. O resultado é o mesmo de um só que multiplicasse por 6 e somasse 3. Uma fila comprida de neurônios valeria por um, e um só faz uma reta.</p></section>
+<section data-c="relu"><h2>A conta que dobra</h2>
+<p>Falta uma regra que quebre essa sequência. A mais simples que funciona é esta: <b>se a soma der negativa, passe zero; se der positiva, passe como está</b>.</p>
+<p>A cena mostra o que o neurônio passa adiante conforme a soma cresce. Enquanto a soma é negativa, passa zero. Depois, começa a subir. Forma um cotovelo. Com ele, o neurônio fica calado em alguns casos e fala em outros.</p></section>
+<section data-c="contas2"><h2>A escada, em contas</h2>
+<p>Queremos a luz: 0, 1 e 0, ou seja, apagada, acesa, apagada. E queremos chegar lá só com somas e cotovelo. Cada coluna da tabela é um caso: nenhum interruptor ligado, um, ou os dois.</p>
+<p>A primeira linha é a soma: 0, 1 e 2. A segunda tira 1 da soma, como uma folga contra. Daria −1, 0 e 1, mas o cotovelo troca o −1 por zero. Sobra 0, 0 e 1: esta conta só fala quando os dois estão ligados.</p></section>
+<section data-c="contas4"><p>A primeira linha sobe sempre: 0, 1, 2. Queremos que ela suba até o 1 e volte ao zero. Então descontamos dela o dobro da segunda.</p>
+<p>Sobra 0, 1 e 0. É a própria luz: apagada, acesa, apagada. A fila está dobrada.</p>
+<details><summary>Por que o dobro?</summary><p>Descontar uma vez só pararia a subida: daria 0, 1 e 1. Para a linha voltar ao zero, é preciso descontar duas.</p></details></section>
+<section data-c="rede"><h2>Isto é uma rede neural</h2>
+<p>É a mesma tabela, desenhada com bolinhas e fios. Os interruptores entram pela esquerda. No meio, um neurônio faz a primeira linha, e outro, a segunda. O da direita junta os dois, com pesos 1 e −2.</p>
+<p>Mexa nos interruptores e acompanhe os números. O que um neurônio não fazia, os três juntos fazem.</p>
+<p>A coluna do meio, que não é entrada nem resposta, chama-se <b>camada oculta</b>. Aqui escolhemos os pesos à mão, para a conta dar certo.</p></section>
+
+<section data-c="quantos"><h2>Mais neurônios, mais dobras</h2>
+<p>Agora um desenho mais difícil. A rede precisa separar os pontos da ilha, no centro, dos pontos do mar em volta. Escolha quantos neurônios há na camada oculta.</p>
+<p>Cada um deles dobra o desenho numa linha, e a fronteira ganha uma quina onde cruza uma dobra. Com um neurônio, ela ainda é uma reta. Com dois, faz um canto. Com três já dá para fechar um cerco. Daí em diante o contorno só fica mais jeitoso.</p>
+<details><summary>Então uma camada enorme resolveria tudo?</summary><p>Em teoria, sim. Em 1989, <a href="https://doi.org/10.1007/BF02551274">George Cybenko</a> provou que uma única camada oculta pode chegar tão perto quanto se queira de qualquer desenho contínuo. A prova não diz quantos neurônios seriam precisos, nem como achar os pesos.</p></details></section>
+<section data-c="camadas"><h2>Uma camada depois da outra</h2>
+<p>Há um jeito mais barato de ganhar dobras. Dobre uma tira de papel ao meio: são dois trechos. Dobre de novo, sem abrir, e são quatro. Na terceira vez, oito.</p>
+<p>Com camadas é igual, porque cada uma dobra o que a anterior já dobrou. A cena mostra a tira aberta de novo, vista de lado: cada vinco virou uma ponta. Mude o número de camadas.</p></section>
+<section data-c="compara"><p>Na escada, a dobra custou os dois neurônios do meio. O da direita só juntou, e entre camadas quem junta é a camada seguinte. Então cinco camadas, com uma dobra cada, custam dez, e dão 2 × 2 × 2 × 2 × 2 = 32 trechos. Quanto mais trechos, mais recortado o contorno que a rede consegue seguir, como o daquela ilha.</p>
+<p>Numa camada só não há o que multiplicar. O primeiro neurônio começa a linha, e cada um dos outros a faz virar uma vez. Para 32 trechos, seriam 32. Por isso as redes têm muitas camadas. É daí que vem o nome aprendizado <b>profundo</b>.</p>
+<details><summary>A vantagem é sempre tão grande?</summary><p>Não. O zigue-zague é um caso escolhido a dedo, e no dia a dia a diferença não é tão limpa. A comparação com dobraduras é de <a href="https://arxiv.org/abs/1402.1869">um artigo de 2014</a>.</p></details></section>
+
+<section data-c="imagens"><h2>Quando isso passou a funcionar</h2>
+<p>A ideia é antiga. Faltavam exemplos para treinar e computador que desse conta. A virada veio em 2012, num concurso de reconhecer o que há em fotos.</p>
+<p>Uma rede neural de <a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">Alex Krizhevsky, Ilya Sutskever e Geoffrey Hinton</a>, de Toronto, errou 15,3% das fotos. O segundo colocado errou 26,2%. Ela usava o mesmo cotovelo que você viu, e treinou em placas de vídeo de jogo, o que vai importar no desvio sobre hardware.</p>
+<details><summary>Como era o concurso, e o tamanho da rede?</summary><p>Cada participante dava cinco palpites por foto, e errar era não ter o certo entre os cinco. O resultado de Toronto juntava os palpites de algumas redes. A principal tinha 60 milhões de pesos e treinou por cinco a seis dias em duas placas. Uma foto entra numa rede porque já é feita de números, o brilho de cada pontinho.</p></details></section>
+
+<section data-c="palavra0"><h2>A caixa, por dentro</h2>
+<p>De volta às palavras. Agora você sabe o que há na caixa: uma camada oculta, como a da escada, só que maior. É uma só; as redes de hoje empilham dezenas. O desenho é o da rede de Bengio, que apareceu na parada 2. É de 2003, bem antes daquele concurso.</p>
+<p>À esquerda entram os endereços das quatro últimas palavras, todos os números lado a lado, como entraram o custo e o apoio. No meio, os neurônios. À direita, um neurônio para cada palavra que pode vir depois. A soma de cada um é a <b>nota</b> daquela palavra. Estes passam a soma como está, até negativa. O cotovelo já fez a dobra no meio, e aqui não faz falta.</p></section>
+<section data-c="junta"><h2>O que o meio faz com as palavras</h2>
+<p>Volte ao “não ruim”. Uma reta não resolvia, e agora temos com que resolver. É a conta da escada, com palavras no lugar dos interruptores: “ruim” e “não”.</p>
+<p>Um neurônio do meio conta quantas das duas aparecem. O outro só fala quando as duas vêm juntas, e aí a saída desconta o dobro. O resultado diz se é crítica: “ruim” é, “não bom” é, “não ruim” não é.</p>
+<p>É para isso que serve o meio: perceber que uma palavra muda o efeito da outra. Depois de “o filme não é ruim, eu…”, quem não percebe isso aposta errado.</p>
+<details><summary>Mas na rede não entram endereços?</summary><p>Entram, e não 0 e 1. A conta é a mesma: multiplicar, somar e dobrar. Só que são muito mais números, e ninguém escolhe o que cada neurônio do meio vai perceber. É o treino que decide.</p></details></section>
+<section data-c="fatias"><h2>De nota a aposta</h2>
+<p>Falta transformar nota em porcentagem. Dividir pelo total não serve, porque uma nota pode ser negativa.</p>
+<p>A saída é contar assim: nota zero vale 1, e cada ponto a mais vale o dobro. Com nota 3, “projeto” vale 2 × 2 × 2 = 8. Com nota −1, “gato” vale metade de 1. Agora tudo é positivo, e basta dividir pelo total, 14,5. “Projeto” fica com 55%.</p>
+<p>São as barras da primeira parada, calculadas de outro jeito. O dobro é escolha nossa, para a conta sair fácil. Na regra usada de verdade, cada ponto multiplica por 2,7.</p></section>
+<section data-c="palavra1"><h2>O que os endereços trouxeram</h2>
+<p>Troque “deputado” por “senador” na cena. Os endereços são vizinhos, então os números que entram quase não mudam, e a aposta também não.</p>
+<p>É assim que a rede usa com uma palavra o que aprendeu com a outra. Para a máquina que só contava, seria outra frase, nunca vista.</p></section>
+<section data-c="fim"><h2>O que ainda falta</h2>
+<p>Sobraram duas perguntas. A primeira: na escada, escolhemos os pesos à mão. Quem escolhe milhões deles, e mais os endereços, que também começam sorteados? É o próximo desvio.</p>
+<p>A segunda está na cena. Esta rede tem quatro lugares na entrada. No fim da frase da prova, ela vê “projeto porque ele era”, e o deputado já sumiu. É a parada 3, <b>lembrar</b>.</p></section>
+</div>
+</div>
+
+<section class="lab"><div class="d"><h2>Ensine um desenho</h2>
+<p>Escolha um desenho ou comece em branco e toque no quadro para pôr pontos. A rede tem uma camada oculta e aprende aqui mesmo, no seu navegador: começa com pesos sorteados e os corrige a cada passo. Como ela corrige é assunto do próximo desvio. Mude o número de neurônios e veja o que ela consegue cercar.</p>
+<div class="bancada ensina"><svg id="lq" viewBox="0 0 100 100" role="img" aria-label="Quadro com os pontos e a área que a rede escolheu"></svg><div><p class="rot">Desenho</p><div class="ctl solto" id="ldes"></div><p class="rot">Neurônios</p><div class="ctl solto" id="lneu"></div><p class="rot">Seu toque põe um ponto</p><div class="ctl solto" id="llado"></div><button type="button" id="treina">Treinar</button><p id="lt" aria-live="polite"></p></div></div></div></section>
+
+<section class="fontes"><h2>Para ler</h2><ul>
+<li><a href="https://www.3blue1brown.com/topics/neural-networks">Neural Networks<small>Grant Sanderson, 3Blue1Brown</small></a><p>Série em vídeo. O primeiro capítulo mostra uma rede que lê algarismos e combina bem com esta página.</p></li>
+<li><a href="https://playground.tensorflow.org/">Neural Network Playground<small>Daniel Smilkov, Shan Carter e outros</small></a><p>Uma versão maior do laboratório acima, com várias camadas.</p></li>
+<li><a href="https://arxiv.org/abs/1402.1869">On the Number of Linear Regions of Deep Neural Networks<small>Montúfar, Pascanu, Cho e Bengio, 2014</small></a><p>As figuras 2 e 3 são as dobraduras. O resto é matemática e pode esperar.</p></li>
+<li><a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">ImageNet Classification with Deep Convolutional Neural Networks<small>Krizhevsky, Sutskever e Hinton, 2012</small></a><p>Fácil de ler para um artigo tão citado. A seção 3 explica o cotovelo e as duas placas.</p></li>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing, capítulo 6<small>Dan Jurafsky e James Martin, edição de agosto de 2026</small></a><p>O problema da escada aparece ali com o nome de XOR.</p></li>
+</ul></section>
+<nav class="segue" aria-label="Paradas"><a href="index.html"><small>O caminho inteiro</small><b>LLM, do começo</b></a><a href="desvio-treino.html"><small>Próximo desvio</small><b>Como se treina</b></a></nav>
+</main>
+<script src="palco.js"></script><script src="rede.js"></script><script src="d2.js"></script>
+</body>
+</html>
